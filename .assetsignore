@@ -1,0 +1,4 @@
+wrangler.toml
+.assetsignore
+DEPLOY.md
+make_qr.py
