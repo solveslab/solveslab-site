@@ -1,0 +1,6 @@
+name = "solveslab-site"
+compatibility_date = "2026-12-27"
+
+[assets]
+directory = "./"
+html_handling = "auto-trailing-slash"
