@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Intuition Cannot See — companion files</title>
+<meta name="claude:search" content="Companion page for the book What Intuition Cannot See by Ruben Favela, and the target of the QR code printed in the paperback. Offers the companion workbook and the open Python validation repository as direct downloads, an in-browser Six Numbers calculator preloaded with the book's worked part CF-7710, and a first edition errata log.">
+<meta name="description" content="Download the companion workbook and open validation repository for What Intuition Cannot See, or work the Six Numbers in your browser.">
+<style>
+  :root{
+    --teal:#07505A; --amber:#B8812A;
+    --bg:#FBF8F3; --sunk:#F3EEE4; --surface:#FFFFFF;
+    --ink:#1C2B2E; --ink-2:#4A5E62; --ink-3:#7A8C90; --rule:#E2DCD1;
+    --field:#FDF3DE; --field-rule:#E6CF9B;
+    --bad:#9B2C2C; --good:#1F6F4A; --warn:#8A5B06;
+    --shadow:0 1px 2px rgba(7,80,90,.06),0 8px 24px rgba(7,80,90,.07);
+    --serif:"EB Garamond",Garamond,Georgia,serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --teal:#9FD8DE; --amber:#E0A94A;
+    --bg:#0E1A1C; --sunk:#101E21; --surface:#152628;
+    --ink:#ECF3F2; --ink-2:#AFC3C4; --ink-3:#7E9497; --rule:#24393B;
+    --field:#2A2415; --field-rule:#5A4A20;
+    --bad:#F08A8A; --good:#7FD3A8; --warn:#F2C572;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35); color-scheme:dark}}
+  :root[data-theme="dark"]{
+    --teal:#9FD8DE; --amber:#E0A94A;
+    --bg:#0E1A1C; --sunk:#101E21; --surface:#152628;
+    --ink:#ECF3F2; --ink-2:#AFC3C4; --ink-3:#7E9497; --rule:#24393B;
+    --field:#2A2415; --field-rule:#5A4A20;
+    --bad:#F08A8A; --good:#7FD3A8; --warn:#F2C572;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35); color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.6}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+  a{color:var(--teal)}
+  .wrap{max-width:1020px;margin:0 auto;padding-inline:22px}
+  .k{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:0 0 10px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 18px}
+  .tw table{margin-bottom:0}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Inter:wght@400;500;600&display=swap">
+</head>
+<body>
+
+<!-- ═══ BAR ═══ -->
+<style>
+  .top{border-bottom:1px solid var(--rule);background:var(--surface)}
+  .top .in{display:flex;justify-content:space-between;align-items:center;gap:14px;
+    padding-block:12px;max-width:1020px;margin:0 auto;padding-inline:22px}
+  .top a.home{font-family:var(--serif);font-size:1.05rem;font-weight:600;text-decoration:none;color:var(--ink)}
+  .top a.back{font-size:.84rem;color:var(--ink-2);text-decoration:none;font-weight:500}
+</style>
+<div class="top"><div class="in">
+  <a class="home" href="../../">Ruben Favela</a>
+  <a class="back" href="../">&larr; All books, checklists &amp; tools</a>
+</div></div>
+
+<!-- ═══ DOWNLOADS FIRST — no pitch above them ═══ -->
+<style>
+  .hd{background:#07505A;color:#F2EEE6;padding-block:clamp(30px,5vw,52px)}
+  .hd .k{color:#9FC3C7}
+  .hd h1{font-size:clamp(1.65rem,4.4vw,2.6rem);color:#F9B53A;max-width:20ch}
+  .hd .sub{font-family:var(--serif);font-style:italic;color:#CFE2E4;margin:10px 0 0;max-width:46ch;
+    font-size:clamp(1rem,2.2vw,1.15rem)}
+  .dls{display:grid;gap:11px;grid-template-columns:repeat(auto-fit,minmax(222px,1fr));margin-top:24px}
+  .dls a{display:block;text-decoration:none;border-radius:9px;padding:15px 17px;min-width:0}
+  .dls a.p{background:#F9B53A;color:#07505A}
+  .dls a.s{border:1.5px solid rgba(242,238,230,.35);color:#F2EEE6}
+  .dls b{display:block;font-size:.97rem}
+  .dls span{display:block;font-size:.79rem;opacity:.82;margin-top:3px}
+  .nogate{margin:18px 0 0;font-size:.85rem;color:#A9C7CA}
+</style>
+<header class="hd"><div class="wrap">
+  <p class="k">Companion files</p>
+  <h1>What Intuition Cannot See</h1>
+  <p class="sub">A Plan For Every Purchased Part, and the physics of the factory you do not own.</p>
+  <div class="dls">
+    <a class="p" id="dl-xlsx" href="companion-workbook.xlsx" download><b>Download the workbook</b>
+      <span>companion-workbook.xlsx &middot; ~12 KB</span></a>
+    <a class="s" id="dl-zip" href="what-intuition-cannot-see-repo.zip" download><b>Download the repository</b>
+      <span>.zip &middot; ~2.6 MB &middot; MIT license</span></a>
+    <a class="s" href="#inside"><b>Look inside first</b>
+      <span>every file, the method and the results &mdash; no download</span></a>
+  </div>
+  <p class="nogate">No signup, no email, no paid software. On a phone? Use the calculator below —
+     nothing to install. Nothing here asks you to download before you have seen it.</p>
+</div></header>
+
+<!-- ═══ CALCULATOR ═══ -->
+<style>
+  .calc{padding-block:clamp(32px,5vw,54px)}
+  .calc h2{font-size:clamp(1.4rem,3.2vw,1.9rem);color:var(--teal)}
+  .grid{display:grid;gap:26px;grid-template-columns:minmax(0,1fr);margin-top:22px}
+  @media(min-width:900px){.grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+  table{border-collapse:collapse;width:100%;font-size:.86rem}
+  th{text-align:left;font-weight:600;color:var(--ink-2);font-size:.72rem;letter-spacing:.07em;
+     text-transform:uppercase;padding:0 8px 7px 0;border-bottom:1px solid var(--rule)}
+  td{padding:5px 8px 5px 0;border-bottom:1px solid var(--rule);vertical-align:middle}
+  td.lab small{display:block;color:var(--ink-3);font-size:.76rem}
+  input[type=number]{width:84px;background:var(--field);border:1px solid var(--field-rule);
+    color:var(--ink);border-radius:5px;padding:6px 7px;font:inherit;font-size:.86rem;
+    font-variant-numeric:tabular-nums;text-align:right}
+  select{background:var(--surface);border:1px solid var(--rule);color:var(--ink-2);border-radius:5px;
+    padding:4px 6px;font:inherit;font-size:.77rem;max-width:140px}
+  input:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+  .unit{color:var(--ink-3);font-size:.78rem;padding-left:5px}
+  .six td{padding:9px 8px 9px 0}
+  .six .n{font-family:var(--serif);font-size:1.05rem;color:var(--teal);font-weight:600;width:1.4em}
+  .six .val{font-variant-numeric:tabular-nums;font-weight:600;font-size:1.02rem;text-align:right;white-space:nowrap}
+  .six .thr{font-variant-numeric:tabular-nums;color:var(--ink-3);font-size:.82rem;text-align:right;white-space:nowrap}
+  .v{font-size:.75rem;font-weight:600;padding:3px 8px;border-radius:99px;white-space:nowrap;display:inline-block}
+  .v.ok{color:var(--good);background:color-mix(in srgb,var(--good) 13%,transparent)}
+  .v.no{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
+  .v.wa{color:var(--warn);background:color-mix(in srgb,var(--warn) 15%,transparent)}
+  .prov{font-size:.73rem;color:var(--ink-3);white-space:nowrap}
+  .prov.weak{color:var(--bad)} .prov.pol{color:var(--warn)}
+  .diag{margin-top:18px;border:1px solid var(--rule);border-radius:9px;overflow:hidden;background:var(--surface)}
+  .diag div{display:flex;justify-content:space-between;gap:12px;padding:9px 13px;
+            border-bottom:1px solid var(--rule);font-size:.87rem}
+  .diag div:last-child{border-bottom:0}
+  .diag .kk{color:var(--ink-2)}
+  .sp{color:var(--warn);font-weight:600} .sm{color:var(--good);font-weight:600}
+  .alert{background:color-mix(in srgb,var(--bad) 10%,transparent);color:var(--bad);
+    border:1px solid color-mix(in srgb,var(--bad) 30%,transparent);border-radius:7px;
+    padding:9px 13px;font-size:.85rem;margin-top:13px;display:none}
+  .alert.on{display:block}
+  .tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+  .tools button{font:inherit;font-size:.83rem;font-weight:600;padding:8px 14px;border-radius:7px;
+    border:1.5px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer}
+  .derived{margin-top:16px;font-size:.8rem;color:var(--ink-3)}
+  .derived code{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+  .sub2{font-family:var(--serif);font-size:1.05rem;color:var(--teal);margin:0 0 10px;font-weight:600}
+</style>
+<section class="calc wrap" id="calculator">
+  <p class="k">Work it here</p>
+  <h2>The Six Numbers, on CF-7710</h2>
+  <p style="color:var(--ink-2);max-width:64ch;margin:10px 0 0;font-size:.95rem">
+     Loaded with the part used throughout the book. Change anything and every number, verdict and
+     provenance class recalculates. Nothing leaves your phone.</p>
+  <div class="grid">
+    <div>
+      <p class="sub2">Measured inputs</p>
+      <div class="tw"><table><thead><tr><th style="width:52%">Input</th><th style="text-align:right">Value</th><th></th>
+        <th style="width:28%">Rests on</th></tr></thead><tbody id="inputs"></tbody></table></div>
+      <div class="tools">
+        <button type="button" id="reset">Reset to CF-7710</button>
+        <button type="button" id="allphys">All physical fact</button>
+      </div>
+      <p class="derived" id="derived"></p>
+    </div>
+    <div>
+      <p class="sub2">The six</p>
+      <div class="tw"><table class="six"><thead><tr><th style="width:1.4em">#</th><th>Number</th>
+        <th style="text-align:right">Value</th><th style="text-align:right">Limit</th>
+        <th>Verdict</th><th>Rests on</th></tr></thead><tbody id="six"></tbody></table></div>
+      <div class="alert" id="alert"></div>
+      <div class="diag">
+        <div><span class="kk">Quadrant <span style="color:var(--ink-3)">(Figure 0.2)</span></span><b id="quad">—</b></div>
+        <div><span class="kk">Numbers holding</span><b id="holding">—</b></div>
+        <div><span class="kk">Weakest provenance</span><b id="weak">—</b></div>
+        <div><span class="kk">Status <span style="color:var(--ink-3)">(Law VII)</span></span><b id="status">—</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ LOOK INSIDE ═══ -->
+<style>
+  .ins{padding-block:clamp(32px,5vw,54px);background:var(--sunk);border-top:1px solid var(--rule)}
+  .ins h2{font-size:clamp(1.4rem,3.2vw,1.9rem);color:var(--teal);margin:0}
+  .ins .lede{color:var(--ink-2);max-width:64ch;margin:12px 0 0;font-size:.95rem}
+  .tabs{display:flex;flex-wrap:wrap;gap:7px;margin:24px 0 0}
+  .tabs button{font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;padding:9px 15px;
+    border-radius:7px;border:1px solid var(--rule);background:var(--surface);color:var(--ink-2)}
+  .tabs button[aria-selected=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+  .pane{margin-top:18px;background:var(--surface);border:1px solid var(--rule);
+    border-radius:10px;padding:clamp(16px,3vw,26px)}
+  .pane[hidden]{display:none}
+  .pane h3{font-size:1.02rem;margin:22px 0 7px;color:var(--teal)}
+  .pane h3:first-child{margin-top:0}
+  .pane p{margin:0 0 11px;font-size:.92rem;color:var(--ink-2);max-width:66ch}
+  .pane p:last-child{margin-bottom:0}
+  .tree{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;width:100%;
+    border-collapse:collapse}
+  .tree td{padding:6px 10px 6px 0;border-bottom:1px solid var(--field-rule);vertical-align:top}
+  .tree td.f{white-space:nowrap;color:var(--teal);font-weight:600}
+  .tree td.z{white-space:nowrap;color:var(--ink-3);text-align:right;font-variant-numeric:tabular-nums}
+  .tree td.w{font-family:var(--sans);color:var(--ink-2);font-size:.85rem;min-width:0}
+  .tree tr.dir td.f{color:var(--ink-3);font-weight:400}
+  .pane table.d{border-collapse:collapse;width:100%;font-size:.85rem;margin:4px 0 14px}
+  .pane table.d th{text-align:left;padding:7px 9px;border-bottom:2px solid var(--rule);
+    font-size:.74rem;letter-spacing:.055em;text-transform:uppercase;color:var(--ink-3)}
+  .pane table.d td{padding:7px 9px;border-bottom:1px solid var(--field-rule);color:var(--ink-2)}
+  .pane table.d td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pane .win{color:var(--good);font-weight:600}
+  .pane .tie{color:var(--warn);font-weight:600}
+  .pull{border-left:3px solid var(--amber);padding:2px 0 2px 15px;margin:14px 0;
+    font-family:var(--serif);font-style:italic;font-size:1.04rem;color:var(--ink);max-width:62ch}
+  .cmd{background:var(--sunk);border:1px solid var(--field-rule);border-radius:7px;
+    padding:13px 15px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.79rem;
+    color:var(--ink-2);overflow-x:auto;margin:10px 0 0;white-space:pre}
+  .caveat{margin-top:16px;padding:14px 16px;background:var(--sunk);border-radius:8px;
+    border:1px solid var(--field-rule)}
+  /* only the label, never a bold word inside the paragraph */
+  .caveat > b:first-child{display:block;font-size:.84rem;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+  .caveat p b{color:var(--ink)}
+  .caveat p{font-size:.88rem;margin:0}
+</style>
+<section class="ins" id="inside"><div class="wrap">
+  <p class="k">Before you download anything</p>
+  <h2>Look inside</h2>
+  <p class="lede">Everything in the repository, the method behind it, and what it actually found &mdash;
+     including where the six numbers did <em>not</em> beat an ordinary attribute a planner already has.
+     Read it here. Download it only if you want to run it.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-files"   aria-controls="p-files"   aria-selected="true">What is in it</button>
+    <button role="tab" id="t-method"  aria-controls="p-method"  aria-selected="false">How it works</button>
+    <button role="tab" id="t-results" aria-controls="p-results" aria-selected="false">What it found</button>
+  </div>
+
+  <!-- ── files ── -->
+  <div class="pane" id="p-files" role="tabpanel" aria-labelledby="t-files">
+    <p>Thirteen files, 2.6&nbsp;MB, MIT licence. The two <code>.md</code> files and every
+       <code>.csv</code> open in any text editor or in Excel &mdash; no Python needed to read them.</p>
+    <div class="tw"><table class="tree">
+      <tr><td class="f">WALKTHROUGH.md</td><td class="z">4.2 KB</td>
+          <td class="w">Plain-English tour of the simulator, for a reader judging the evidence without reading code. <b>Start here.</b></td></tr>
+      <tr><td class="f">README.md</td><td class="z">5.7 KB</td>
+          <td class="w">Full method, the results table, and a section on where this code and the book differ.</td></tr>
+      <tr><td class="f">simulate.py</td><td class="z">17.4 KB</td>
+          <td class="w">Builds 300 plants and ~3,300 parts, runs ten years of operating days under three buying rules.</td></tr>
+      <tr><td class="f">analyze.py</td><td class="z">4.7 KB</td>
+          <td class="w">Scores each of the six numbers against the specific failure it claims to predict &mdash; and against the ordinary attributes a planner already has.</td></tr>
+      <tr><td class="f">sweep.py</td><td class="z">2.4 KB</td>
+          <td class="w">Runs the typical buyer and the book's buyer across seven service settings.</td></tr>
+      <tr><td class="f">companion-workbook.xlsx</td><td class="z">12 KB</td>
+          <td class="w">The same workbook offered above, bundled so the repository stands alone.</td></tr>
+      <tr class="dir"><td class="f">out300/</td><td class="z">6.5 MB</td>
+          <td class="w">The results of the run reported in the book, so you can check the analysis without re-simulating.</td></tr>
+      <tr><td class="f">&nbsp;&nbsp;baseline.csv</td><td class="z">3.8 MB</td>
+          <td class="w">One row per part per buyer: every input, every one of the six numbers, the service achieved, the stock held, the lead time that emerged.</td></tr>
+      <tr><td class="f">&nbsp;&nbsp;capacity.csv</td><td class="z">1.3 MB</td>
+          <td class="w">The same parts with capacity added at the constraint instead.</td></tr>
+      <tr><td class="f">&nbsp;&nbsp;smoothing.csv</td><td class="z">1.3 MB</td>
+          <td class="w">The same parts with the demand signal smoothed instead. Numbers 6 is scored on which of these two actually helped more.</td></tr>
+      <tr class="dir"><td class="f">out_sweep/sweep.csv</td><td class="z">491 B</td>
+          <td class="w">Seven service settings, two buyers.</td></tr>
+      <tr><td class="f">requirements.txt</td><td class="z">24 B</td>
+          <td class="w">numpy and pandas. Nothing else.</td></tr>
+      <tr><td class="f">LICENSE</td><td class="z">1.1 KB</td>
+          <td class="w">MIT. Use it, change it, publish what you find.</td></tr>
+    </table></div>
+  </div>
+
+  <!-- ── method ── -->
+  <div class="pane" id="p-method" role="tabpanel" aria-labelledby="t-method" hidden>
+    <h3>The question it answers</h3>
+    <p>The book claims six ratios identify parts that are about to cause trouble. On real data that
+       claim can be argued about forever, because you never see what would have happened if the buyer
+       had done something else. In a simulation you can: run the same part, with the same demand,
+       through different buying rules, and compare. That is the whole design. Everything else is
+       bookkeeping.</p>
+
+    <h3>What gets built</h3>
+    <p>300 plants, each with a supplier that has one constrained resource &mdash; a furnace, a machining
+       cell &mdash; and a catalogue of purchased parts competing for it. About 3,300 parts in all, each
+       with its own demand mean and variability, its own minimum lot, its own quoted lead time. Then
+       1,200 days of warm-up, thrown away so nothing depends on how the shelves happened to be stocked
+       on day one, and 3,600 measured days.</p>
+
+    <h3>The one design decision that matters</h3>
+    <p class="pull">Lead time is not drawn from a distribution. It emerges.</p>
+    <p>Most supply chain simulations sample a lead time &mdash; "this order took 54 days" &mdash; which
+       builds the answer into the question, because the lead time cannot then respond to load. Here the
+       supplier is a queue with finite hours. Orders arrive, wait behind other orders, get set up, get
+       run. If the catalogue asks for more hours than the constraint has, the queue grows and lead times
+       stretch on their own.</p>
+    <p>This is why the simulation can say anything about utilization at all. Nobody told it that 85% is
+       a wall. The wall is what the queue does.</p>
+
+    <h3>The three buyers</h3>
+    <p>Same parts, same demand, same supplier. Only the buying rule changes &mdash; and all three see
+       identical demand, from the same random numbers, deliberately. Any difference in outcome is caused
+       by the rule and nothing else.</p>
+    <table class="d">
+      <thead><tr><th>Buyer</th><th>Lead time it plans on</th><th>Buffer it holds</th><th>Who this is</th></tr></thead>
+      <tbody>
+        <tr><td><b>A</b></td><td>the quoted one</td><td><code>&sigma;<sub>d</sub> &times; &radic;L</code></td><td>the typical planner</td></tr>
+        <tr><td><b>B</b></td><td>the quoted one</td><td>the correct formula, including lead-time variance</td><td>isolates the formula error</td></tr>
+        <tr><td><b>C</b></td><td>the one it <em>measured</em></td><td>the correct formula</td><td>the book's method</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Run it yourself</h3>
+    <p>The results of the run reported in the book are already in <code>out300/</code>, so you can run
+       the analysis first and see the table before committing fifteen minutes to the simulation.</p>
+    <div class="cmd">pip install -r requirements.txt
+python analyze.py  --out out300                 # seconds, uses the published results
+python simulate.py --plants 300 --out out300    # about 15 minutes, regenerates them</div>
+    <p class="pull" style="margin-top:18px">If the two disagree, the code is right and the book is wrong.</p>
+  </div>
+
+  <!-- ── results ── -->
+  <div class="pane" id="p-results" role="tabpanel" aria-labelledby="t-results" hidden>
+    <p>Each number is scored against the specific failure it claims to predict, not against trouble in
+       general. <b>Separation</b> is the probability that a troubled part scores worse than a healthy
+       one: 0.50 is a coin toss, 1.00 is perfect. Each is also scored against the ordinary attributes a
+       planner already has &mdash; annual volume, quoted lead time, demand variability. A number that
+       cannot beat annual volume is not earning its place.</p>
+    <table class="d">
+      <thead><tr><th>Number</th><th>Tested against</th><th class="n">Separation</th>
+        <th class="n">Best ordinary attribute</th></tr></thead>
+      <tbody>
+        <tr><td>1 &middot; Utilization</td><td>lead time past twice the published figure</td>
+            <td class="n">0.77</td><td class="n tie">0.80 &mdash; quoted lead time</td></tr>
+        <tr><td>2 &middot; Interval honesty</td><td>service lost by trusting the published date</td>
+            <td class="n win">0.91</td><td class="n">0.70 &mdash; annual volume</td></tr>
+        <tr><td>3 &middot; Recovery time</td><td>the part running short</td>
+            <td class="n">0.74</td><td class="n tie">0.74 &mdash; demand variability</td></tr>
+        <tr><td>4 &middot; Lot coverage</td><td>the order ceasing to carry demand</td>
+            <td class="n win">0.94</td><td class="n">0.65 &mdash; demand variability</td></tr>
+        <tr><td>6 &middot; Lead-time share</td><td>capacity beating demand smoothing</td>
+            <td class="n win">0.97</td><td class="n">0.72 &mdash; demand variability</td></tr>
+      </tbody>
+    </table>
+
+    <div class="caveat">
+      <b>Read the last column honestly</b>
+      <p>Number 3 <b>ties</b> the naive coefficient of variation. Number 1 <b>does not beat</b> the quoted
+         lead time &mdash; though that comparison is unfair, since the quoted lead time is the denominator
+         of the outcome being predicted. <b>Number 5 is not in the table at all</b>, because it could not
+         be validated on one supplier tier: measured as plant-level medians, the correlation is 0.06, and
+         holding utilization constant it falls to &minus;0.13 while utilization itself tracks that same
+         deviation at 0.80. Plant means give 0.85 and answer a different question, so the aggregation
+         matters.</p>
+    </div>
+
+    <h3>What the three buyers achieved</h3>
+    <table class="d">
+      <thead><tr><th>Buyer</th><th class="n">Parts below 95% service</th><th class="n">Days of cover held</th></tr></thead>
+      <tbody>
+        <tr><td><b>A</b> &mdash; quoted lead time, common formula</td><td class="n">34.0%</td><td class="n">11.8</td></tr>
+        <tr><td><b>B</b> &mdash; quoted lead time, correct formula</td><td class="n">23.5%</td><td class="n">13.1</td></tr>
+        <tr><td><b>C</b> &mdash; measured lead time, correct formula</td><td class="n win">15.6%</td><td class="n">14.5</td></tr>
+      </tbody>
+    </table>
+    <p>Across seven service settings, buyer A cannot be driven past 13.9 days of cover at any setting and
+       bottoms out at 20% of parts below 95% service. Buyer C reaches 1.3%. In the narrow band where both
+       can operate, the two are within half a point of each other.</p>
+
+    <div class="caveat">
+      <b>What it does not model</b>
+      <p>Machine breakdowns. Rework and scrap. Expediting. Multi-tier networks. Engineering changes.
+         Correlated failures across parts that share a supplier &mdash; which the book itself flags as the
+         gap that matters most. These are mechanism checks: they show that the stated cause produces the
+         stated effect in a world where nothing else is going on. They are not a forecast of what any
+         particular plant will save.</p>
+    </div>
+
+    <div class="caveat">
+      <b>Where this code and the book differ</b>
+      <p>Two definitions here are not the ones the book prescribes, and both are stated in Chapter 0
+         rather than left for a reader to discover. <b>Number 2</b> is computed as mean measured lead time
+         over quoted lead time, not as the realized interval between receipts over the published interval
+         &mdash; same question, neighboring quantity. <b>The buffer</b> uses the lead time alone in its
+         variance term where the book uses the effective lead time; in aggregate the buffers here are
+         about 9% smaller. Neither changes which number separates what.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ═══ ERRATA ═══ -->
+<style>
+  .err{background:var(--sunk);border-block:1px solid var(--rule);padding-block:clamp(30px,4vw,48px)}
+  .err table{margin-top:16px;font-size:.88rem}
+  .err td{color:var(--ink-2)}
+  .err td.d{white-space:nowrap;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .err .inv{margin-top:20px;font-style:italic;color:var(--ink-2);font-family:var(--serif);
+    font-size:1.05rem;border-left:3px solid var(--amber);padding-left:15px;max-width:60ch}
+</style>
+<section class="err"><div class="wrap">
+  <p class="k">First edition</p>
+  <h2 style="font-size:clamp(1.3rem,3vw,1.7rem)">Errata and corrections</h2>
+  <p style="color:var(--ink-2);max-width:62ch;margin:12px 0 0;font-size:.93rem">
+     Corrections to the printed text appear here as they are found, newest first.</p>
+  <div class="tw"><table><thead><tr><th class="d" style="width:7.5em">Date</th><th style="width:6em">Page</th>
+    <th>Correction</th></tr></thead>
+    <tbody><tr><td class="d">—</td><td>—</td>
+      <td>No published errata yet. First edition, first printing.</td></tr></tbody></table></div>
+  <p class="inv">If a playbook fails in your environment, a fundamental condition was incomplete —
+     and I would rather hear it than not.</p>
+</div></section>
+
+<!-- ═══ ALSO IN THE LIBRARY ═══ -->
+<style>
+  .also{padding-block:clamp(30px,4vw,48px)}
+  .also .row{display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:18px}
+  .also .c{border:1px solid var(--rule);border-radius:9px;padding:15px;background:var(--surface);min-width:0}
+  .also .c b{display:block;font-size:.93rem;margin-bottom:4px}
+  .also .c span{font-size:.82rem;color:var(--ink-3)}
+  .also .back{display:inline-block;margin-top:20px;background:var(--teal);color:var(--bg);
+    text-decoration:none;font-weight:600;font-size:.88rem;padding:11px 17px;border-radius:7px}
+</style>
+<section class="also wrap">
+  <p class="k">Also in the library</p>
+  <h2 style="font-size:clamp(1.3rem,3vw,1.7rem)">Tools for the other books</h2>
+  <div class="row">
+    <div class="c"><b>The End of Bad Luck in Supply Chain</b><span>Checklists in preparation</span></div>
+    <div class="c"><b>The Enterprise Operating Doctrine</b><span>Twelve playbooks in preparation</span></div>
+    <div class="c"><b>The Evidence Lab</b><span>Forensic case studies, in production</span></div>
+  </div>
+  <a class="back" href="../">All books, checklists &amp; tools &rarr;</a>
+</section>
+
+<footer style="border-top:1px solid var(--rule);padding-block:22px;font-size:.81rem;color:var(--ink-3)">
+  <div class="wrap">
+    <div style="background:var(--sunk);border:1px dashed var(--rule);border-radius:9px;padding:13px 16px;
+      margin-bottom:14px;color:var(--ink-2)"><b>Before publishing:</b> set the three URLs in the
+      <code>LINKS</code> object at the top of the script, then delete this box.</div>
+    <p>&copy; 2026 Ruben Favela. Book text and figures all rights reserved. Accompanying code under MIT.</p>
+  </div>
+</footer>
+
+<script>
+/* ═══ LINKS — set these three before publishing ═══ */
+const LINKS = {
+  repo:     "https://github.com/solveslab/what-intuition-cannot-see",
+  // Both packages sit in this same folder, so the buttons work the moment the site is up.
+  workbook: "companion-workbook.xlsx",
+  zip:      "what-intuition-cannot-see-repo.zip"
+};
+for (const [id,k] of [["dl-gh","repo"],["dl-xlsx","workbook"],["dl-zip","zip"]]) {
+  const el = document.getElementById(id); if (!el) continue;
+  const url = LINKS[k];
+  // A link that was never filled in is hidden rather than shipped dead.
+  if (!url || url.indexOf("REPLACE-ME") >= 0) { const c = el.closest(".dlb,.btnrow>*") || el; c.style.display = "none"; continue; }
+  el.href = url;
+  if (url.indexOf("://") < 0) el.setAttribute("download", "");   // our own file: save it, don't navigate
+}
+
+/* ═══ The Six Numbers — identical arithmetic to the companion workbook ═══ */
+const CLASSES = ["Absent","Folk memory","Legal fiction","Stated (policy)","Physical fact"];
+const INPUTS = [
+  {k:"Rh", l:"Hours a day the constraint actually produces", h:"all parts, all customers", v:15, u:"h / day"},
+  {k:"H",  l:"Hours a day the constraint is available", v:16, u:"h / day"},
+  {k:"T_real", l:"Realized interval between receipts", h:"90th percentile", v:46, u:"days"},
+  {k:"T_pub",  l:"Published interval", v:10, u:"days"},
+  {k:"K",  l:"Sustained recovery rate when told to catch up", v:300, u:"units / wk"},
+  {k:"mu", l:"Mean demand", v:126, u:"units / wk"},
+  {k:"sigma_d", l:"Demand standard deviation", v:38, u:"units / wk"},
+  {k:"T_order", l:"Our release interval", v:10, u:"days"},
+  {k:"Qmin", l:"Supplier minimum lot", v:120, u:"units"},
+  {k:"sigma_O", l:"Standard deviation of our order releases", h:"same bucket as \u03c3<sub>d</sub>", v:183, u:"units"},
+  {k:"L_days", l:"Measured lead time", v:58, u:"days"},
+  {k:"sigma_L_days", l:"Lead-time standard deviation", v:18, u:"days"},
+  {k:"p", l:"Forecast window", v:26, u:"weeks"},
+  {k:"service", l:"Service level", v:0.95, u:"", step:0.01, min:0.50, max:0.9999}
+];
+const FEEDS = {1:["Rh","H"], 2:["T_real","T_pub"],
+  3:["K","mu","service","L_days","T_order","sigma_d","sigma_L_days"],
+  4:["mu","T_order","Qmin"], 5:["sigma_O","sigma_d","L_days","T_order","p"],
+  6:["mu","sigma_L_days","L_days","T_order","sigma_d"]};
+const META = [
+  {n:1,name:"Utilization of the constraint",thr:0.85,dir:"<="},
+  {n:2,name:"Realized \u00f7 published interval",thr:2.0,dir:"<="},
+  {n:3,name:"Recovery time",thr:2.0,dir:"<="},
+  {n:4,name:"Lot coverage",thr:3.0,dir:">="},
+  {n:5,name:"Amplification \u00f7 floor",thr:2.0,dir:"<="},
+  {n:6,name:"Lead-time share of the buffer",thr:0.5,dir:"<="}
+];
+function normsinv(q){
+  if(!(q>0&&q<1)) return NaN;
+  const a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,
+           1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00],
+    b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,
+       6.680131188771972e+01,-1.328068155288572e+01],
+    c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,
+       -2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00],
+    d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00];
+  const pl=0.02425, ph=1-pl; let x;
+  if(q<pl){const u=Math.sqrt(-2*Math.log(q));
+    x=(((((c[0]*u+c[1])*u+c[2])*u+c[3])*u+c[4])*u+c[5])/((((d[0]*u+d[1])*u+d[2])*u+d[3])*u+1);}
+  else if(q<=ph){const u=q-0.5,r=u*u;
+    x=(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*u/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);}
+  else{const u=Math.sqrt(-2*Math.log(1-q));
+    x=-(((((c[0]*u+c[1])*u+c[2])*u+c[3])*u+c[4])*u+c[5])/((((d[0]*u+d[1])*u+d[2])*u+d[3])*u+1);}
+  return x;
+}
+const DEF = Object.fromEntries(INPUTS.map(i=>[i.k,i.v]));
+const DEFP = {Rh:4,H:4,T_real:4,T_pub:2,K:2,mu:4,sigma_d:4,T_order:4,
+              Qmin:2,sigma_O:4,L_days:4,sigma_L_days:4,p:3,service:3};
+let st = {v:{...DEF}, p:{...DEFP}};
+
+function compute(v){
+  const L_eff=(v.L_days+v.T_order)/7, sL=v.sigma_L_days/7, z=normsinv(v.service);
+  const DV=v.mu*v.mu*sL*sL, Vt=L_eff*v.sigma_d*v.sigma_d+DV;
+  const sLT=Math.sqrt(Vt), B=z*sLT, am=v.mu*v.T_order/7;
+  const amp=Math.pow(v.sigma_O/v.sigma_d,2), rt=L_eff/v.p, floor=1+2*rt+2*rt*rt;
+  return {L_eff,z,sLT,B,am,amp,floor, six:{
+    1:v.Rh/v.H, 2:v.T_real/v.T_pub, 3:(v.K<=v.mu)?null:B/(v.K-v.mu),
+    4:am/v.Qmin, 5:amp/floor, 6:DV/Vt}};
+}
+function verdict(n,d,ok){
+  if(!ok) return ["check inputs","wa"];
+  if(n===3 && d.six[3]===null) return ["cannot recharge","no"];
+  if(n===5 && d.six[4]<3.0) return ["upper bound (batching)","wa"];
+  const m=META[n-1], val=d.six[n];
+  if(!isFinite(val)) return ["check inputs","wa"];
+  const holds = m.dir==="<=" ? val<=m.thr : val>=m.thr;
+  return [holds?"holds":"fails", holds?"ok":"no"];
+}
+const ib=document.getElementById("inputs");
+for(const i of INPUTS){
+  const tr=document.createElement("tr");
+  tr.innerHTML=`<td class="lab">${i.l}${i.h?`<small>${i.h}</small>`:""}</td>`+
+    `<td style="text-align:right"><input type="number" id="in_${i.k}" step="${i.step||"any"}" `+
+    `${i.min!==undefined?`min="${i.min}" `:""}${i.max!==undefined?`max="${i.max}" `:""}`+
+    `value="${i.v}" aria-label="${i.l}"></td><td class="unit">${i.u}</td>`+
+    `<td><select id="pr_${i.k}" aria-label="Provenance of ${i.l}">`+
+    CLASSES.map((c,x)=>`<option value="${x}">${c}</option>`).join("")+`</select></td>`;
+  ib.appendChild(tr);
+}
+function render(){
+  const v=st.v, ok=INPUTS.every(i=>Number.isFinite(v[i.k])&&v[i.k]>0);
+  const d=compute(v), tb=document.getElementById("six");
+  tb.innerHTML=""; let hold=0;
+  for(const m of META){
+    const [txt,cls]=verdict(m.n,d,ok);
+    if(txt==="holds") hold++;
+    const val=d.six[m.n];
+    const shown=(!ok||val===null||!isFinite(val))?"\u2014":val.toFixed(2);
+    const mr=Math.min(...FEEDS[m.n].map(k=>st.p[k]));
+    const pc = mr===4 ? "" : (mr===3 ? " pol" : " weak");
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td class="n">${m.n}</td><td class="lab">${m.name}</td>`+
+      `<td class="val">${shown}</td>`+
+      `<td class="thr">${m.dir==="<="?"\u2264":"\u2265"}\u2009${m.thr.toFixed(2)}</td>`+
+      `<td><span class="v ${cls}">${txt}</span></td>`+
+      `<td><span class="prov${pc}">${CLASSES[mr]}</span></td>`;
+    tb.appendChild(tr);
+  }
+  const all=[...new Set(Object.values(FEEDS).flat())].map(k=>st.p[k]);
+  const weak=Math.min(...all);
+  const q=document.getElementById("quad");
+  if(!ok){ q.textContent="\u2014"; }
+  else{ const a=d.six[1]<=0.85, b=d.six[2]<=2.0;
+    q.textContent = a&&b?"Stable flow": a&&!b?"Arbitrary neglect": !a&&b?"Borrowed time":"Structural rationing"; }
+  document.getElementById("holding").textContent=hold+" of 6";
+  const w=document.getElementById("weak");
+  w.textContent=CLASSES[weak];
+  w.style.color = weak<3 ? "var(--bad)" : weak===3 ? "var(--warn)" : "var(--good)";
+  const s=document.getElementById("status"), prov=weak<=2;
+  s.textContent=prov?"PROVISIONAL":"MEASURED"; s.className=prov?"sp":"sm";
+  const al=document.getElementById("alert");
+  al.className=ok?"alert":"alert on";
+  if(!ok) al.textContent="Every input must be present and greater than zero. The six above are not valid until they are.";
+  document.getElementById("derived").innerHTML = ok
+    ? `L<sub>eff</sub> <code>${d.L_eff.toFixed(3)}</code> wk &middot; z <code>${d.z.toFixed(3)}</code>`
+      +` &middot; \u03c3<sub>LT</sub> <code>${d.sLT.toFixed(0)}</code> u &middot; buffer`
+      +` <code>${d.B.toFixed(0)}</code> u &middot; order per release <code>${d.am.toFixed(0)}</code> u`
+      +` &middot; amplification <code>${d.amp.toFixed(2)}\u00d7</code> against a floor of`
+      +` <code>${d.floor.toFixed(2)}\u00d7</code>` : "";
+}
+function bind(){
+  for(const i of INPUTS){
+    const inp=document.getElementById("in_"+i.k), sel=document.getElementById("pr_"+i.k);
+    inp.value=st.v[i.k]; sel.value=st.p[i.k];
+    inp.addEventListener("input",()=>{ const n=parseFloat(inp.value);
+      st.v[i.k]= inp.value.trim()==="" ? NaN : n; render(); });
+    sel.addEventListener("change",()=>{ st.p[i.k]=+sel.value; render(); });
+  }
+}
+document.getElementById("reset").addEventListener("click",()=>{
+  st={v:{...DEF},p:{...DEFP}};
+  for(const i of INPUTS){ document.getElementById("in_"+i.k).value=DEF[i.k];
+    document.getElementById("pr_"+i.k).value=DEFP[i.k]; }
+  render();
+});
+document.getElementById("allphys").addEventListener("click",()=>{
+  for(const i of INPUTS){ st.p[i.k]=4; document.getElementById("pr_"+i.k).value=4; }
+  render();
+});
+bind(); render();
+
+/* ═══ Look inside — tabs ═══ */
+(function(){
+  const tabs = [...document.querySelectorAll('.tabs [role=tab]')];
+  if (!tabs.length) return;
+  function show(tab){
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t)));
+  // left/right arrows move between tabs, as a tablist should
+  tabs.forEach((t,i) => t.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const n = tabs[(i + d + tabs.length) % tabs.length];
+    show(n); n.focus();
+  }));
+})();
+</script>
+</body>
+</html>
