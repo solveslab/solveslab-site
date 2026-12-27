@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Add a clip · The SOLVES Lab</title>
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     PRIVATE TOOL — not linked from anywhere on the site, and marked noindex.
+     It writes nothing. It reads the live clips.json, lets you edit the list,
+     and hands you a new clips.json to upload. The only thing that makes a clip
+     appear on solveslab.com is uploading that file.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<style>
+  :root{
+    --nav:#17405C; --accent:#B8812A; --bg:#FFFFFF; --sunk:#F5F6F7;
+    --ink:#15191D; --ink-2:#4C565E; --ink-3:#8A949B; --rule:#E2E5E8;
+    --green:#1F6F4A; --red:#9B2C2C;
+    --serif:"EB Garamond",Garamond,Georgia,serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--sunk);color:var(--ink);font-family:var(--sans);
+    font-size:15px;line-height:1.55}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 18px 70px}
+  h1{font-family:var(--serif);font-size:clamp(1.7rem,5vw,2.3rem);margin:0 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--ink-2);margin:0 0 6px;max-width:62ch}
+  .k{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+    font-weight:700;margin:0 0 7px}
+  .card{background:var(--bg);border:1px solid var(--rule);border-radius:11px;
+    padding:clamp(15px,3vw,22px);margin-top:16px}
+  .card h2{font-size:1.05rem;margin:0 0 3px}
+  .card .hint{font-size:.84rem;color:var(--ink-3);margin:0 0 15px;line-height:1.5}
+  label{display:block;font-size:.8rem;font-weight:600;color:var(--ink-2);margin:12px 0 4px}
+  label span{font-weight:400;color:var(--ink-3)}
+  input,textarea,select{width:100%;font:inherit;font-size:.9rem;padding:9px 11px;
+    border:1px solid var(--rule);border-radius:7px;background:var(--bg);color:var(--ink)}
+  textarea{min-height:66px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--nav);outline-offset:1px}
+  .two{display:grid;gap:0 16px;grid-template-columns:1fr}
+  @media(min-width:680px){.two{grid-template-columns:1fr 1fr}}
+  .chk{display:flex;align-items:flex-start;gap:9px;margin-top:14px;font-size:.87rem;color:var(--ink-2)}
+  .chk input{width:auto;margin-top:3px}
+  button{font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;border-radius:7px;
+    padding:10px 16px;border:1px solid var(--rule);background:var(--bg);color:var(--ink-2)}
+  button:hover{border-color:var(--nav);color:var(--nav)}
+  button.p{background:var(--nav);border-color:var(--nav);color:#fff}
+  button.p:hover{background:#0E2A3D;color:#fff}
+  .row{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;align-items:center}
+  .list{margin-top:6px}
+  .it{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;
+    padding:11px 0;border-bottom:1px solid var(--rule)}
+  .it:last-child{border-bottom:0}
+  .it .st{font-size:.65rem;font-weight:700;letter-spacing:.07em;padding:3px 7px;border-radius:4px;
+    white-space:nowrap}
+  .live{background:#E8F3ED;color:var(--green)}
+  .soon{background:var(--sunk);color:var(--ink-3)}
+  .it b{display:block;font-size:.9rem;font-weight:600}
+  .it small{display:block;color:var(--ink-3);font-size:.78rem;margin-top:1px}
+  .it .acts{display:flex;gap:5px}
+  .it .acts button{padding:5px 9px;font-size:.76rem}
+  .out{margin-top:16px}
+  pre{background:#0E2A3D;color:#D6E3EA;padding:15px;border-radius:9px;overflow:auto;
+    font-size:.74rem;line-height:1.5;max-height:300px;margin:0}
+  .ok{color:var(--green);font-weight:600;font-size:.86rem}
+  .err{color:var(--red);font-weight:600;font-size:.86rem}
+  ol.steps{margin:10px 0 0;padding-left:20px;color:var(--ink-2);font-size:.88rem}
+  ol.steps li{margin-bottom:7px}
+  code{background:var(--sunk);padding:1px 5px;border-radius:4px;font-size:.85em}
+</style>
+</head><body>
+<div class="wrap">
+  <p class="k">Private tool · not linked, not indexed</p>
+  <h1>Add a clip</h1>
+  <p class="sub">Fill the form, press <b>Download clips.json</b>, upload that one file to Cloudflare.
+     The clip is live. You never touch HTML.</p>
+
+  <!-- ── 1. the form ── -->
+  <div class="card">
+    <h2>This week's clip</h2>
+    <p class="hint">Upload the video to YouTube first (unlisted is fine — it still plays on your page),
+       then paste its id here. The id is the part after <code>v=</code> in the YouTube address.</p>
+
+    <label for="f-step">Which SOLVES step does it show?</label>
+    <select id="f-step">
+      <option>Statement</option><option>Observation</option><option selected>Localization</option>
+      <option>Verification</option><option>Elimination</option><option>Standardization</option>
+    </select>
+
+    <label for="f-yt">YouTube id <span>— or leave empty and upload videos/&lt;id&gt;.mp4 yourself</span></label>
+    <input id="f-yt" placeholder="dQw4w9WgXcQ" autocomplete="off">
+
+    <div class="two">
+      <div>
+        <label for="f-ten">Title · English</label>
+        <input id="f-ten" placeholder="The noisy pump" autocomplete="off">
+        <label for="f-nen">One line · English</label>
+        <textarea id="f-nen" placeholder="A fault everyone could hear and nobody had measured."></textarea>
+      </div>
+      <div>
+        <label for="f-tes">Title · Spanish</label>
+        <input id="f-tes" placeholder="La bomba ruidosa" autocomplete="off">
+        <label for="f-nes">One line · Spanish</label>
+        <textarea id="f-nes" placeholder="Una falla que todos oían y nadie había medido."></textarea>
+      </div>
+    </div>
+
+    <label for="f-id">Short name <span>— letters and dashes only; used for the file name</span></label>
+    <input id="f-id" placeholder="noisy-pump" autocomplete="off">
+
+    <div class="chk">
+      <input type="checkbox" id="f-ready" checked>
+      <label for="f-ready" style="margin:0;font-weight:400">Show it now.
+        Untick to leave it as an <i>in production</i> card.</label>
+    </div>
+
+    <div class="row">
+      <button class="p" id="add">Add to the list</button>
+      <button id="clear">Clear the form</button>
+      <span id="msg"></span>
+    </div>
+  </div>
+
+  <!-- ── 2. the list ── -->
+  <div class="card">
+    <h2>The list, in page order</h2>
+    <p class="hint">This is what the <em>How it works</em> section will show, top to bottom.</p>
+    <div class="list" id="list"></div>
+  </div>
+
+  <!-- ── 3. the file ── -->
+  <div class="card">
+    <h2>Publish it</h2>
+    <ol class="steps">
+      <li>Press <b>Download clips.json</b> below.</li>
+      <li>Cloudflare dashboard → <b>Workers &amp; Pages</b> → your project → <b>Deployments</b> →
+          upload static files.</li>
+      <li>Upload the whole <code>site</code> folder contents again with the new
+          <code>clips.json</code> in it, exactly as you did before.</li>
+      <li>Reload solveslab.com. The clip is there.</li>
+    </ol>
+    <div class="row">
+      <button class="p" id="dl">Download clips.json</button>
+      <button id="copy">Copy to clipboard</button>
+      <span id="msg2"></span>
+    </div>
+    <div class="out"><pre id="json">—</pre></div>
+  </div>
+</div>
+
+<script>
+/* Reads clips.json, lets you edit the list, hands back a new clips.json.
+   Writes nothing anywhere — the upload is what publishes. */
+let CLIPS = [];
+const $ = id => document.getElementById(id);
+const esc = t => String(t??"");
+const slug = t => esc(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
+
+function say(el, text, bad){ el.textContent = text; el.className = bad ? "err" : "ok";
+  setTimeout(() => { el.textContent = ""; }, 4000); }
+
+function paint(){
+  const L = $("list");
+  if (!CLIPS.length){ L.innerHTML = '<p class="hint" style="margin:0">Nothing yet.</p>'; }
+  else L.innerHTML = CLIPS.map((c,i) => {
+    const live = c.ready && (c.youtube || "").trim();
+    const where = (c.youtube||"").trim() ? "YouTube " + c.youtube
+                : c.ready ? "videos/" + c.id + ".mp4" : "no video yet";
+    return `<div class="it">
+      <span class="st ${c.ready?"live":"soon"}">${c.ready?"LIVE":"SOON"}</span>
+      <span><b>${esc((c.en||[])[0])}</b><small>${esc(c.tag)} &middot; ${esc(where)}</small></span>
+      <span class="acts">
+        <button data-up="${i}" ${i===0?"disabled":""}>&uarr;</button>
+        <button data-dn="${i}" ${i===CLIPS.length-1?"disabled":""}>&darr;</button>
+        <button data-rm="${i}">Remove</button>
+      </span></div>`;
+  }).join("");
+  $("json").textContent = JSON.stringify({clips: CLIPS}, null, 2);
+}
+
+$("list").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const up = b.dataset.up, dn = b.dataset.dn, rm = b.dataset.rm;
+  if (up !== undefined){ const i=+up; [CLIPS[i-1],CLIPS[i]]=[CLIPS[i],CLIPS[i-1]]; }
+  else if (dn !== undefined){ const i=+dn; [CLIPS[i+1],CLIPS[i]]=[CLIPS[i],CLIPS[i+1]]; }
+  else if (rm !== undefined){ CLIPS.splice(+rm,1); }
+  paint();
+});
+
+$("add").addEventListener("click", () => {
+  const ten=$("f-ten").value.trim(), tes=$("f-tes").value.trim();
+  if (!ten){ say($("msg"),"An English title is needed.",true); return; }
+  const id = slug($("f-id").value.trim() || ten);
+  if (!id){ say($("msg"),"That short name has no usable letters.",true); return; }
+  if (CLIPS.some(c => c.id === id)){ say($("msg"),"A clip already uses the short name “"+id+"”.",true); return; }
+  // a YouTube id is 11 characters; a pasted full address is salvaged rather than rejected
+  let yt = $("f-yt").value.trim();
+  const m = yt.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+  if (m) yt = m[1];
+  if (yt && !/^[A-Za-z0-9_-]{11}$/.test(yt)){
+    say($("msg"),"That does not look like a YouTube id. Paste the whole address instead.",true); return; }
+  CLIPS.push({ id, tag:$("f-step").value, ready:$("f-ready").checked, youtube:yt,
+    en:[ten, $("f-nen").value.trim()], es:[tes||ten, $("f-nes").value.trim() || $("f-nen").value.trim()] });
+  ["f-yt","f-ten","f-nen","f-tes","f-nes","f-id"].forEach(k => $(k).value = "");
+  paint(); say($("msg"), "Added. Now download the file.");
+});
+
+$("clear").addEventListener("click", () =>
+  ["f-yt","f-ten","f-nen","f-tes","f-nes","f-id"].forEach(k => $(k).value = ""));
+
+$("dl").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify({clips: CLIPS}, null, 2)+"\n"], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "clips.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  say($("msg2"), "Downloaded. Upload it to Cloudflare.");
+});
+
+$("copy").addEventListener("click", async () => {
+  const text = JSON.stringify({clips: CLIPS}, null, 2);
+  try { await navigator.clipboard.writeText(text); say($("msg2"),"Copied."); }
+  catch { const r=document.createRange(); r.selectNode($("json"));
+    getSelection().removeAllRanges(); getSelection().addRange(r);
+    say($("msg2"),"Select-all is ready — press Ctrl+C.",true); }
+});
+
+fetch("clips.json", {cache:"no-cache"})
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => { CLIPS = Array.isArray(d?.clips) ? d.clips : []; paint(); })
+  .catch(() => { CLIPS = []; paint();
+    say($("msg2"), "Could not read the live clips.json — starting from an empty list.", true); });
+</script>
+</body></html>

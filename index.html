@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The SOLVES Lab</title>
+<meta name="claude:search" content="Bilingual English and Spanish site of Ruben Favela, who works on chronic failure in manufacturers whose output depends on parts bought from suppliers they do not control. States six contrarian beliefs about why plants fail, presents the named SOLVES method and other instruments, and lets a visitor run a six-question diagnostic that returns the first read he would give their operation. Also lists three books, peer-reviewed papers and free open tools.">
+<meta name="description" content="The SOLVES Lab — stop guessing, start solving, get your life back. The SOLVES method, a free diagnostic, books and open validation code.">
+<style>
+  :root{
+    --nav:#17405C; --nav-d:#0E2A3D; --accent:#B8812A;
+    /* --accent reads at 3.4:1 on white — fine for large marks, too light for small
+       uppercase. --accent-ink is the same hue stepped to 4.8:1 for label-sized text. */
+    --accent-ink:#96691F;
+    --bg:#FFFFFF; --sunk:#F5F6F7; --surface:#FFFFFF;
+    --ink:#15191D; --ink-2:#4C565E; --ink-3:#8A949B;
+    --rule:#E2E5E8; --red:#9B2C2C; --green:#1F6F4A;
+    --shadow:0 1px 2px rgba(21,25,29,.05),0 8px 26px rgba(21,25,29,.07);
+    --serif:"EB Garamond",Garamond,Georgia,serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --nav:#8FC2E0; --nav-d:#0A1419; --accent:#E0A94A;
+    --bg:#0D1114; --sunk:#131A1E; --surface:#161E23;
+    --ink:#EDF1F3; --ink-2:#AEBAC1; --ink-3:#7C878E;
+    --rule:#243037; --red:#F09191; --green:#85D4AB;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 26px rgba(0,0,0,.45); color-scheme:dark}}
+  :root[data-theme="dark"]{
+    --nav:#8FC2E0; --nav-d:#0A1419; --accent:#E0A94A;
+    --bg:#0D1114; --sunk:#131A1E; --surface:#161E23;
+    --ink:#EDF1F3; --ink-2:#AEBAC1; --ink-3:#7C878E;
+    --rule:#243037; --red:#F09191; --green:#85D4AB;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 26px rgba(0,0,0,.45); color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+       font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.14;text-wrap:balance;margin:0}
+  a{color:var(--nav)}
+  .wrap{max-width:1080px;margin:0 auto;padding-inline:22px}
+  .narrow{max-width:740px}
+  .kicker{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#667079;font-weight:600;margin:0 0 10px}
+  /* #667079, not --ink-3: label-sized uppercase needs 4.5:1 and --ink-3 gives 2.86:1 on the sunk panels */
+  h2.sect{font-size:clamp(1.6rem,3.6vw,2.2rem)}
+  .lede{font-size:1.05rem;color:var(--ink-2);max-width:68ch}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+
+<!-- ═══ TOP BAR ═══ -->
+<style>
+  .top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+  .top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding-block:11px;max-width:1080px;margin:0 auto;padding-inline:22px}
+  .top .nm{font-family:var(--serif);font-size:1.05rem;font-weight:600;white-space:nowrap}
+  .top nav{display:flex;gap:17px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+  .top nav a{font-size:.83rem;color:var(--ink-2);text-decoration:none;font-weight:500}
+  .top nav a:hover{color:var(--nav)}
+  @media(max-width:800px){.top nav a.hideable{display:none}}
+  .lang{display:flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+  .lang button{font:inherit;font-size:.74rem;font-weight:600;padding:5px 10px;border:0;cursor:pointer;
+    background:transparent;color:#667079}   /* the unselected half is still a control: keep it legible */
+  .lang button[aria-pressed="true"]{background:var(--nav);color:var(--bg)}
+</style>
+<div class="top"><div class="in">
+  <span class="nm" id="brandname">The SOLVES Lab</span>
+  <nav>
+    <a class="hideable" href="#firstread" data-i18n="nav2">First read</a>
+    <a class="hideable" href="#solves" data-i18n="nav3">SOLVES</a>
+    <a class="hideable" href="#lessons" data-i18n="nav6">Lessons</a>
+    <a class="hideable" href="#proof" data-i18n="nav4">Proof</a>
+    <a class="hideable" href="library/" data-i18n="nav7">Library</a>
+    <a href="#work" data-i18n="nav5">Take it</a>
+    <span class="lang">
+      <button type="button" id="lang-en" aria-pressed="true">EN</button>
+      <button type="button" id="lang-es" aria-pressed="false">ES</button>
+    </span>
+  </nav>
+</div></div>
+
+<!-- ═══ HERO ═══ -->
+<style>
+  .hero{padding-block:clamp(36px,6vw,72px) clamp(30px,5vw,54px)}
+  .hero-inner{max-width:760px}
+  .hero .for{font-size:.74rem;letter-spacing:.15em;text-transform:uppercase;color:var(--nav);
+    font-weight:700;margin:0 0 16px;max-width:46ch;line-height:1.5}
+  .hero .scene{font-family:var(--serif);font-size:clamp(1.08rem,2.4vw,1.32rem);font-style:italic;
+    color:var(--ink-2);max-width:40ch;margin:0 0 18px;padding-left:16px;border-left:2px solid var(--accent)}
+  .hero h1{font-size:clamp(2.1rem,6vw,3.9rem);letter-spacing:-.015em;max-width:15ch}
+  .hero h1 em{font-style:italic;color:var(--nav)}
+  .hero .mission{margin:22px 0 0;font-size:1.1rem;color:var(--ink-2);max-width:58ch}
+  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+  .cta a{text-decoration:none;font-weight:600;font-size:.9rem;padding:12px 19px;border-radius:7px}
+  .cta .a1{background:var(--nav);color:var(--bg)}
+  .cta .a2{border:1.5px solid var(--rule);color:var(--ink)}
+  .hero .sig{margin:24px 0 0;padding-top:16px;border-top:1px solid var(--rule);
+    font-size:.82rem;color:var(--ink-3);max-width:58ch}
+  .shot{position:relative;max-width:290px;justify-self:center}
+  .shot img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:var(--shadow)}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="hero-inner">
+    <p class="for" data-i18n="forwho">For manufacturers whose output depends on a factory they do not own</p>
+    <p class="scene" data-i18n="scene">The meeting starts at eight. Everyone in the room already knows
+       the line stopped. What they are waiting to hear is why you did not see it coming.</p>
+    <h1 data-i18n="h1html" data-html="1">Stop guessing. Start solving. <em>Get your life back.</em></h1>
+    <p class="mission" data-i18n="mission">The SOLVES Lab turns chronic industrial problems into
+       irreversible projects — with facts, physics and empathy. Not another framework. A way of
+       finding the one measurement nobody took, and then making the failure impossible.</p>
+    <div class="cta">
+      <a class="a1" href="#firstread" data-i18n="cta1">Get a first read on your operation — 60 seconds</a>
+      <a class="a2" href="#lessons" data-i18n="cta2">See a lesson</a>
+    </div>
+  </div>
+</div></header>
+
+<!-- ═══ THE MISSION ═══ -->
+<style>
+  .teach{background:#17405C;color:#E9EFF3;padding-block:clamp(30px,4.5vw,46px)}
+  .teach p{margin:0;max-width:66ch;font-family:var(--serif);
+    font-size:clamp(1.14rem,2.6vw,1.5rem);line-height:1.36}
+  .teach p b{color:#F9B53A;font-weight:600}
+  .teach .s{display:block;font-family:var(--sans);font-size:.93rem;color:#A9C7CA;
+    margin-top:14px;max-width:64ch;line-height:1.6}
+</style>
+<section class="teach"><div class="wrap">
+  <p data-i18n="misshtml" data-html="1"><b>We teach this so that fewer people get blamed for
+     physics.</b> We have both watched capable engineers carry a system&rsquo;s failure as though it
+     were their own, with nobody to show them what they were looking at. That is a teaching problem,
+     and teaching problems are solvable.
+     <span class="s">Every lesson here is free and stays free &mdash; not a sample of a course, the
+     whole method, in the open, so that it outlives us.</span></p>
+</div></section>
+
+<!-- ═══ THE BOUNDARY — Figure 1.1, drawn ═══ -->
+<style>
+  .bdy{padding-block:clamp(40px,6vw,70px)}
+  .bdy .lede{margin-top:12px}
+  .bd{display:grid;gap:0;margin-top:30px;grid-template-columns:minmax(0,1fr);
+    border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--surface)}
+  @media(min-width:900px){.bd{grid-template-columns:1fr auto 1fr}}
+  .bd .side{padding:clamp(18px,2.6vw,26px);min-width:0}
+  .bd .side .h{font-size:.71rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;
+    color:var(--accent-ink);margin:0 0 9px}
+  .bd .side .big{font-family:var(--serif);font-size:clamp(1.2rem,2.6vw,1.55rem);line-height:1.25;
+    margin:0 0 11px;color:var(--ink)}
+  .bd .side ul{margin:0;padding:0;list-style:none}
+  .bd .side li{font-size:.87rem;color:var(--ink-2);line-height:1.5;padding:5px 0 5px 15px;
+    position:relative}
+  .bd .side li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:1px;
+    background:var(--ink-3)}
+  /* the line itself — the whole point of the figure */
+  .bd .line{background:var(--nav);color:#E9EFF3;padding:clamp(18px,2.6vw,26px);
+    min-width:0;display:flex;flex-direction:column;justify-content:center}
+  @media(min-width:900px){.bd .line{width:min(31vw,330px)}}
+  .bd .line .h{font-size:.71rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;
+    color:#F9B53A;margin:0 0 9px}
+  .bd .line .big{font-family:var(--serif);font-size:clamp(1.2rem,2.6vw,1.55rem);line-height:1.25;
+    margin:0 0 4px;color:#fff}
+  .bd .line .sub{font-size:.84rem;color:#A9C7CA;margin:0 0 15px;line-height:1.5}
+  .bd .line ol{margin:0;padding:0;list-style:none;counter-reset:q}
+  .bd .line li{counter-increment:q;font-size:.88rem;line-height:1.45;padding:7px 0 7px 26px;
+    position:relative;color:#E9EFF3;border-top:1px solid rgba(233,239,243,.17)}
+  .bd .line li:first-child{border-top:0}
+  .bd .line li::before{content:counter(q);position:absolute;left:0;top:7px;
+    font-family:var(--serif);font-size:.95rem;color:#F9B53A;font-weight:600}
+  .bd .mass{background:var(--sunk)}
+  .bdy .after{margin:20px 0 0;font-size:.95rem;color:var(--ink-2);max-width:66ch;line-height:1.6}
+  .bdy .after b{color:var(--ink)}
+</style>
+<section class="bdy wrap" id="boundary">
+  <p class="kicker" data-i18n="k-bd">The one line</p>
+  <h2 class="sect" data-i18n="h-bd">Everything in a supply chain crosses one line.</h2>
+  <p class="lede" data-i18n="bd-lede">On one side, things that can be changed by pressing a key. On
+     the other, things that take six weeks and cannot be un-shipped. Almost every expensive mistake in
+     this work comes from treating the second as though it obeyed the rules of the first.</p>
+
+  <div class="bd">
+    <div class="side">
+      <p class="h" data-i18n="bd1h">One side</p>
+      <p class="big" data-i18n="bd1b">Information weighs nothing.</p>
+      <ul>
+        <li data-i18n="bd1a">A forecast can be revised on a Tuesday afternoon</li>
+        <li data-i18n="bd1b2">Revised back on Wednesday</li>
+        <li data-i18n="bd1c">The revision costs what it costs to press a key</li>
+      </ul>
+    </div>
+
+    <div class="line">
+      <p class="h" data-i18n="bd2h">On the line</p>
+      <p class="big" data-i18n="bd2b">The record.</p>
+      <p class="sub" data-i18n="bd2s">Not a database. Not a report. Four questions asked about one
+         part, in order, answered with numbers somebody actually measured.</p>
+      <ol>
+        <li data-i18n="bd2q1">Who makes it</li>
+        <li data-i18n="bd2q2">What they can physically do</li>
+        <li data-i18n="bd2q3">What we send them</li>
+        <li data-i18n="bd2q4">What we are therefore obliged to hold</li>
+      </ol>
+    </div>
+
+    <div class="side mass">
+      <p class="h" data-i18n="bd3h">The other side</p>
+      <p class="big" data-i18n="bd3b">Material has mass.</p>
+      <ul>
+        <li data-i18n="bd3a">It occupies a truck</li>
+        <li data-i18n="bd3b2">It takes six weeks</li>
+        <li data-i18n="bd3c">It cannot be un-shipped</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="after" data-i18n="bd-after" data-html="1">Ask those four about a single part this week and
+     you will find <b>at least one number nobody owns</b>, and probably one that was invented years ago
+     by someone who has since left. Ask them about ten thousand parts and you no longer have a
+     spreadsheet. You have a plan.</p>
+</section>
+
+<!-- ═══ FIRST READ ═══ -->
+<style>
+  .fr{padding-block:clamp(44px,6vw,76px)}
+  .fr .q{border-bottom:1px solid var(--rule);padding:17px 0}
+  .fr .q:last-of-type{border-bottom:0}
+  .fr .qt{font-weight:600;font-size:.99rem;margin:0 0 10px;max-width:62ch}
+  .fr .qt span{color:var(--ink-3);font-family:var(--serif);font-size:1.08rem;margin-right:9px}
+  .opts{display:flex;gap:8px;flex-wrap:wrap}
+  .opts button{font:inherit;font-size:.85rem;padding:9px 14px;border-radius:99px;cursor:pointer;
+    border:1.5px solid var(--rule);background:var(--surface);color:var(--ink-2);text-align:left}
+  .opts button:hover{border-color:var(--nav);color:var(--ink)}
+  .opts button[aria-pressed="true"]{background:var(--nav);border-color:var(--nav);color:var(--bg)}
+  .readout{margin-top:26px;border:1px solid var(--rule);border-radius:11px;background:var(--surface);
+    box-shadow:var(--shadow);overflow:hidden}
+  .readout .hd{background:var(--nav);color:var(--bg);padding:14px 19px;display:flex;
+    justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .readout .hd .t{font-family:var(--serif);font-size:1.22rem;font-weight:600}
+  .readout .hd .s{font-size:.79rem;opacity:.88;font-variant-numeric:tabular-nums}
+  .readout .bd{padding:19px}
+  .readout .verdict{font-size:1rem;color:var(--ink);margin:0 0 17px;max-width:66ch}
+  .finding{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin-bottom:15px}
+  .finding h4{font-size:.94rem;margin:0 0 4px}
+  .finding p{margin:0;font-size:.88rem;color:var(--ink-2);max-width:64ch}
+  .finding .tag{display:inline-block;font-size:.67rem;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--accent-ink);font-weight:700;margin-top:6px}
+  .frcta{margin-top:19px;padding-top:17px;border-top:1px solid var(--rule);font-size:.91rem;color:var(--ink-2)}
+  .aha{margin-top:26px;padding:17px 20px;background:var(--sunk);border-left:3px solid var(--nav);
+    border-radius:0 9px 9px 0;font-size:.97rem;color:var(--ink);max-width:68ch}
+  .resetbtn{font:inherit;font-size:.82rem;font-weight:600;padding:8px 14px;border-radius:7px;
+    border:1.5px solid var(--nav);background:transparent;color:var(--nav);cursor:pointer;margin-top:17px}
+</style>
+<section class="fr wrap" id="firstread">
+  <p class="kicker" data-i18n="k-fr">One minute, no signup</p>
+  <h2 class="sect" data-i18n="h-fr">The first read</h2>
+  <p class="lede" style="margin-top:12px" data-i18n="fr-lede">Six questions — the ones I ask in week one.
+     They take a minute and they are uncomfortable on purpose. Nothing is sent anywhere: this runs in
+     your browser and I never see your answers.</p>
+  <div id="questions"></div>
+  <div class="readout" id="readout" hidden>
+    <div class="hd"><span class="t" id="rv">—</span><span class="s" id="rs"></span></div>
+    <div class="bd">
+      <p class="verdict" id="rverdict"></p>
+      <div id="rfindings"></div>
+      <div class="frcta" id="rcta"></div>
+    </div>
+  </div>
+  <button class="resetbtn" type="button" id="frreset" hidden data-i18n="fr-reset">Start over</button>
+  <p class="aha" data-i18n="aha">Notice what just happened. Six questions, no visit, no data room —
+     and the shape of your exposure is already on the table. Each question eliminated a universe rather
+     than collecting an opinion. That is the whole method, and it is the same one I point at the
+     problem you have not been able to close.</p>
+</section>
+
+<!-- ═══ THREE REASONS ═══ -->
+<style>
+  .why3{background:var(--sunk);border-block:1px solid var(--rule);padding-block:clamp(30px,4vw,44px)}
+  .why3 .row{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .why3 .n{font-family:var(--serif);font-size:1.5rem;color:var(--accent);line-height:1}
+  .why3 h3{font-size:1.08rem;margin:8px 0 5px}
+  .why3 p{margin:0;font-size:.89rem;color:var(--ink-2)}
+</style>
+<section class="why3"><div class="wrap row">
+  <div><div class="n">01</div><h3 data-i18n="w3ah">It is published</h3>
+    <p data-i18n="w3ap">Four peer-reviewed papers and three books. Not a deck of claims — methods written
+       out in full, where other people can take them apart.</p></div>
+  <div><div class="n">02</div><h3 data-i18n="w3bh">It is reproducible</h3>
+    <p data-i18n="w3bp">The simulation behind the numbers is open under MIT, including a written list of
+       what it does not model. Run it. If it breaks, tell me.</p></div>
+  <div><div class="n">03</div><h3 data-i18n="w3ch">We ran the plants</h3>
+    <p data-i18n="w3cp">Nearly two decades inside aerospace, automotive and industrial operations across
+       seven countries. I am not describing this from the outside.</p></div>
+</div></section>
+
+<!-- ═══ WHAT I BELIEVE ═══ -->
+<style>
+  .believe{background:#17405C;color:#E9EFF3;padding-block:clamp(44px,6vw,80px)}
+  .believe .kicker{color:#8FAFC4}
+  .believe h2{color:#FFFFFF}
+  .believe .intro{color:#BDD1DD;max-width:62ch;margin-top:12px}
+  .theses{margin-top:34px;display:grid;gap:0}
+  .th{display:grid;gap:14px;grid-template-columns:44px 1fr;padding:21px 0;
+    border-top:1px solid rgba(233,239,243,.17)}
+  .th:last-child{border-bottom:1px solid rgba(233,239,243,.17)}
+  @media(max-width:620px){.th{grid-template-columns:1fr;gap:6px}}
+  .th .no{font-family:var(--serif);font-size:1.3rem;color:#B8812A;line-height:1.3}
+  .th h3{font-family:var(--serif);font-size:clamp(1.15rem,2.6vw,1.5rem);color:#FFFFFF;
+    margin:0 0 7px;max-width:34ch;line-height:1.25}
+  .th p{margin:0;font-size:.93rem;color:#BDD1DD;max-width:62ch}
+  .believe .foot{margin-top:28px;font-size:.9rem;color:#9DB8C7;max-width:60ch;font-style:italic}
+</style>
+<section class="believe" id="believe">
+  <div class="wrap">
+    <p class="kicker" data-i18n="k-bel">The position</p>
+    <h2 class="sect" data-i18n="h-bel">Six things I believe that will cost me work</h2>
+    <p class="intro" data-i18n="bel-intro">If none of these makes you uncomfortable, I am probably not
+       the person you need. Hire someone who agrees with your operating team.</p>
+    <div class="theses">
+      <div class="th"><div class="no">01</div><div>
+        <h3 data-i18n="t1h">There is no such thing as an unlucky plant.</h3>
+        <p data-i18n="t1p">Every shortage I have ever investigated was the arithmetic of a decision
+           somebody made earlier without the number in front of them. If you cannot predict it, you
+           have not measured it yet. That is a different problem from misfortune, and it has an
+           answer.</p></div></div>
+      <div class="th"><div class="no">02</div><div>
+        <h3 data-i18n="t2h">A parameter that does not trace to a measurement is an opinion.</h3>
+        <p data-i18n="t2p">Most planning systems are loaded with numbers nobody has ever verified —
+           lead times from a quotation, capacity from a conversation, minimum lots from a habit. The
+           model runs beautifully. It is simply describing a factory that does not exist.</p></div></div>
+      <div class="th"><div class="no">03</div><div>
+        <h3 data-i18n="t3h">Your supplier's constraint is your constraint.</h3>
+        <p data-i18n="t3p">You are not buying parts. You are renting time on a factory you cannot see,
+           do not control and have never measured. Everyone instruments their own plant to four
+           decimal places and then accepts a date over the phone from the one that actually sets
+           their output.</p></div></div>
+      <div class="th"><div class="no">04</div><div>
+        <h3 data-i18n="t4h">Brainstorming is where root cause goes to die.</h3>
+        <p data-i18n="t4p">Divergent thinking generates twenty theories and discards none of them. The
+           session ends when the room gets tired, and the loudest theory wins. Convergent work does the
+           opposite: every step throws possibilities away until only the cause is left standing.</p></div></div>
+      <div class="th"><div class="no">05</div><div>
+        <h3 data-i18n="t5h">Capacity and inventory are what you buy when you have run out of ideas.</h3>
+        <p data-i18n="t5p">A technical contradiction is an invitation, not a deadlock. Most teams resolve
+           one by spending — more machines, more stock, more people. Designing the contradiction out
+           costs a fraction, and unlike the check, it does not have to be written again next year.</p></div></div>
+      <div class="th"><div class="no">06</div><div>
+        <h3 data-i18n="t6h">If the fix depends on somebody remembering, you have not fixed it.</h3>
+        <p data-i18n="t6p">Training, awareness campaigns and a line in a procedure are not corrective
+           actions. They are hope with a document number. An action is irreversible when the hardware,
+           the code or the tooling makes the failure impossible — not unlikely.</p></div></div>
+    </div>
+    <p class="foot" data-i18n="bel-foot">If a playbook fails in your environment, a fundamental
+       condition was incomplete — and I would rather hear it than not.</p>
+  </div>
+</section>
+
+
+<!-- ═══ SOLVES ═══ -->
+<style>
+  .solves{background:var(--sunk);border-block:1px solid var(--rule);padding-block:clamp(44px,6vw,76px)}
+  .sflow{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));margin-top:26px}
+  .sstep{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--nav);
+    border-radius:8px;padding:14px;min-width:0}
+  .sstep .ltr{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--nav);line-height:1}
+  .sstep .nm{font-weight:600;font-size:.89rem;margin:6px 0 4px}
+  .sstep p{margin:0;font-size:.82rem;color:var(--ink-2)}
+  .ab{margin-top:20px;background:var(--surface);border:1px dashed var(--rule);border-radius:9px;
+    padding:15px 18px;font-size:.89rem;color:var(--ink-2)}
+  .ab b{color:var(--ink)}
+  .arc{margin-top:26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    font-family:var(--serif);font-size:clamp(1.15rem,2.6vw,1.5rem)}
+  .arc .a{color:#667079}   /* dimmer than the after-state, still above the contrast floor */ .arc .b{color:var(--nav);font-weight:600}
+  .arc .ar{color:var(--accent)}
+</style>
+<section class="solves" id="solves">
+  <div class="wrap">
+    <p class="kicker" data-i18n="k-solves">The method</p>
+    <h2 class="sect">SOLVES</h2>
+    <p class="lede" style="margin-top:12px" data-i18n="solves-lede">Six steps from vague pain to
+       irreversible control, built with Hector Heras. Each step has an exit condition. You do not move
+       on because the meeting ran out of time.</p>
+    <div class="sflow">
+      <div class="sstep"><div class="ltr">S</div><div class="nm" data-i18n="s1n">Statement</div>
+        <p data-i18n="s1p">Define the deviation precisely. What changed, where, how much, since when.</p></div>
+      <div class="sstep"><div class="ltr">O</div><div class="nm" data-i18n="s2n">Observation</div>
+        <p data-i18n="s2p">Separate facts from feelings. Go and look at the part, not at the report.</p></div>
+      <div class="sstep"><div class="ltr">L</div><div class="nm" data-i18n="s3n">Localization</div>
+        <p data-i18n="s3p">Split the world into Universe A and Universe B — where it happens and where it does not.</p></div>
+      <div class="sstep"><div class="ltr">V</div><div class="nm" data-i18n="s4n">Verification</div>
+        <p data-i18n="s4p">Prove the cause from first principles. Turn it on, turn it off, turn it on again.</p></div>
+      <div class="sstep"><div class="ltr">E</div><div class="nm" data-i18n="s5n">Elimination</div>
+        <p data-i18n="s5p">Resolve the contradiction with TRIZ and error-proofing, rather than policing it.</p></div>
+      <div class="sstep"><div class="ltr">S</div><div class="nm" data-i18n="s6n">Standardization</div>
+        <p data-i18n="s6p">Lock the control in. An action that depends on memory is not an action.</p></div>
+    </div>
+    <div class="ab" data-i18n="abhtml" data-html="1"><b>Material flow plus information flow is the crime
+      scene.</b> The question is never "why did this fail?" It is "why did this one fail when that one
+      did not?" The difference between the two is a short list, and the cause is on it. We teach people
+      to read a process the way a detective reads a room.</div>
+    <div class="arc"><span class="a" data-i18n="arc1">Victim of the process</span>
+      <span class="ar">&rarr;</span><span class="b" data-i18n="arc2">master of the process.</span></div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS — the 25-30s clips ═══ -->
+<style>
+  .how{padding-block:clamp(44px,6vw,76px)}
+  .clips{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));margin-top:28px}
+  .clip{border:1px solid var(--rule);border-radius:11px;overflow:hidden;background:var(--surface);
+    display:flex;flex-direction:column;min-width:0}
+  .clip .frame{aspect-ratio:16/9;background:var(--sunk);display:flex;align-items:center;
+    justify-content:center;position:relative;border-bottom:1px solid var(--rule)}
+  .clip video{width:100%;height:100%;object-fit:cover;display:block}
+  .clip .soon{font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  .clip .play{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink-3);
+    display:flex;align-items:center;justify-content:center;opacity:.45}
+  .clip .play::after{content:"";border-left:13px solid var(--ink-3);border-top:8px solid transparent;
+    border-bottom:8px solid transparent;margin-left:4px}
+  .clip .body{padding:15px 17px}
+  .clip .t{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);
+    font-weight:700;margin-bottom:5px}
+  .clip h3{font-size:1.06rem;margin-bottom:5px}
+  .clip p{margin:0;font-size:.87rem;color:var(--ink-2)}
+  .how .note{margin-top:22px;font-size:.87rem;color:var(--ink-3);max-width:62ch}
+</style>
+<section class="how" id="lessons">
+  <p class="kicker" data-i18n="k-how">Lessons</p>
+  <h2 class="sect" data-i18n="h-how" data-html="1">The whole method,<br>one lesson at a time.</h2>
+  <p class="lede" style="margin-top:12px" data-i18n="how-lede">Six steps. Each lesson is one real
+     deviation, worked the way we work it — thirty seconds, no slides, nothing held back for a paid
+     tier. Free, in English and Spanish, for anyone who has to be right on Monday.</p>
+  <div class="steps" id="lessons-list"></div>
+</section>
+
+<style>
+  .steps{display:grid;gap:13px;margin-top:30px;grid-template-columns:minmax(0,1fr)}
+  @media(min-width:720px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(min-width:1080px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .step-c{border:1px solid var(--rule);border-radius:11px;background:var(--surface);
+    padding:18px;min-width:0;display:flex;flex-direction:column}
+  .step-c > .hd{display:flex;align-items:baseline;gap:10px}
+  .step-c .ltr{font-family:var(--serif);font-size:1.7rem;line-height:1;color:var(--accent);
+    font-weight:600;width:.9em;flex:none}
+  .step-c h3{font-size:.97rem;margin:0}
+  .step-c .d{font-size:.84rem;color:var(--ink-3);margin:7px 0 0;line-height:1.5}
+  .step-c .lsn{margin-top:14px;display:grid;gap:9px}
+  .lsn .one{border-top:1px solid var(--rule);padding-top:11px}
+  .lsn .one b{display:block;font-size:.89rem;margin-bottom:3px}
+  .lsn .one p{margin:0;font-size:.82rem;color:var(--ink-2);line-height:1.5}
+  .lsn .vid{margin-top:9px;border-radius:7px;overflow:hidden;background:#0E2A3D;aspect-ratio:16/9}
+  .lsn .vid iframe,.lsn .vid video{width:100%;height:100%;border:0;display:block}
+  .step-c .none{margin-top:13px;padding-top:11px;border-top:1px solid var(--rule);
+    font-size:.8rem;color:var(--ink-3);font-style:italic}
+</style>
+
+<!-- ═══ INSTRUMENTS ═══ -->
+<style>
+  .inst{padding-block:clamp(44px,6vw,76px)}
+  .igrid{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));margin-top:28px}
+  .ins{border:1px solid var(--rule);border-radius:10px;padding:19px;min-width:0;background:var(--surface)}
+  .ins .nm{font-family:var(--serif);font-size:1.16rem;font-weight:600;color:var(--nav);margin-bottom:3px}
+  .ins .q{font-size:.73rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-ink);
+    font-weight:700;margin-bottom:8px}
+  .ins p{margin:0;font-size:.89rem;color:var(--ink-2)}
+</style>
+<section class="inst wrap" id="instruments">
+  <p class="kicker" data-i18n="k-inst">The instruments</p>
+  <h2 class="sect" data-i18n="h-inst">Named tools, not a menu of services</h2>
+  <p class="lede" style="margin-top:12px" data-i18n="inst-lede">Each one exists because a specific
+     question kept getting answered with a guess. They are published, teachable and yours to use.</p>
+  <div class="igrid">
+    <div class="ins"><div class="q" data-i18n="i1q">Is the number real?</div>
+      <div class="nm">The Six Numbers</div>
+      <p data-i18n="i1p">Six measurements that decide whether a purchased part is under control, each
+         with a threshold and a provenance class. Validated against 3,300 parts in 300 simulated plants,
+         with the code published so you can break it.</p></div>
+    <div class="ins"><div class="q" data-i18n="i2q">How much stock, and why that much?</div>
+      <div class="nm">Part C²</div>
+      <p data-i18n="i2p">Stochastic purchasing where MRP is deterministic: purchase policies by part
+         type, statistical safety stock, firm planning windows. Published in the Journal of Supply
+         Chain Management, Logistics and Procurement.</p></div>
+    <div class="ins"><div class="q" data-i18n="i3q">Can we build it, or are we hoping?</div>
+      <div class="nm">Clear-to-Build</div>
+      <p data-i18n="i3p">A firm horizon over which a plant knows what it can actually produce, built on
+         a plan for every purchased part rather than on a shortage meeting.</p></div>
+    <div class="ins"><div class="q" data-i18n="i4q">Where is the queue really?</div>
+      <div class="nm" data-i18n="i4n">Physical Precedence</div>
+      <p data-i18n="i4p">Reading an operation as physics before policy — Little's Law, queueing,
+         control loops. Push a warehouse past its volumetric limit and congestion is not a discipline
+         problem; it is non-linear, and it takes your workforce with it.</p></div>
+    <div class="ins"><div class="q" data-i18n="i5q">Who pays when it is late?</div>
+      <div class="nm" data-i18n="i5n">Contracts with Teeth</div>
+      <p data-i18n="i5p">Commitment windows, liquidated damages and backup capacity written against how
+         badly a miss hurts you, instead of against how much you spend with the supplier.</p></div>
+    <div class="ins"><div class="q" data-i18n="i6q">Will it come back?</div>
+      <div class="nm">24 / 72 / 5 / 20</div>
+      <p data-i18n="i6p">Containment in 24 hours, root cause in 72, an irreversible engineered fix in
+         5 days, statistical verification over 20 — then the lesson goes enterprise-wide.</p></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     THE RECORD, WORKING  —  drop-in section for index.html
+     Three panels: the measured record → the physics it implies → the verdict.
+     Change any measured field and the curve, the variance bar and all six
+     numbers move together. That is the whole argument of the book, made visible.
+     Arithmetic is identical to companion-workbook.xlsx and to the calculator on
+     the book page — same compute(), verified cell by cell.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<style>
+  .rw{padding-block:clamp(40px,6vw,72px);background:var(--sunk);border-top:1px solid var(--rule)}
+  .rw h2{font-family:var(--serif);font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.12;
+    margin:10px 0 0;color:var(--ink);letter-spacing:-.01em}
+  .rw .lede{color:var(--ink-2);max-width:60ch;margin:14px 0 0;font-size:1rem;line-height:1.6}
+  .rw-grid{display:grid;gap:16px;margin-top:30px;grid-template-columns:minmax(0,1fr)}
+  @media(min-width:980px){.rw-grid{grid-template-columns:minmax(0,.86fr) minmax(0,1.25fr) minmax(0,.9fr)}}
+  .pnl{background:var(--surface);border:1px solid var(--rule);border-radius:11px;
+    padding:clamp(15px,2.2vw,21px);min-width:0;box-shadow:var(--shadow)}
+  .pnl > .hd{display:flex;align-items:baseline;gap:9px;margin:0 0 3px}
+  .pnl .step{font-size:.68rem;font-weight:700;letter-spacing:.11em;color:var(--accent-ink)}
+  .pnl h3{font-size:.95rem;margin:0;color:var(--ink);letter-spacing:-.005em}
+  .pnl .note{font-size:.79rem;color:var(--ink-3);margin:0 0 14px;line-height:1.45}
+
+  /* ── the record ── */
+  .rec{display:grid;gap:7px}
+  .fld{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;
+    padding:6px 0;border-bottom:1px solid var(--rule)}
+  .fld:last-child{border-bottom:0}
+  .fld label{font-size:.79rem;color:var(--ink-2);line-height:1.3;min-width:0}
+  .fld label i{display:block;font-style:normal;font-size:.68rem;color:var(--ink-3);
+    letter-spacing:.03em;margin-top:1px}
+  .fld input{width:5.6em;font:inherit;font-size:.83rem;font-variant-numeric:tabular-nums;
+    text-align:right;padding:5px 7px;border:1px solid var(--rule);border-radius:6px;
+    background:var(--bg);color:var(--ink)}
+  .fld input:focus{outline:2px solid var(--nav);outline-offset:1px;border-color:var(--nav)}
+  .rw .rst{margin-top:13px;font:inherit;font-size:.79rem;font-weight:600;cursor:pointer;
+    background:none;border:1px solid var(--rule);border-radius:6px;padding:7px 12px;color:var(--ink-2)}
+  .rw .rst:hover{border-color:var(--nav);color:var(--nav)}
+
+  /* ── the physics ── */
+  .cap{font-size:.78rem;color:var(--ink-3);margin:0 0 7px;line-height:1.45}
+  .chart{width:100%;height:auto;display:block;overflow:visible}
+  .chart .ax{stroke:var(--rule);stroke-width:1}
+  .chart .gl{stroke:var(--rule);stroke-width:1;opacity:.55}
+  .chart .curve{fill:none;stroke:var(--nav);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .chart .ref{stroke:var(--ink-3);stroke-width:1.5;stroke-dasharray:6 4;fill:none}
+  .chart .reflab{font-size:9.5px;fill:var(--ink-3);font-family:var(--sans)}
+  .chart .tick{font-size:9.5px;fill:var(--ink-3);font-family:var(--sans);
+    font-variant-numeric:tabular-nums}
+  .chart .axname{font-size:9.5px;fill:var(--ink-3);font-family:var(--sans);
+    letter-spacing:.05em;text-transform:uppercase}
+  .chart .dot{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+  .chart .dotlab{font-size:10.5px;font-weight:700;fill:var(--ink);font-family:var(--sans);
+    font-variant-numeric:tabular-nums}
+  .chart .hit{fill:transparent;cursor:crosshair}
+  .vbar{display:flex;height:30px;border-radius:5px;overflow:hidden;margin:7px 0 0;gap:2px}
+  .vbar span{display:block;min-width:2px}
+  .vbar .lt{background:var(--nav)}
+  .vbar .dm{background:var(--accent)}
+  .vkey{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:7px;font-size:.76rem;color:var(--ink-2)}
+  .vkey b{font-variant-numeric:tabular-nums;color:var(--ink)}
+  .vkey i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:5px}
+  .drv{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--rule);
+    font-size:.78rem;color:var(--ink-3);line-height:1.6;font-variant-numeric:tabular-nums}
+  .drv b{color:var(--ink-2);font-weight:600}
+
+  /* ── the verdict ── */
+  .six{display:grid;gap:0}
+  .n{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:baseline;
+    padding:9px 0;border-bottom:1px solid var(--rule)}
+  .n:last-of-type{border-bottom:0}
+  .n .nm{font-size:.79rem;color:var(--ink-2);line-height:1.3}
+  .n .nm u{display:block;text-decoration:none;font-size:.68rem;color:var(--ink-3);margin-top:1px}
+  .n .v{font-size:1.02rem;font-weight:700;font-variant-numeric:tabular-nums;
+    text-align:right;color:var(--ink);white-space:nowrap}
+  .n .vd{grid-column:1/-1;font-size:.68rem;font-weight:700;letter-spacing:.07em}
+  /* verdict is never color alone: the word carries it, the color only reinforces */
+  .ok   .vd{color:var(--green)}   .ok   .v{color:var(--green)}
+  .bad  .vd{color:var(--red)}     .bad  .v{color:var(--red)}
+  .na   .vd{color:var(--ink-3)}   .na   .v{color:var(--ink-3)}
+  .tally{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--sunk);
+    border:1px solid var(--rule)}
+  .tally b{display:block;font-size:1.26rem;font-family:var(--serif);color:var(--ink);line-height:1.25}
+  .tally span{display:block;font-size:.78rem;color:var(--ink-2);margin-top:4px;line-height:1.5}
+  .rw .foot{margin-top:22px;font-size:.85rem;color:var(--ink-2);max-width:68ch;line-height:1.6}
+  .rw .foot a{color:var(--nav);font-weight:600}
+</style>
+
+<section class="rw" id="record"><div class="wrap">
+  <p class="k" data-i18n="rwk">The record, working</p>
+  <h2 data-i18n="rwh" data-html="1">What you measure decides<br>everything downstream.</h2>
+  <p class="lede" data-i18n="rwl">This is the part from the book — CF-7710, a real one, renamed.
+     Change any measured field on the left. The queue curve moves, the variance splits differently,
+     and the six verdicts recompute. Nothing is stored and nothing leaves your browser.</p>
+
+  <div class="rw-grid">
+
+    <!-- ① THE RECORD -->
+    <div class="pnl">
+      <div class="hd"><span class="step">01</span><h3 data-i18n="rw1h">The record</h3></div>
+      <p class="note" data-i18n="rw1n">Eleven measured, three chosen (marked ·). Every other number
+         in this section is computed from them — none is typed in by hand.</p>
+      <div class="rec" id="rec"></div>
+      <button type="button" class="rst" id="rwreset" data-i18n="rwrst">Reset to CF-7710</button>
+    </div>
+
+    <!-- ② THE PHYSICS -->
+    <div class="pnl">
+      <div class="hd"><span class="step">02</span><h3 data-i18n="rw2h">The physics it implies</h3></div>
+      <p class="note" data-i18n="rw2n">Queue time against how hard the constraint is loaded. The shape
+         is the standard queueing relation ρ/(1−ρ), not simulated data — your part is the amber dot.</p>
+      <svg class="chart" id="curve" viewBox="0 0 440 215" role="img"
+           aria-labelledby="curveT"><title id="curveT">Queue time rising with utilization</title></svg>
+      <p class="cap" style="margin-top:10px" data-i18n="rw2c">Where the buffer's uncertainty comes from
+         — this split <em>is</em> Number 6.</p>
+      <div class="vbar"><span class="lt" id="vlt"></span><span class="dm" id="vdm"></span></div>
+      <div class="vkey">
+        <span><i style="background:var(--nav)"></i><span data-i18n="rwklt">Lead-time variability</span>
+          <b id="pct-lt">—</b></span>
+        <span><i style="background:var(--accent)"></i><span data-i18n="rwkdm">Demand variability</span>
+          <b id="pct-dm">—</b></span>
+      </div>
+      <p class="drv" id="drv"></p>
+    </div>
+
+    <!-- ③ THE VERDICT -->
+    <div class="pnl">
+      <div class="hd"><span class="step">03</span><h3 data-i18n="rw3h">The verdict</h3></div>
+      <p class="note" data-i18n="rw3n">Each number against the threshold the book sets for it.
+         The word is the verdict; the color only repeats it.</p>
+      <div class="six" id="sixout"></div>
+      <div class="tally"><b id="tally">—</b><span id="tallyw"></span></div>
+    </div>
+  </div>
+
+  <p class="foot" data-i18n="rwf" data-html="1">Every formula here is the one in the book, and the
+     arithmetic matches the companion workbook cell for cell. The full version — every input with
+     its provenance class, the four-class rule and the PROVISIONAL test — is on the
+     <a href="library/what-intuition-cannot-see/">book's page</a>, with the workbook and the open
+     validation code.</p>
+</div></section>
+
+<script>
+/* ═══ The record, working ═══════════════════════════════════════════════════
+   compute() is byte-identical to the book page and to the workbook. Do not
+   "simplify" it: every constant has been checked against a cell.             */
+(function(){
+  const F = [
+    {k:"Rh",           l:"Hours a day the constraint produces", u:"h/day",  v:15,  s:.5},
+    {k:"H",            l:"Hours a day it is available",         u:"h/day",  v:16,  s:.5},
+    {k:"T_real",       l:"Realized interval between receipts",  u:"days",   v:46,  s:1},
+    {k:"T_pub",        l:"Published interval",                  u:"days",   v:10,  s:1},
+    {k:"K",            l:"Replenishment capability",            u:"u/wk",   v:300, s:5},
+    {k:"mu",           l:"Mean weekly demand",                  u:"u/wk",   v:126, s:1},
+    {k:"sigma_d",      l:"Demand standard deviation",           u:"u/wk",   v:38,  s:1},
+    {k:"T_order",      l:"Order review period",                 u:"days",   v:10,  s:1, pick:1},
+    {k:"Qmin",         l:"Supplier minimum lot",                u:"units",  v:120, s:5},
+    {k:"sigma_O",      l:"Order standard deviation",            u:"units",  v:183, s:1},
+    {k:"L_days",       l:"Measured lead time",                  u:"days",   v:58,  s:1},
+    {k:"sigma_L_days", l:"Lead-time standard deviation",        u:"days",   v:18,  s:1},
+    {k:"p",            l:"Planning horizon",                    u:"weeks",  v:26,  s:1, pick:1},
+    {k:"service",      l:"Service level",                       u:"",       v:.95, s:.01, min:.5, max:.9999, pick:1}
+  ];
+  const BASE = Object.fromEntries(F.map(f => [f.k, f.v]));
+  let V = {...BASE};
+
+  // Acklam's inverse normal CDF — the same one the workbook's NORM.S.INV resolves to
+  function normsinv(p){
+    if (!(p > 0 && p < 1)) return NaN;
+    const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.3577518672690,
+             -30.66479806614716,2.506628277459239],
+          b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,
+             -13.28068155288572],
+          c=[-0.007784894002430293,-0.3223964580411365,-2.400758277161838,-2.549732539343734,
+             4.374664141464968,2.938163982698783],
+          d=[0.007784695709041462,0.3224671290700398,2.445134137142996,3.754408661907416],
+          pl=0.02425;
+    let q,r;
+    if (p < pl){ q=Math.sqrt(-2*Math.log(p));
+      return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+    if (p > 1-pl){ q=Math.sqrt(-2*Math.log(1-p));
+      return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+    q=p-0.5; r=q*q;
+    return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q /
+           (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+  }
+
+  function compute(v){
+    const L_eff=(v.L_days+v.T_order)/7, sL=v.sigma_L_days/7, z=normsinv(v.service);
+    const DV=v.mu*v.mu*sL*sL, Vt=L_eff*v.sigma_d*v.sigma_d+DV;
+    const sLT=Math.sqrt(Vt), B=z*sLT, am=v.mu*v.T_order/7;
+    const amp=Math.pow(v.sigma_O/v.sigma_d,2), rt=L_eff/v.p, floor=1+2*rt+2*rt*rt;
+    return {L_eff,z,sLT,B,am,amp,floor,DV,Vt, six:{
+      1:v.Rh/v.H, 2:v.T_real/v.T_pub, 3:(v.K<=v.mu)?null:B/(v.K-v.mu),
+      4:am/v.Qmin, 5:amp/floor, 6:DV/Vt}};
+  }
+
+  const SIX = [
+    {i:1, nm:"Utilization of the constraint",   th:"≤ 0.85", ok:x=>x<=0.85,  d:2},
+    {i:2, nm:"Realized ÷ published interval",   th:"≤ 2.0",  ok:x=>x<=2,     d:2},
+    {i:3, nm:"Recovery time",                   th:"≤ 2 periods", ok:x=>x<=2, d:2, un:"periods"},
+    {i:4, nm:"Lot coverage",                    th:"≥ 3.0",  ok:x=>x>=3,     d:2},
+    {i:5, nm:"Amplification ÷ floor",           th:"≤ 2.0",  ok:x=>x<=2,     d:2},
+    {i:6, nm:"Lead-time share of variance",     th:"≤ 0.5",  ok:x=>x<=0.5,   d:2}
+  ];
+
+  /* ── the record ── */
+  const rec = document.getElementById("rec");
+  rec.innerHTML = F.map(f =>
+    `<div class="fld"><label for="rw_${f.k}">${f.l}`+
+    `<i>${f.u||"ratio"}${f.pick?' &middot; chosen, not measured':''}</i></label>`+
+    `<input id="rw_${f.k}" type="number" step="${f.s}"`+
+    `${f.min!==undefined?` min="${f.min}"`:""}${f.max!==undefined?` max="${f.max}"`:""}`+
+    ` value="${f.v}" aria-label="${f.l}"></div>`).join("");
+  F.forEach(f => document.getElementById("rw_"+f.k).addEventListener("input", e => {
+    const n = parseFloat(e.target.value);
+    V[f.k] = Number.isFinite(n) ? n : BASE[f.k];
+    draw();
+  }));
+  document.getElementById("rwreset").addEventListener("click", () => {
+    V = {...BASE};
+    F.forEach(f => document.getElementById("rw_"+f.k).value = f.v);
+    draw();
+  });
+
+  /* ── the queue curve ── */
+  const SVG="http://www.w3.org/2000/svg", W=440, H=215,
+        M={t:14,r:52,b:34,l:40}, PW=W-M.l-M.r, PH=H-M.t-M.b,
+        RHO0=0.40, RHO1=0.975, YMAX=20;
+  const sx = r => M.l + (r-RHO0)/(RHO1-RHO0)*PW;
+  const sy = q => M.t + PH - Math.min(q,YMAX)/YMAX*PH;
+  const wait = r => r/(1-r);                 // M/M/1 relative queue time
+  const el=(n,a)=>{const e=document.createElementNS(SVG,n);
+    for(const k in a) e.setAttribute(k,a[k]); return e;};
+
+  function curve(rho){
+    const g = document.getElementById("curve");
+    g.textContent = "";
+    g.appendChild(el("title",{id:"curveT"})).textContent =
+      "Queue time rising with utilization; this part at "+rho.toFixed(2);
+
+    [0,5,10,15,20].forEach(q => {                       // recessive gridlines + ticks
+      const y = sy(q);
+      g.appendChild(el("line",{class:"gl",x1:M.l,x2:M.l+PW,y1:y,y2:y}));
+      const t = el("text",{class:"tick",x:M.l-7,y:y+3.4,"text-anchor":"end"});
+      t.textContent = q+"×"; g.appendChild(t);
+    });
+    [0.4,0.5,0.6,0.7,0.8,0.9].forEach(r => {
+      const t = el("text",{class:"tick",x:sx(r),y:M.t+PH+15,"text-anchor":"middle"});
+      t.textContent = r.toFixed(1); g.appendChild(t);
+    });
+    g.appendChild(el("line",{class:"ax",x1:M.l,x2:M.l+PW,y1:M.t+PH,y2:M.t+PH}));
+    let ax = el("text",{class:"axname",x:M.l+PW/2,y:H-3,"text-anchor":"middle"});
+    ax.textContent = "Utilization  ρ"; g.appendChild(ax);
+    ax = el("text",{class:"axname",x:4,y:M.t-4}); ax.textContent = "Queue time"; g.appendChild(ax);
+
+    // threshold reference line — dashed, secondary ink, named and numbered at its end
+    const xr = sx(0.85);
+    g.appendChild(el("line",{class:"ref",x1:xr,x2:xr,y1:M.t,y2:M.t+PH}));
+    let rl = el("text",{class:"reflab",x:xr+4,y:M.t+9}); rl.textContent="0.85"; g.appendChild(rl);
+    rl = el("text",{class:"reflab",x:xr+4,y:M.t+20}); rl.textContent="threshold"; g.appendChild(rl);
+
+    let d = "";                                          // the curve itself
+    for (let i=0;i<=240;i++){
+      const r = RHO0 + (RHO1-RHO0)*i/240, y = sy(wait(r));
+      d += (i?"L":"M") + sx(r).toFixed(1) + "," + y.toFixed(1);
+      if (wait(r) > YMAX) break;
+    }
+    g.appendChild(el("path",{class:"curve",d}));
+
+    if (rho > RHO0 && rho < 1){                          // this part, on the curve
+      const cx = sx(Math.min(rho,RHO1)), cy = sy(wait(rho));
+      g.appendChild(el("circle",{class:"dot",cx,cy,r:5.5}));
+      const right = cx < M.l+PW-70;
+      const lab = el("text",{class:"dotlab",x:right?cx+10:cx-10,y:Math.max(cy-9,M.t+9),
+        "text-anchor":right?"start":"end"});
+      lab.textContent = "ρ " + rho.toFixed(2) +
+        (wait(rho)>YMAX ? "  off the top" : "  ·  " + wait(rho).toFixed(1) + "×");
+      g.appendChild(lab);
+    }
+  }
+
+  /* ── render ── */
+  const fmt = (x,d) => (x===null||!Number.isFinite(x)) ? "—" : x.toFixed(d);
+  function draw(){
+    const c = compute(V);
+    curve(c.six[1]);
+
+    const ltPct = Number.isFinite(c.DV/c.Vt) ? c.DV/c.Vt : 0;
+    document.getElementById("vlt").style.flex = Math.max(ltPct,0.001);
+    document.getElementById("vdm").style.flex = Math.max(1-ltPct,0.001);
+    document.getElementById("pct-lt").textContent = (ltPct*100).toFixed(0)+"%";
+    document.getElementById("pct-dm").textContent = ((1-ltPct)*100).toFixed(0)+"%";
+
+    document.getElementById("drv").innerHTML =
+      `<b>Effective lead time</b> ${fmt(c.L_eff,2)} wk &nbsp;·&nbsp; `+
+      `<b>σ<sub>LT</sub></b> ${fmt(c.sLT,0)} u &nbsp;·&nbsp; `+
+      `<b>Buffer</b> ${fmt(c.B,0)} u &nbsp;·&nbsp; `+
+      `<b>z</b> ${fmt(c.z,3)}`;
+
+    let hold = 0, total = 0;
+    document.getElementById("sixout").innerHTML = SIX.map(s => {
+      const x = c.six[s.i];
+      if (x === null) return `<div class="n na"><span class="nm">${s.i} · ${s.nm}`+
+        `<u>${s.th}</u></span><span class="v">—</span>`+
+        `<span class="vd">CANNOT RECHARGE</span></div>`;
+      total++; const ok = s.ok(x); if (ok) hold++;
+      return `<div class="n ${ok?"ok":"bad"}"><span class="nm">${s.i} · ${s.nm}`+
+        `<u>${s.th}</u></span><span class="v">${fmt(x,s.d)}</span>`+
+        `<span class="vd">${ok?"HOLDS":"FAILS"}</span></div>`;
+    }).join("");
+
+    document.getElementById("tally").textContent = hold + " of " + total + " holding";
+    document.getElementById("tallyw").textContent = hold === total
+      ? "Every number is inside its threshold on these measurements."
+      : (hold === 0
+        ? "Nothing is inside its threshold. This is an architecture problem, and effort inside it will not resolve it."
+        : (total - hold) + " outside. Each failing number names the chapter that explains it.");
+  }
+  draw();
+})();
+</script>
+
+<!-- ═══ PROOF ═══ -->
+<style>
+  .proof{background:var(--sunk);border-block:1px solid var(--rule);padding-block:clamp(44px,6vw,76px)}
+  .cf{border:1px solid var(--rule);border-radius:10px;margin-bottom:10px;background:var(--surface);overflow:hidden}
+  .cf summary{cursor:pointer;padding:16px 19px;display:flex;gap:15px;align-items:baseline;
+    justify-content:space-between;flex-wrap:wrap;list-style:none}
+  .cf summary::-webkit-details-marker{display:none}
+  .cf summary::after{content:"+";font-family:var(--serif);font-size:1.45rem;color:var(--nav);line-height:1}
+  .cf[open] summary::after{content:"\2212"}
+  .cf .ttl{font-family:var(--serif);font-size:1.14rem;font-weight:600;flex:1;min-width:200px}
+  .cf .org{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  .cf .body{padding:0 19px 19px;display:grid;gap:15px;align-items:start;
+    grid-template-columns:repeat(auto-fit,minmax(212px,1fr))}
+  .cf .blk{min-width:0}
+  .cf .blk h4{font-size:.69rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 6px;font-weight:700}
+  .cf .blk p{margin:0;font-size:.9rem;color:var(--ink-2)}
+  .cf .blk.res{background:var(--sunk);border-left:3px solid var(--nav);border-radius:7px;padding:13px 15px}
+  .cf .blk.res h4{color:var(--nav)}
+  .cf .blk.res p{color:var(--ink);font-weight:500}
+  .defend{margin-top:38px;border:1px solid var(--rule);border-radius:11px;background:var(--surface);
+    padding:clamp(19px,3vw,27px)}
+  .defend h3{font-size:1.25rem;margin-bottom:8px}
+  .defend > p{font-size:.93rem;color:var(--ink-2);max-width:66ch;margin:0 0 18px}
+  .dlist{display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(222px,1fr))}
+  .dl h4{font-size:.69rem;letter-spacing:.13em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 5px;font-weight:700}
+  .dl p{margin:0;font-size:.87rem;color:var(--ink-2)}
+  .dl a{font-weight:500}
+  .papers{margin-top:20px;padding-top:18px;border-top:1px solid var(--rule)}
+  .pp{padding:9px 0;border-bottom:1px solid var(--rule);font-size:.85rem;color:var(--ink-3)}
+  .pp:last-child{border-bottom:0}
+  .pp span{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}
+  .pp em{font-style:italic}
+</style>
+<section class="proof" id="proof">
+  <div class="wrap">
+    <p class="kicker" data-i18n="k-proof">Proof</p>
+    <h2 class="sect" data-i18n="h-proof">What changed, and how</h2>
+    <p class="lede" style="margin:12px 0 26px" data-i18n="proof-lede">Every case has the same shape: a
+       number nobody had, then the engineering that made guessing unnecessary. All completed work.</p>
+
+    <details class="cf"><summary><span class="ttl" data-i18n="c1t">A warehouse running at 175% of its volume</span><span class="org" data-i18n="org1">Aftermarket operation</span></summary>
+      <div class="body">
+        <div class="blk"><h4 data-i18n="lbl-p">The problem</h4><p data-i18n="c1p">Late, congested, and
+          losing people — 63% workforce attrition. Every proposed fix was about motivation, discipline
+          or headcount.</p></div>
+        <div class="blk"><h4 data-i18n="lbl-m">The move</h4><p data-i18n="c1m">Measured volumetric
+          utilization instead of debating effort. It was at 175%. Past that point Little's Law and
+          queueing stop being theory: travel distance, search time and congestion rise non-linearly,
+          and the people absorbing it leave. The behavior was the symptom.</p></div>
+        <div class="blk res"><h4 data-i18n="lbl-r">The result</h4><p data-i18n="c1r">The argument moved
+          off the people and onto the physics, where it could be solved.</p></div>
+      </div></details>
+
+    <details class="cf"><summary><span class="ttl" data-i18n="c2t">A nine-week wait for a configured vehicle</span><span class="org" data-i18n="org2">Specialized vehicles</span></summary>
+      <div class="body">
+        <div class="blk"><h4 data-i18n="lbl-p">The problem</h4><p data-i18n="c2p">Customers waited nine
+          weeks for a configured vehicle, so a whole high-volatility segment was unservable and went
+          elsewhere.</p></div>
+        <div class="blk"><h4 data-i18n="lbl-m">The move</h4><p data-i18n="c2m">Converted assemble-to-order
+          into true mass customization with a dedicated modification cell, and put Finance, Sales and
+          the CEO on one plan.</p></div>
+        <div class="blk res"><h4 data-i18n="lbl-r">The result</h4><p data-i18n="c2r">Order-to-delivery
+          fell to 3.5 weeks, absorbing 37% more variants and smaller lots without losing turns.</p></div>
+      </div></details>
+
+    <details class="cf"><summary><span class="ttl" data-i18n="c3t">$64M of termination damages on a divestiture</span><span class="org" data-i18n="org3">Restructuring</span></summary>
+      <div class="body">
+        <div class="blk"><h4 data-i18n="lbl-p">The problem</h4><p data-i18n="c3p">A divestiture exposed
+          $64M of supplier termination liability across 156 contracts.</p></div>
+        <div class="blk"><h4 data-i18n="lbl-m">The move</h4><p data-i18n="c3m">Rationalized all 156 with
+          integrated legal and EDI tracking, then negotiated on a retrograde settlement strategy rather
+          than contract by contract.</p></div>
+        <div class="blk res"><h4 data-i18n="lbl-r">The result</h4><p data-i18n="c3r">Closed at $9.8M.
+          $54M recovered to the balance sheet.</p></div>
+      </div></details>
+
+    <details class="cf"><summary><span class="ttl" data-i18n="c4t">A fastener that was torqued, probably</span><span class="org" data-i18n="org4">Enterprise quality</span></summary>
+      <div class="body">
+        <div class="blk"><h4 data-i18n="lbl-p">The problem</h4><p data-i18n="c4p">Seven legacy brands,
+          1,035 Tier 1 suppliers, isolated ERPs, and quality maturity ranging from aerospace protocol to
+          nothing written down.</p></div>
+        <div class="blk"><h4 data-i18n="lbl-m">The move</h4><p data-i18n="c4m">Connected the torque tools
+          to the MES so the line physically stops when a safety-critical fastener misses its
+          torque-and-angle signature. One QMS across the whole supply base, and a product safety board
+          on a single data lake.</p></div>
+        <div class="blk res"><h4 data-i18n="lbl-r">The result</h4><p data-i18n="c4r">First-time quality
+          68% → 98%. Warranty 1.2% → 0.67% of revenue. Incident-to-decision 60% faster.</p></div>
+      </div></details>
+
+    <details class="cf"><summary><span class="ttl" data-i18n="c5t">The anodizing line capped aircraft output</span><span class="org" data-i18n="org5">Aerospace</span></summary>
+      <div class="body">
+        <div class="blk"><h4 data-i18n="lbl-p">The problem</h4><p data-i18n="c5p">Metal bond was the
+          constraint on the whole aircraft at 39 days of cycle time, and corrosion was the number one
+          driver of rework.</p></div>
+        <div class="blk"><h4 data-i18n="lbl-m">The move</h4><p data-i18n="c5m">Re-engineered the footprint
+          and industrialized a new corrosion-protection system — chemistry, spray process, robotics, DOE,
+          spectrophotometric measurement — released through FAA delegated approval.</p></div>
+        <div class="blk res"><h4 data-i18n="lbl-r">The result</h4><p data-i18n="c5r">Cycle time 39 → 10
+          days. Defects down 35%. The constraint moved elsewhere, which is the only honest definition of
+          success.</p></div>
+      </div></details>
+
+    <details class="cf"><summary><span class="ttl" data-i18n="c6t">Production stopping for missing parts</span><span class="org" data-i18n="org6">Ground support equipment</span></summary>
+      <div class="body">
+        <div class="blk"><h4 data-i18n="lbl-p">The problem</h4><p data-i18n="c6p">The line kept stopping
+          for parts that had been ordered and were not there, against a 92-day backlog.</p></div>
+        <div class="blk"><h4 data-i18n="lbl-m">The move</h4><p data-i18n="c6m">A plan for every purchased
+          part, pipeline health tracking, and the Part C² method — stochastic where MRP was
+          deterministic.</p></div>
+        <div class="blk res"><h4 data-i18n="lbl-r">The result</h4><p data-i18n="c6r">Over a year of
+          consecutive weeks without a material shortage. The 92-day backlog became 22 days of forward
+          supply. Turns 8.5× → 12.1×, inventory down $16.5M.</p></div>
+      </div></details>
+
+    <div class="defend" id="checkable">
+      <h3 data-i18n="def-h">Everything here is checkable</h3>
+      <p data-i18n="def-p">Nobody hires an outsider on their own authority alone — they have to defend
+         the choice to a board or an investment committee that will never meet me. So the method is
+         published, the arithmetic is downloadable, and the papers are indexed. Send someone the links
+         and let them audit it.</p>
+      <div class="dlist">
+        <div class="dl"><h4 data-i18n="def1h">Peer reviewed</h4><p data-i18n="def1p" data-html="1">Four
+          papers in Elsevier, Henry Stewart and MDPI journals. Reviewer for <i>Operational Research</i>
+          (Springer Nature). <a href="https://orcid.org/0000-0001-9993-9023">ORCID</a>.</p></div>
+        <div class="dl"><h4 data-i18n="def2h">Open code</h4><p data-i18n="def2p">The simulation behind
+          the Six Numbers is public under MIT, including the written list of what it does not model.</p></div>
+        <div class="dl"><h4 data-i18n="def3h">In print</h4><p data-i18n="def3p">Three books, each with
+          its methods written out rather than summarized.</p></div>
+        <div class="dl"><h4 data-i18n="def4h">Operator, not observer</h4><p data-i18n="def4p">Nearly two
+          decades running plants and supply chains in aerospace, automotive and industrial — across the
+          US, Mexico, Sweden, Romania, the UK, France and China.</p></div>
+      </div>
+      <div class="papers">
+        <div class="pp"><span data-i18n="pp1">Physical precedence for warehouse automation: converting
+          stochastic work into cyclical flow streams</span>
+          <em>Journal of Supply Chain Management, Logistics and Procurement</em>, 2026</div>
+        <div class="pp"><span data-i18n="pp2">The Agile Capacity Network: a transaction cost perspective
+          on decentralized industrial markets</span>
+          <em>Strategic Business Research</em>, 2026 ·
+          <a href="https://doi.org/10.1016/j.sbr.2026.100056">10.1016/j.sbr.2026.100056</a></div>
+        <div class="pp"><span data-i18n="pp3">Inventory optimisation: driving cash flow forward with the
+          Part C² Model</span>
+          <em>Journal of Supply Chain Management, Logistics and Procurement</em>, 2025 ·
+          <a href="https://doi.org/10.69554/LRWO7861">10.69554/LRWO7861</a></div>
+        <div class="pp"><span data-i18n="pp4">A quantitative framework for process control in the
+          structural bonding of aerospace composites</span>
+          <em>Journal of Composites Science</em>, 2025 ·
+          <a href="https://doi.org/10.3390/jcs9110603">10.3390/jcs9110603</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOOKS + TOOLS ═══ -->
+<style>
+  .books{padding-block:clamp(44px,6vw,76px)}
+  .bgrid{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));margin-top:26px}
+  .bk{border:1px solid var(--rule);border-radius:10px;padding:19px;display:flex;flex-direction:column;
+    min-width:0;background:var(--surface)}
+  .bk .st{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;
+    color:var(--bg);background:var(--nav);display:inline-block;padding:3px 9px;border-radius:99px;
+    margin-bottom:11px;align-self:flex-start}
+  .bk .st.soon{background:transparent;color:var(--nav);border:1px solid var(--nav)}
+  .bk h3{font-size:1.16rem;margin-bottom:7px}
+  .bk p{margin:0 0 15px;font-size:.88rem;color:var(--ink-2);flex:1}
+  .bk a{color:var(--nav);font-weight:600;font-size:.86rem;text-decoration:none;
+    border-bottom:1px solid var(--rule);align-self:flex-start}
+  .dlrow{margin-top:30px;padding-top:24px;border-top:1px solid var(--rule);
+    display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .dlb{display:flex;flex-direction:column;min-width:0}
+  .dlb b{font-size:.94rem} .dlb span{font-size:.83rem;color:var(--ink-2);margin:3px 0 11px}
+  .dlb a{display:inline-block;background:var(--nav);color:var(--bg);text-decoration:none;font-weight:600;
+    font-size:.85rem;padding:10px 15px;border-radius:7px;text-align:center;align-self:flex-start}
+  .dlb a.ghost{background:transparent;color:var(--nav);border:1.5px solid var(--nav)}
+</style>
+<section class="books" id="books">
+  <div class="wrap">
+    <p class="kicker" data-i18n="k-books">Written down</p>
+    <h2 class="sect" data-i18n="h-books">Three books, one argument</h2>
+    <p class="lede" style="margin-top:12px" data-i18n="books-lede">Each takes the same claim into a
+       different part of the business: the failure was predictable, and predicting it was cheap.</p>
+    <div class="bgrid">
+      <div class="bk"><span class="st soon" data-i18n="st-soon">Forthcoming</span>
+        <h3>What Intuition Cannot See</h3>
+        <p data-i18n="bk1">A plan for every purchased part, and the physics of the factory you do not
+           own. Seven laws, six measured numbers, a thirty-day build and a ninety-two-field standard.</p>
+        <a href="#tools" data-i18n="bk1a">The free tools &rarr;</a></div>
+      <div class="bk"><span class="st">2026</span>
+        <h3>The End of Bad Luck in Supply Chain</h3>
+        <p data-i18n="bk2">Four volumes on why supply chain misfortune is designed in, and how to
+           engineer it out. The book this whole argument is named for.</p>
+        <a id="b-badluck" href="#x" data-i18n="bk-amz">On Amazon &rarr;</a></div>
+      <div class="bk"><span class="st">2026</span>
+        <h3>The Enterprise Operating Doctrine</h3>
+        <p data-i18n="bk3">Frontline leadership systems. Team leaders as flow governors between planning
+           cycles, so a result in one plant is not an accident of who was running it.</p>
+        <a id="b-doctrine" href="#x" data-i18n="bk-amz">On Amazon &rarr;</a></div>
+    </div>
+    <div class="dlrow" id="tools">
+      <div class="dlb"><b data-i18n="dl1h">Six Numbers calculator</b>
+        <span data-i18n="dl1p">The six measurements worked on a real part. Change the inputs, every verdict recalculates.</span>
+        <a id="dl-xlsx" href="library/what-intuition-cannot-see/companion-workbook.xlsx" download data-i18n="dl1a">Download the workbook</a></div>
+      <div class="dlb"><b data-i18n="dl2h">Validation repository</b>
+        <span data-i18n="dl2p">The simulator, the analysis and the full per-part output. MIT license.</span>
+        <a id="dl-zip" href="#x" data-i18n="dl2a">Download the repository</a></div>
+      <div class="dlb"><b data-i18n="dl3h">Read the source</b>
+        <span data-i18n="dl3p">Browse it without downloading, including what the model does not cover.</span>
+        <a class="ghost" id="dl-gh" href="#x" data-i18n="dl3a">Open on GitHub</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TAKE IT ═══ -->
+<style>
+  .take{background:var(--sunk);border-block:1px solid var(--rule);padding-block:clamp(44px,6vw,76px)}
+  .take h2{max-width:20ch}
+  .tgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));margin-top:28px}
+  .ti{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:17px;
+    min-width:0;text-decoration:none;display:block;color:inherit}
+  .ti:hover{border-color:var(--nav)}
+  .ti b{color:var(--nav)}
+  .ti b{display:block;font-size:.95rem;margin-bottom:4px}
+  .ti span{font-size:.86rem;color:var(--ink-2)}
+  .take .why{margin-top:30px;padding:19px 22px;border-left:3px solid var(--accent);
+    background:var(--surface);border-radius:0 9px 9px 0;max-width:68ch}
+  .take .why p{margin:0;font-size:1rem;color:var(--ink)}
+  .take .why p + p{margin-top:11px;color:var(--ink-2);font-size:.93rem}
+  .take .door{margin-top:26px;font-size:.97rem;color:var(--ink-2);max-width:64ch}
+  .take .door a{font-weight:600}
+</style>
+<section class="take" id="work">
+  <div class="wrap">
+    <p class="kicker" data-i18n="k-work">Take it</p>
+    <h2 class="sect" data-i18n="h-work">All of it is free. This is not a funnel.</h2>
+    <p class="lede" style="margin:12px 0 0" data-i18n="work-lede">There is no course to buy, no tier to
+       upgrade to, and nothing behind an email wall. Everything the Lab has worked out is published,
+       downloadable and yours — including the parts that show where it does not hold.</p>
+    <div class="tgrid">
+      <a class="ti" href="#firstread"><b data-i18n="ti1">The first read</b>
+        <span data-i18n="ti1s">Six questions, a verdict on your operation, nothing transmitted.</span></a>
+      <a class="ti" href="library/what-intuition-cannot-see/"><b data-i18n="ti2">The Six Numbers calculator</b>
+        <span data-i18n="ti2s">In your browser or as a workbook. No macros, no add-ins.</span></a>
+      <a class="ti" href="library/what-intuition-cannot-see/"><b data-i18n="ti3">The validation repository</b>
+        <span data-i18n="ti3s">Open under MIT, with a written list of what the model does not cover.</span></a>
+      <a class="ti" href="#lessons"><b data-i18n="ti4">The clips</b>
+        <span data-i18n="ti4s">Thirty seconds each, in English and Spanish, one real deviation at a time.</span></a>
+      <a class="ti" href="#checkable"><b data-i18n="ti5">The papers</b>
+        <span data-i18n="ti5s">Four, peer reviewed and indexed. Methods written out, not summarized.</span></a>
+      <a class="ti" href="#books"><b data-i18n="ti6">The books</b>
+        <span data-i18n="ti6s">Three, carrying the full method rather than an outline of it.</span></a>
+    </div>
+    <div class="why">
+      <p data-i18n="why1">If the method is any good, it should survive you using it without us.</p>
+      <p data-i18n="why2">And if it is not, you should be able to find that out for free, on your own
+         parts, before anyone has asked you for a budget. A method that only works when its author is
+         in the room is not a method. It is a dependency.</p>
+    </div>
+    <p class="door" data-i18n="door" data-html="1">Use it. If it helps, tell us what it found — and if
+       you get stuck on the one nobody has been able to close, that is the conversation we want.
+       <a href="#about">Bring us a problem &rarr;</a></p>
+  </div>
+</section>
+
+<!-- ═══ WHO IS BEHIND IT ═══ -->
+<style>
+  .who{background:var(--sunk);border-block:1px solid var(--rule);padding-block:clamp(44px,6vw,76px)}
+  .person{display:grid;gap:clamp(22px,4vw,38px);grid-template-columns:minmax(0,1fr);margin-top:26px}
+  @media(min-width:800px){.person{grid-template-columns:230px minmax(0,1fr);align-items:start}}
+  .person img{width:100%;max-width:230px;height:auto;border-radius:10px;display:block;box-shadow:var(--shadow)}
+  .person h3{font-size:1.35rem;margin-bottom:3px}
+  .person .role{font-size:.8rem;letter-spacing:.11em;text-transform:uppercase;color:var(--accent-ink);
+    font-weight:700;margin:0 0 13px}
+  .person p{margin:0 0 13px;font-size:.95rem;color:var(--ink-2);max-width:66ch}
+  .person .sectors{margin:16px 0 0;font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--accent-ink);font-weight:700;line-height:1.5}
+  .person .creds{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+  .person .creds span{font-size:.76rem;border:1px solid var(--rule);border-radius:99px;
+    padding:4px 11px;color:var(--ink-2);background:var(--surface)}
+  .joinus{margin-top:34px;padding-top:22px;border-top:1px solid var(--rule);
+    font-size:.92rem;color:var(--ink-2);max-width:64ch}
+</style>
+<section class="who" id="who">
+  <div class="wrap">
+    <p class="kicker" data-i18n="k-who">Who is behind it</p>
+    <h2 class="sect" data-i18n="h-who">Built by people who ran the plants</h2>
+    <div class="person">
+      <img src="data:image/jpeg;base64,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" alt="Ruben Favela" width="640" height="800">
+      <div>
+        <h3 id="whoname">Ruben Favela</h3>
+        <p class="role" data-i18n="who-role">Founder · PhD in innovation design</p>
+        <p data-i18n="who1" data-html="1">Nearly two decades inside aerospace, automotive and
+           industrial manufacturing — Honeywell, Delphi, Textron Aviation, and Textron Specialized
+           Vehicles, where he was <b>SVP of Integrated Supply Chain reporting to the chief
+           executive</b>. Today he runs end-to-end supply chain in energy systems, including the
+           power generation behind data centers — where a part that arrives late is counted in
+           minutes of downtime, not days of schedule.</p>
+        <p data-i18n="who1b">Four industries, seven countries, plants in the United States, Mexico,
+           Sweden, Romania, the United Kingdom, France and China. One pattern in all of them: the
+           failure was visible in data somebody already held, months before anyone acted on it.
+           The six numbers exist because he kept arriving late to the same conversation.</p>
+        <p data-i18n="who2" data-html="1">Author of three books on why industrial failure is designed in rather than
+           unlucky, and of four peer-reviewed papers. Reviewer for <i>Operational Research</i>
+           (Springer Nature). He built SOLVES because he spent years watching good engineers burn out
+           guessing — and because the method that stops it was never written down in one place.</p>
+        <p class="sectors" data-i18n="who-sec">Aerospace &middot; Automotive &middot; Off-highway
+           vehicles &middot; Energy &amp; data-center power</p>
+        <div class="creds">
+          <span>Shainin Red X Master</span><span>Six Sigma Master Black Belt</span>
+          <span>Design for Six Sigma</span><span>TRIZ Champion, Oxford Creativity</span>
+          <span>Lean Master</span><span>CPIM</span>
+        </div>
+      </div>
+    </div>
+    <p class="joinus" data-i18n="who-more">The Lab is deliberately small and deliberately named. If you
+       solve this way and want your work here, the contact below reaches a person, not a form.</p>
+  </div>
+</section>
+
+<!-- ═══ ABOUT + CONTACT ═══ -->
+<style>
+  .about{background:#17405C;color:#E9EFF3;padding-block:clamp(46px,7vw,84px)}
+  .about h2{color:#FFFFFF;font-size:clamp(1.7rem,4.2vw,2.5rem);max-width:19ch}
+  .about .kicker{color:#8FAFC4}
+  .about p{color:#C2D4DF;max-width:62ch;font-size:1.01rem}
+  .contact{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .contact a{text-decoration:none;font-weight:600;font-size:.91rem;padding:12px 19px;border-radius:7px}
+  .contact .p{background:#FFFFFF;color:#17405C}
+  .contact .s{border:1.5px solid rgba(233,239,243,.4);color:#E9EFF3}
+  .mailnote{margin-top:15px;font-size:.83rem;color:#9DB8C7}
+  .mailnote code{color:#E8C27A;font-size:.92em}
+</style>
+<section class="about" id="about">
+  <div class="wrap">
+    <p class="kicker" data-i18n="k-about">Why the Lab exists</p>
+    <h2 data-i18n="h-about">Nobody learns anything at two in the morning.</h2>
+    <p style="margin-top:18px" data-i18n="ab1">The two in the morning calls. The same failure returning
+       in a different color. The workshop that generated thirty sticky notes and no answer. None of
+       that is a people problem. It is what happens when a system is unstable and the only tool anyone
+       has been given is effort.</p>
+    <p data-i18n="ab2">So this is the trade the Lab makes. You get the arithmetic — where cost of poor quality
+       is actually sitting, which constraint sets your pace, how much cash your planning horizon is
+       holding hostage, and which suppliers will hurt you next — with the measurements that prove it
+       and the standard work that keeps it fixed. Your team gets the method, so the next one does not
+       need us.</p>
+    <p data-i18n="ab3">And underneath all of it, something plainer: less chaos at work is more presence
+       at home. For your people, and for mine.</p>
+    <div class="contact">
+      <a class="p" id="mail" href="mailto:ruben@solveslab.com" data-i18n="c-mail">Bring us a problem</a>
+      <a class="s" href="https://www.linkedin.com/in/ruben-favela-a7445638">LinkedIn</a>
+      <a class="s" href="https://orcid.org/0000-0001-9993-9023">ORCID</a>
+    </div>
+    <p class="mailnote"><span data-i18n="c-note">If the button does not open your mail
+       client:</span> <code data-email>ruben@solveslab.com</code></p>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<style>
+  .foot{padding-block:24px;font-size:.81rem;color:var(--ink-3)}
+  .foot .ph{background:var(--sunk);border:1px dashed var(--rule);border-radius:9px;
+    padding:13px 16px;margin-bottom:15px;color:var(--ink-2)}
+  .foot code{color:var(--accent-ink);word-break:break-all}
+</style>
+<footer class="foot wrap">
+  <p data-i18n="copy">&copy; 2026 Ruben Favela. Text and figures all rights reserved. Accompanying code under MIT.</p>
+</footer>
+
+<script>
+/* ═══════════ BRAND — set these four, once ═══════════
+   email      the address shown and linked everywhere on the page
+   titleEN    show "Dr." in the English page?  US business culture reads a
+              non-medical doctorate in commercial copy as status-seeking, so
+              this defaults to off and the credential is stated as a fact instead.
+   titleES    show "Dr." in the Spanish page?  In Mexico and most of Latin
+              America a professional title is normal courtesy, not a boast,
+              so this defaults to on.                                           */
+const BRAND = {
+  email:   "ruben@solveslab.com",
+  titleEN: false,
+  titleES: true
+};
+
+/* ═══════════ LINKS — set these five before publishing ═══════════ */
+const LINKS = {
+  repo:           "https://github.com/solveslab/what-intuition-cannot-see",
+  // The two packages ship INSIDE this site, so they work from day one:
+  // no GitHub account, no release to cut, nothing to go stale.
+  workbook:       "library/what-intuition-cannot-see/companion-workbook.xlsx",
+  zip:            "library/what-intuition-cannot-see/what-intuition-cannot-see-repo.zip",
+  amazonBadLuck:  "https://www.amazon.com/dp/REPLACE-ME",
+  amazonDoctrine: "https://www.amazon.com/dp/B0HDHJR76Q"
+};
+for (const [id,k] of [["dl-gh","repo"],["dl-xlsx","workbook"],["dl-zip","zip"],
+                      ["b-badluck","amazonBadLuck"],["b-doctrine","amazonDoctrine"]]) {
+  const el = document.getElementById(id); if (!el) continue;
+  const url = LINKS[k];
+  // A link that was never filled in is hidden rather than shipped dead.
+  if (!url || url.indexOf("REPLACE-ME") >= 0) { const c = el.closest(".dlb,.btnrow>*") || el; c.style.display = "none"; continue; }
+  el.href = url;
+  if (url.indexOf("://") < 0) el.setAttribute("download", "");   // our own file: save it, don't navigate
+}
+document.getElementById("mail").href = "mailto:" + BRAND.email;
+document.querySelectorAll("[data-email]").forEach(el => el.textContent = BRAND.email);
+
+/* ═══════════ THE CLIPS ═══════════
+   You do NOT edit this file to add a clip. Edit clips.json, which is loaded
+   below and replaces this list. The array here is only the fallback, so that a
+   missing or malformed clips.json can never leave the section blank.
+
+   To add a clip: open /add-clip.html on this site, fill the form, download the
+   new clips.json, upload that one file. Nothing else changes.
+
+   A clip can be a YouTube id (plays from YouTube, costs you no bandwidth) or a
+   file at videos/<id>.mp4. 720p is plenty; keep a self-hosted file under about
+   8 MB so it opens on a phone in a plant with two bars of signal.              */
+let CLIPS = [
+  {id:"cholera",  tag:"Localization",   ready:false,
+   en:["The cholera map","Why the question is never \u2018why did it fail\u2019 but \u2018why did this one fail when that one did not\u2019."],
+   es:["El mapa del cólera","Por qué la pregunta nunca es \u2018por qué falló\u2019 sino \u2018por qué falló éste y aquél no\u2019."]},
+  {id:"pump",     tag:"Observation",    ready:false,
+   en:["The noisy pump","A fault everyone could hear and nobody had measured. Four minutes of looking beat six weeks of meetings."],
+   es:["La bomba ruidosa","Una falla que todos oían y nadie había medido. Cuatro minutos de observar le ganaron a seis semanas de juntas."]},
+  {id:"burnhole", tag:"Verification",   ready:false,
+   en:["The burn hole","Turn it on, turn it off, turn it on again \u2014 the only evidence that separates a cause from a theory."],
+   es:["El burn hole","Préndalo, apáguelo, vuélvalo a prender: la única evidencia que separa una causa de una teoría."]},
+  {id:"contradiction", tag:"Elimination", ready:false,
+   en:["The contradiction","Capacity or inventory is what you buy when you have run out of ideas. Here is the third door."],
+   es:["La contradicción","Capacidad o inventario es lo que se compra cuando se acabaron las ideas. Aquí está la tercera puerta."]}
+];
+/* clips.json is the live list; this runs once and re-renders if it loads.
+   Any failure — missing file, bad JSON, offline — leaves the fallback in place. */
+fetch("clips.json", {cache:"no-cache"})
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(d => {
+    if (Array.isArray(d?.clips) && d.clips.length) { CLIPS = d.clips; renderClips(); }
+  })
+  .catch(() => {});
+
+function esc(t){ return String(t??"").replace(/[&<>"]/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+const STEPS = [
+  {k:"Statement",      ltr:"S",
+   en:["Statement","What is actually wrong, written so that somebody could prove it false."],
+   es:["Enunciado","Qué está mal de verdad, escrito de modo que alguien pueda refutarlo."]},
+  {k:"Observation",    ltr:"O",
+   en:["Observation","Go and look. Measure what is in front of you before anyone offers a theory."],
+   es:["Observación","Ir y ver. Medir lo que está enfrente antes de que alguien ofrezca una teoría."]},
+  {k:"Localization",   ltr:"L",
+   en:["Localization","Universe A and Universe B. Not why it failed — why this one failed and that one did not."],
+   es:["Localización","Universo A y Universo B. No por qué falló, sino por qué falló éste y aquél no."]},
+  {k:"Verification",   ltr:"V",
+   en:["Verification","Turn it on, turn it off, turn it on again. The only thing that separates a cause from a theory."],
+   es:["Verificación","Préndalo, apáguelo, vuélvalo a prender. Lo único que separa una causa de una teoría."]},
+  {k:"Elimination",    ltr:"E",
+   en:["Elimination","Remove the contradiction instead of trading one cost for another. This is where TRIZ earns its place."],
+   es:["Eliminación","Quitar la contradicción en vez de cambiar un costo por otro. Aquí es donde TRIZ se gana su lugar."]},
+  {k:"Standardization",ltr:"S",
+   en:["Standardization","Make the failure impossible to come back, by somebody who was not in the room."],
+   es:["Estandarización","Hacer que la falla no pueda volver, por alguien que no estuvo en la sala."]}
+];
+
+function renderClips(){
+  const box = document.getElementById("lessons-list"); if(!box) return;
+  const es = LANG === "es";
+  box.innerHTML = STEPS.map(st => {
+    const [nm, desc] = es ? st.es : st.en;
+    const mine = CLIPS.filter(c => (c.tag||"") === st.k);
+    const body = mine.length ? `<div class="lsn">` + mine.map(c => {
+      const [t, n] = (es ? c.es : c.en) || ["",""];
+      const yt = (c.youtube||"").trim();
+      const vid = !c.ready ? ""
+        : yt ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}"
+                  title="${esc(t)}" loading="lazy" allowfullscreen
+                  allow="accelerometer; encrypted-media; picture-in-picture"></iframe></div>`
+             : `<div class="vid"><video controls preload="none" playsinline
+                  poster="videos/${encodeURIComponent(c.id)}.jpg">
+                  <source src="videos/${encodeURIComponent(c.id)}.mp4" type="video/mp4"></video></div>`;
+      return `<div class="one"><b>${esc(t)}</b><p>${esc(n)}</p>${vid}`
+        + (c.ready ? "" : `<p style="color:var(--ink-3);font-style:italic;margin-top:5px">`
+            + (es ? "en producción" : "in production") + `</p>`) + `</div>`;
+    }).join("") + `</div>`
+    : `<p class="none">${es ? "Primera lección en preparación." : "First lesson in preparation."}</p>`;
+    return `<div class="step-c"><div class="hd"><span class="ltr">${st.ltr}</span>`
+      + `<h3>${esc(nm)}</h3></div><p class="d">${esc(desc)}</p>${body}</div>`;
+  }).join("");
+}
+
+/* ═══════════ THE FIRST READ ═══════════ */
+const Q_EN = [
+  { q:"How far ahead can a plant tell you what it can actually build?",
+    o:[["Hours, and we find out when the line stops",2],["A few days, informally",1],["Two weeks or more, firm",0]],
+    f:{h:"You have no clear-to-build horizon",
+       p:"Everything downstream is guesswork, including every date your sales team commits to. This is the first thing I fix, because nothing else can be measured honestly until it exists.",
+       t:"Clear-to-Build"} },
+  { q:"Does your planning horizon reach past your longest lead time?",
+    o:[["No — we plan 30 to 90 days out",2],["For most parts, not all",1],["Yes, it matches the real lead times",0]],
+    f:{h:"Your horizon is shorter than your supply",
+       p:"Plan ninety days ahead on a part that takes a hundred and eighty to arrive and the plan is a description of something already decided. The monthly meeting stops making decisions and starts reporting them.",
+       t:"Horizon alignment"} },
+  { q:"How are your critical parts ranked?",
+    o:[["By annual spend",1],["By volume — how many we buy",2],["By risk: lead time, sourcing, capacity",0]],
+    f:{h:"You are ranking on the wrong axis",
+       p:"A cheap bracket from a single tool in one plant stops your line as surely as the engine will. Spend and volume both measure how much you buy, not what happens when it fails to arrive.",
+       t:"Criticality, not consumption"} },
+  { q:"What share of your long-lead critical spend carries no safety stock?",
+    o:[["More than half, or we have never measured it",2],["Some of it — we know roughly",1],["We set it from measured variability",0]],
+    f:{h:"The buffer is covering the wrong parts",
+       p:"Safety stock set by habit protects the parts somebody once got shouted about. Set from measured demand and lead-time variability, it protects the parts that will actually stop you — and it usually releases cash doing it.",
+       t:"Part C²"} },
+  { q:"When a supplier misses repeatedly, what actually happens?",
+    o:[["Escalation calls and a recovery plan on a slide",2],["We audit them",1],["We go to their floor, and sometimes their supplier's",0]],
+    f:{h:"You are managing the promise, not the constraint",
+       p:"A recovery plan is a supplier's opinion about their own capacity. The bottleneck is a physical thing standing in a building you can walk into, and it is often one tier further back than the company that is missing.",
+       t:"Physical Precedence"} },
+  { q:"Do your contract terms scale with criticality, or with spend?",
+    o:[["With spend — the big suppliers get the hard terms",2],["A mix, inherited over time",1],["With how badly a miss hurts us",0]],
+    f:{h:"Your contracts protect the wrong relationships",
+       p:"Terms written against spend give your toughest language to the suppliers you could most easily replace, and your softest to the sole-source part with a fifty-week lead time.",
+       t:"Contracts with Teeth"} }
+];
+const V_EN = {
+  partial:["Reading so far","Too few answers to call it yet. The findings below stand on what you have answered; the verdict needs at least three."],
+  clear:["Unusually tight","On these six you are in better shape than most operations I walk into. That usually means the remaining exposure is not in your plants — it is in your suppliers', where you have no instrumentation at all."],
+  good:["Mostly sound","The fundamentals are in place and the gaps are specific rather than structural. Work the findings below in order; none needs a transformation program and each pays inside a quarter."],
+  mid:["Structurally exposed","More than one of these is load-bearing, which means your shortages are not a run of unlucky events — they are the predictable output of how the system is set up. Predictable is the same thing as fixable."],
+  bad:["Running on luck","Several are failing together, and they compound: a short horizon makes the wrong parts critical, the wrong parts get the buffer, and the contracts cannot recover any of it. You are not unlucky. You are absorbing the cost of measurements nobody has taken, and probably absorbing it in cash."]
+};
+const Q_ES = [
+  { q:"¿Con cuánta anticipación sabe una planta lo que realmente puede construir?",
+    o:[["Horas, y nos enteramos cuando la línea para",2],["Unos días, de manera informal",1],["Dos semanas o más, en firme",0]],
+    f:{h:"No existe un horizonte de clear-to-build",
+       p:"Todo lo que viene después es adivinanza, incluida cada fecha que compromete el área comercial. Es lo primero que corrijo, porque nada más se puede medir con honestidad hasta que exista.",
+       t:"Clear-to-Build"} },
+  { q:"¿Su horizonte de planeación rebasa su tiempo de entrega más largo?",
+    o:[["No — planeamos de 30 a 90 días",2],["Para la mayoría de las partes, no todas",1],["Sí, coincide con los tiempos reales",0]],
+    f:{h:"Su horizonte es más corto que su suministro",
+       p:"Planear a noventa días una parte que tarda ciento ochenta en llegar convierte al plan en la descripción de algo ya decidido. La junta mensual deja de tomar decisiones y empieza a reportarlas.",
+       t:"Alineación de horizonte"} },
+  { q:"¿Cómo están jerarquizadas sus partes críticas?",
+    o:[["Por gasto anual",1],["Por volumen — cuántas compramos",2],["Por riesgo: tiempo de entrega, fuente, capacidad",0]],
+    f:{h:"Está jerarquizando en el eje equivocado",
+       p:"Un soporte barato que sale de un solo herramental detiene su línea igual que el motor. Gasto y volumen miden cuánto compra, no qué pasa cuando no llega.",
+       t:"Criticidad, no consumo"} },
+  { q:"¿Qué proporción de su gasto crítico de largo plazo no tiene inventario de seguridad?",
+    o:[["Más de la mitad, o nunca lo hemos medido",2],["Una parte — sabemos aproximadamente",1],["Lo fijamos con variabilidad medida",0]],
+    f:{h:"El colchón está cubriendo las partes equivocadas",
+       p:"El inventario de seguridad puesto por costumbre protege las partes por las que alguna vez regañaron a alguien. Calculado con variabilidad real de demanda y de tiempo de entrega, protege las que de verdad lo van a detener — y normalmente libera efectivo al hacerlo.",
+       t:"Part C²"} },
+  { q:"Cuando un proveedor falla de forma repetida, ¿qué ocurre en realidad?",
+    o:[["Llamadas de escalación y un plan de recuperación en una lámina",2],["Lo auditamos",1],["Vamos a su piso, y a veces al de su proveedor",0]],
+    f:{h:"Está administrando la promesa, no la restricción",
+       p:"Un plan de recuperación es la opinión del proveedor sobre su propia capacidad. El cuello de botella es algo físico, parado dentro de un edificio al que usted puede entrar, y con frecuencia está un nivel más atrás que la empresa que está fallando.",
+       t:"Precedencia física"} },
+  { q:"¿Sus términos contractuales escalan con la criticidad o con el gasto?",
+    o:[["Con el gasto — los proveedores grandes llevan los términos duros",2],["Una mezcla, heredada con el tiempo",1],["Con el daño que causa un incumplimiento",0]],
+    f:{h:"Sus contratos protegen las relaciones equivocadas",
+       p:"Los términos escritos contra el gasto dan el lenguaje más duro a los proveedores más fáciles de reemplazar, y el más suave a la parte de fuente única con cincuenta semanas de entrega.",
+       t:"Contratos con dientes"} }
+];
+const V_ES = {
+  partial:["Lectura parcial","Faltan respuestas para dar un veredicto. Los hallazgos de abajo se sostienen con lo que ya respondió; el veredicto necesita al menos tres."],
+  clear:["Inusualmente sólido","En estas seis está mejor que la mayoría de las operaciones a las que entro. Eso suele significar que la exposición restante no está en sus plantas, sino en las de sus proveedores, donde no tiene instrumentación alguna."],
+  good:["Mayormente sano","Los fundamentos están puestos y las brechas son puntuales, no estructurales. Trabaje los hallazgos en orden; ninguno requiere un programa de transformación y cada uno paga dentro del trimestre."],
+  mid:["Estructuralmente expuesto","Más de uno de estos sostiene carga, lo que significa que sus faltantes no son una racha de mala suerte: son el resultado predecible de cómo está armado el sistema. Predecible es lo mismo que corregible."],
+  bad:["Operando con suerte","Varios están fallando a la vez y se componen entre sí: un horizonte corto vuelve críticas a las partes equivocadas, esas partes se llevan el colchón, y los contratos no recuperan nada. No tiene mala suerte. Está absorbiendo el costo de mediciones que nadie ha tomado, y probablemente lo absorbe en efectivo."]
+};
+const FRC_EN = ["Answer the remaining","to see the full read.",
+  "This is the shape of what I would hand you in week one, on your real numbers instead of six multiple-choice answers.",
+  "Bring me the real one →"];
+const FRC_ES = ["Responda las","restantes para ver la lectura completa.",
+  "Ésta es la forma de lo que le entregaría en la primera semana, sobre sus números reales en lugar de seis respuestas de opción múltiple.",
+  "Tráigame el problema real →"];
+
+let LANG = "en", Q = Q_EN, V = V_EN, FRC = FRC_EN;
+const state = Array(Q_EN.length).fill(null);
+const qbox = document.getElementById("questions");
+
+function buildQuestions(){
+  qbox.innerHTML = "";
+  Q.forEach((item,i) => {
+    const d = document.createElement("div"); d.className = "q";
+    const p = document.createElement("p"); p.className = "qt";
+    p.innerHTML = `<span>${i+1}</span>`; p.append(item.q); d.appendChild(p);
+    const row = document.createElement("div"); row.className = "opts";
+    item.o.forEach((o,j) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = o[0];
+      b.setAttribute("aria-pressed", state[i] === j ? "true" : "false");
+      b.addEventListener("click", () => {
+        state[i] = j;
+        [...row.children].forEach((c,k) => c.setAttribute("aria-pressed", k===j ? "true":"false"));
+        render();
+      });
+      row.appendChild(b);
+    });
+    d.appendChild(row); qbox.appendChild(d);
+  });
+}
+
+function render(){
+  const answered = state.filter(v => v !== null).length;
+  const box = document.getElementById("readout"), reset = document.getElementById("frreset");
+  if (!answered){ box.hidden = true; reset.hidden = true; return; }
+  box.hidden = false; reset.hidden = false;
+  let score = 0, reds = 0; const findings = [];
+  state.forEach((v,i) => {
+    if (v === null) return;
+    const s = Q[i].o[v][1];
+    score += s; if (s === 2) reds++;
+    if (s > 0) findings.push({...Q[i].f, s});
+  });
+  findings.sort((a,b) => b.s - a.s);
+  const max = answered * 2;
+  if (answered < 3) {
+    // too few answers to band honestly; show the findings, withhold the verdict
+    document.getElementById("rv").textContent = V.partial[0];
+    document.getElementById("rverdict").textContent = V.partial[1];
+  } else {
+    const key = score === 0 ? "clear" : score <= max*0.3 ? "good" : score <= max*0.6 ? "mid" : "bad";
+    document.getElementById("rv").textContent = V[key][0];
+    document.getElementById("rverdict").textContent = V[key][1];
+  }
+  document.getElementById("rs").textContent = answered < Q.length
+    ? (LANG==="en" ? `${answered} of ${Q.length} answered` : `${answered} de ${Q.length} respondidas`)
+    : (LANG==="en" ? `${reds} critical of ${Q.length}` : `${reds} críticas de ${Q.length}`);
+  const fb = document.getElementById("rfindings"); fb.innerHTML = "";
+  findings.forEach(f => {
+    const el = document.createElement("div"); el.className = "finding";
+    const h = document.createElement("h4"); h.textContent = f.h;
+    const p = document.createElement("p"); p.textContent = f.p;
+    const t = document.createElement("span"); t.className = "tag"; t.textContent = f.t;
+    el.append(h,p,t); fb.appendChild(el);
+  });
+  const cta = document.getElementById("rcta");
+  if (answered < Q.length) {
+    cta.textContent = `${FRC[0]} ${Q.length - answered} ${FRC[1]}`;
+  } else {
+    cta.textContent = FRC[2] + " ";
+    const a = document.createElement("a"); a.href = "#about"; a.textContent = FRC[3];
+    cta.appendChild(a);
+  }
+  window.claude?.hot?.snapshot?.(() => ({state, LANG}));
+}
+document.getElementById("frreset").addEventListener("click", () => {
+  state.fill(null); buildQuestions(); render();
+});
+
+/* ═══════════ LANGUAGE ═══════════
+   The page ships in English; Spanish lives here.
+
+   IMPORTANT: the emotionally loaded strings below are RECODED, not translated.
+   The English scene turns on identity — being the person who did not see it
+   coming. The Spanish turns on being de fiar: whether you can be relied on by
+   the people who depend on you. Same method, different nerve, because the
+   imprint is not the same in a Mexican plant as in a US one.
+
+   Strings marked [recoded] deliberately do not match the English sentence by
+   sentence. Do not "fix" them back into a literal translation. Everything else
+   is a straight translation and can be edited freely.                          */
+const ES = {
+  "k-bd":"La línea",
+  "h-bd":"Todo en una cadena de suministro cruza una sola línea.",
+  "bd-lede":"De un lado, cosas que se cambian oprimiendo una tecla. Del otro, cosas que tardan seis semanas y no se pueden des-embarcar. Casi todo error caro en este trabajo viene de tratar lo segundo como si obedeciera las reglas de lo primero.",
+  bd1h:"Un lado", bd1b:"La información no pesa nada.",
+  bd1a:"Un pronóstico se revisa un martes por la tarde",
+  bd1b2:"Se revisa de vuelta el miércoles",
+  bd1c:"La revisión cuesta lo que cuesta oprimir una tecla",
+  bd2h:"Sobre la línea", bd2b:"El registro.",
+  bd2s:"No es una base de datos. No es un reporte. Cuatro preguntas sobre una parte, en orden, contestadas con números que alguien midió de verdad.",
+  bd2q1:"Quién la hace",
+  bd2q2:"Qué puede hacer físicamente",
+  bd2q3:"Qué le mandamos",
+  bd2q4:"Qué estamos obligados a tener, en consecuencia",
+  bd3h:"El otro lado", bd3b:"El material tiene masa.",
+  bd3a:"Ocupa un camión",
+  bd3b2:"Tarda seis semanas",
+  bd3c:"No se puede des-embarcar",
+  "bd-after":'Haga esas cuatro preguntas sobre una sola parte esta semana y encontrará <b>al menos un número que nadie posee</b>, y probablemente uno que alguien inventó hace años y ya no trabaja aquí. Hágalas sobre diez mil partes y ya no tiene una hoja de cálculo. Tiene un plan.',
+  // [recoded] "cargar la culpa" lands harder than "get blamed" — and "delante de todos" is the real sting
+  misshtml:'<b>Enseñamos esto para que menos gente cargue con una culpa que es de la física.</b> Los dos hemos visto a buenos ingenieros cargar la falla del sistema como si fuera suya, delante de todos, sin que nadie les hubiera enseñado qué estaban viendo. Eso es un problema de enseñanza, y los problemas de enseñanza se resuelven.<span class="s">Cada lección aquí es gratuita y lo seguirá siendo — no la muestra de un curso, sino el método completo, abierto, para que nos sobreviva.</span>',
+  rwk:"El registro, funcionando",
+  rwh:"Lo que usted mide decide<br>todo lo que viene después.",
+  rwl:"Esta es la parte del libro — CF-7710, una real, con otro nombre. Cambie cualquier campo medido de la izquierda. La curva de cola se mueve, la varianza se reparte distinto y los seis veredictos se recalculan. Nada se guarda y nada sale de su navegador.",
+  rw1h:"El registro",
+  rw1n:"Once medidas, tres elegidas (marcadas ·). Todo lo demás en esta sección se calcula de ellas — ninguna se escribe a mano.",
+  rwrst:"Volver a CF-7710",
+  rw2h:"La física que implica",
+  rw2n:"Tiempo de cola contra qué tan cargada está la restricción. La forma es la relación de colas estándar ρ/(1−ρ), no datos simulados — su parte es el punto ámbar.",
+  rw2c:"De dónde viene la incertidumbre del colchón — esta división <em>es</em> el Número 6.",
+  rwklt:"Variabilidad del plazo",
+  rwkdm:"Variabilidad de la demanda",
+  rw3h:"El veredicto",
+  rw3n:"Cada número contra el umbral que el libro le fija. La palabra es el veredicto; el color sólo lo repite.",
+  rwf:'Cada fórmula aquí es la del libro, y la aritmética coincide celda por celda con el libro de trabajo. La versión completa — cada entrada con su clase de procedencia, la regla de las cuatro clases y la prueba PROVISIONAL — está en la <a href="library/what-intuition-cannot-see/">página del libro</a>, junto con el libro de trabajo y el código abierto de validación.',
+  nav1:"Lo que creemos", nav6:"Cómo funciona", nav7:"Biblioteca",
+  "k-how":"Lecciones", "h-how":"Treinta segundos cada uno. Sin láminas.",
+  "how-lede":"Seis pasos. Cada lección es una desviación real, trabajada como la trabajamos nosotros — treinta segundos, sin diapositivas, sin nada guardado para un nivel de pago. Gratis, en inglés y español, para quien tiene que acertar el lunes.",
+  "k-who":"Quién está detrás", "h-who":"Construido por gente que operó las plantas",
+  "who-role":"Fundador · Doctorado en innovación",
+  who1:'Casi dos décadas dentro de la manufactura aeroespacial, automotriz e industrial — Honeywell, Delphi, Textron Aviation y Textron Specialized Vehicles, donde fue <b>SVP de Cadena de Suministro Integrada reportando al director general</b>. Hoy dirige la cadena de suministro de extremo a extremo en sistemas de energía, incluida la generación eléctrica detrás de los centros de datos — donde una parte que llega tarde se cuenta en minutos de paro, no en días de programa.',
+  who1b:"Cuatro industrias, siete países, plantas en Estados Unidos, México, Suecia, Rumania, Reino Unido, Francia y China. Un mismo patrón en todas: la falla ya estaba a la vista en datos que alguien tenía, meses antes de que alguien actuara. Los seis números existen porque siguió llegando tarde a la misma conversación.",
+  "who-sec":"Aeroespacial · Automotriz · Vehículos fuera de carretera · Energía y centros de datos",
+  who2:"Autor de tres libros sobre por qué la falla industrial viene diseñada y no es mala suerte, y de cuatro artículos arbitrados. Revisor de <i>Operational Research</i> (Springer Nature). Construyó SOLVES porque pasó años viendo quemarse a buenos ingenieros por andar adivinando, y porque el método que lo detiene nunca se había escrito en un solo lugar.",
+  "who-more":"El Lab es deliberadamente pequeño y deliberadamente con nombre. Si usted resuelve así y quiere que su trabajo viva aquí, el contacto de abajo llega a una persona, no a un formulario.", nav2:"Primera lectura", nav3:"SOLVES", nav4:"Evidencia", nav5:"Llévatelo",
+  forwho:"Para fabricantes cuya producción depende de una fábrica que no es suya",
+  // [recoded] the Mexican nerve is reliability and letting people down, not personal identity
+  scene:"La junta es a las ocho. Todos ya saben que la línea paró. Lo que se está decidiendo en esa sala no es el número: es si usted es de fiar.",
+  h1html:'Deje de adivinar. Empiece a resolver. <em>Recupere su vida.</em>',
+  mission:"El SOLVES Lab convierte problemas industriales crónicos en proyectos irreversibles — con hechos, física y empatía. No es otro marco de trabajo. Es la forma de encontrar la medición que nadie tomó, y después hacer imposible la falla.",
+  cta1:"Una primera lectura de su operación — 60 segundos", cta2:"Vea una lección",
+  aha:"Fíjese en lo que acaba de pasar. Seis preguntas, sin visita y sin sala de datos, y la forma de su exposición ya está sobre la mesa. Cada pregunta eliminó un universo en lugar de juntar opiniones. Ése es el método completo, y es el mismo que apunto al problema que usted no ha podido cerrar.",
+  w3ah:"Está publicado", w3ap:"Cuatro artículos arbitrados y tres libros. No una presentación con afirmaciones: métodos escritos completos, donde otros los pueden desarmar.",
+  w3bh:"Es reproducible", w3bp:"La simulación detrás de los números es abierta bajo licencia MIT, con una lista escrita de lo que no modela. Córrala. Si se rompe, dígame.",
+  w3ch:"Yo operé las plantas", w3cp:"Casi dos décadas dentro de operaciones aeroespaciales, automotrices e industriales en siete países. No estoy describiendo esto desde afuera.",
+  sig:"Dr. Ruben Favela · Doctorado en Innovación · Shainin Red X Master · Six Sigma Master Black Belt · TRIZ Champion · tres libros, cuatro artículos arbitrados",
+  "k-bel":"La postura", "h-bel":"Seis cosas que creo y que me van a costar trabajo",
+  "bel-intro":"Si ninguna de éstas le incomoda, probablemente no soy la persona que necesita. Contrate a alguien que esté de acuerdo con su equipo de operaciones.",
+  t1h:"No existe la planta con mala suerte.",
+  t1p:"Cada faltante que he investigado fue la aritmética de una decisión que alguien tomó antes, sin el número enfrente. Si no lo puede predecir, todavía no lo ha medido. Ése es otro problema distinto a la mala fortuna, y sí tiene respuesta.",
+  t2h:"Un parámetro que no se remonta a una medición es una opinión.",
+  t2p:"La mayoría de los sistemas de planeación están cargados de números que nadie ha verificado: tiempos de entrega sacados de una cotización, capacidad sacada de una plática, lotes mínimos sacados de la costumbre. El modelo corre precioso. Simplemente describe una fábrica que no existe.",
+  t3h:"La restricción de su proveedor es su restricción.",
+  t3p:"Usted no está comprando partes. Está rentando tiempo en una fábrica que no ve, no controla y nunca ha medido. Todos instrumentan su propia planta a cuatro decimales y después aceptan por teléfono una fecha de la planta que en realidad define su producción.",
+  t4h:"La lluvia de ideas es donde va a morir la causa raíz.",
+  t4p:"El pensamiento divergente genera veinte teorías y no descarta ninguna. La sesión termina cuando el cuarto se cansa, y gana la teoría más ruidosa. El trabajo convergente hace lo contrario: cada paso tira posibilidades hasta que sólo queda la causa de pie.",
+  t5h:"Capacidad e inventario es lo que se compra cuando a uno se le acabaron las ideas.",
+  t5p:"Una contradicción técnica es una invitación, no un callejón sin salida. La mayoría la resuelve gastando: más máquinas, más inventario, más gente. Diseñar la contradicción fuera del sistema cuesta una fracción y, a diferencia del cheque, no hay que volver a firmarlo el año siguiente.",
+  t6h:"Si la solución depende de que alguien se acuerde, no la ha resuelto.",
+  t6p:"Capacitación, campañas de concientización y un renglón en un procedimiento no son acciones correctivas. Son esperanza con número de documento. Una acción es irreversible cuando el hardware, el código o el herramental vuelven imposible la falla — no improbable.",
+  "bel-foot":"Si un playbook falla en su entorno, una condición fundamental estaba incompleta — y prefiero enterarme a no enterarme.",
+  "k-fr":"Antes de pagarme nada", "h-fr":"La primera lectura",
+  "fr-lede":"Seis preguntas: las que hago en la primera semana. Toman un minuto y son incómodas a propósito. Nada se envía a ningún lado: esto corre en su navegador y yo nunca veo sus respuestas.",
+  "fr-reset":"Empezar de nuevo",
+  "k-solves":"El método",
+  "solves-lede":"Seis pasos del dolor difuso al control irreversible, construido con Héctor Heras. Cada paso tiene condición de salida. No se avanza porque se acabó el tiempo de la junta.",
+  s1n:"Statement — Enunciado", s1p:"Definir la desviación con precisión. Qué cambió, dónde, cuánto, desde cuándo.",
+  s2n:"Observation — Observación", s2p:"Separar hechos de emociones. Ir a ver la pieza, no el reporte.",
+  s3n:"Localization — Localización", s3p:"Partir el mundo en Universo A y Universo B: dónde ocurre y dónde no.",
+  s4n:"Verification — Verificación", s4p:"Probar la causa desde primeros principios. Préndala, apáguela, vuélvala a prender.",
+  s5n:"Elimination — Eliminación", s5p:"Resolver la contradicción con TRIZ y a prueba de error, en lugar de vigilarla.",
+  s6n:"Standardization — Estandarización", s6p:"Fijar el control. Una acción que depende de la memoria no es una acción.",
+  abhtml:'<b>El flujo de material más el flujo de información es la escena del crimen.</b> La pregunta nunca es "¿por qué falló esto?". Es "¿por qué falló éste y aquél no?". La diferencia entre los dos es una lista corta, y la causa está en ella. Enseñamos a leer un proceso como un detective lee un cuarto.',
+  arc1:"Víctima del proceso", arc2:"dueño del proceso.",
+  "k-inst":"Los instrumentos", "h-inst":"Herramientas con nombre, no un menú de servicios",
+  "inst-lede":"Cada una existe porque una pregunta concreta se seguía respondiendo con una suposición. Están publicadas, se pueden enseñar y son suyas para usarlas.",
+  i1q:"¿El número es real?",
+  i1p:"Seis mediciones que deciden si una parte comprada está bajo control, cada una con umbral y clase de procedencia. Validadas contra 3,300 partes en 300 plantas simuladas, con el código publicado para que usted lo rompa.",
+  i2q:"¿Cuánto inventario, y por qué ése?",
+  i2p:"Compras estocásticas donde el MRP es determinista: políticas de compra por tipo de parte, inventario de seguridad estadístico y ventanas firmes de planeación. Publicado en el Journal of Supply Chain Management, Logistics and Procurement.",
+  i3q:"¿Podemos construirlo, o estamos esperando?",
+  i3p:"Un horizonte firme en el que una planta sabe lo que realmente puede producir, construido sobre un plan para cada parte comprada y no sobre una junta de faltantes.",
+  i4q:"¿Dónde está realmente la cola?", i4n:"Precedencia física",
+  i4p:"Leer una operación como física antes que como política — Ley de Little, teoría de colas, lazos de control. Empuje un almacén más allá de su límite volumétrico y la congestión deja de ser un problema de disciplina: es no lineal, y se lleva a su gente.",
+  i5q:"¿Quién paga cuando llega tarde?", i5n:"Contratos con dientes",
+  i5p:"Ventanas de compromiso, penalizaciones y capacidad de respaldo escritas contra el daño que causa un incumplimiento, en vez de contra cuánto le compra al proveedor.",
+  i6q:"¿Va a regresar?",
+  i6p:"Contención en 24 horas, causa raíz en 72, solución de ingeniería irreversible en 5 días, verificación estadística en 20 — y después la lección se difunde a toda la empresa.",
+  "k-proof":"Evidencia", "h-proof":"Qué cambió, y cómo",
+  "proof-lede":"Todos los casos tienen la misma forma: un número que nadie tenía, y después la ingeniería que volvió innecesario adivinar. Todo trabajo concluido.",
+  "lbl-p":"El problema", "lbl-m":"La acción", "lbl-r":"El resultado",
+  c1t:"Un almacén operando al 175% de su volumen",
+  c1p:"Tarde, congestionado y perdiendo gente: 63% de rotación. Cada solución propuesta hablaba de motivación, disciplina o contratar más personal.",
+  c1m:"Medí la utilización volumétrica en lugar de discutir el esfuerzo. Estaba en 175%. Pasado ese punto, la Ley de Little y la teoría de colas dejan de ser teoría: distancia recorrida, tiempo de búsqueda y congestión crecen de forma no lineal, y la gente que lo absorbe se va. La conducta era el síntoma.",
+  c1r:"La discusión se movió de las personas a la física, donde sí se podía resolver.",
+  c2t:"Nueve semanas de espera por un vehículo configurado",
+  c2p:"Los clientes esperaban nueve semanas por un vehículo configurado, así que todo un segmento de alta volatilidad era inatendible y se iba a otro lado.",
+  c2m:"Convertí el ensamble bajo pedido en verdadera personalización masiva con una celda dedicada de modificación, y puse a Finanzas, Ventas y al CEO en un solo plan.",
+  c2r:"El pedido a entrega bajó a 3.5 semanas, absorbiendo 37% más variantes y lotes más chicos sin perder rotación.",
+  c3t:"$64M de penalizaciones por terminación en una desinversión",
+  c3p:"Una desinversión expuso $64M de pasivo por terminación con proveedores, repartido en 156 contratos.",
+  c3m:"Racionalicé los 156 con seguimiento legal y EDI integrado, y negocié con una estrategia de liquidación retrógrada en lugar de contrato por contrato.",
+  c3r:"Cerró en $9.8M. $54M recuperados al balance.",
+  c4t:"Un tornillo que quedó torqueado, probablemente",
+  c4p:"Siete marcas heredadas, 1,035 proveedores Tier 1, ERPs aislados y una madurez de calidad que iba del protocolo aeroespacial a nada escrito.",
+  c4m:"Conecté las herramientas de torque al MES para que la línea se detenga físicamente cuando un sujetador crítico de seguridad no cumple su firma de torque y ángulo. Un solo QMS en toda la base de suministro y un consejo de seguridad de producto sobre un único lago de datos.",
+  c4r:"Calidad a la primera de 68% a 98%. Garantía de 1.2% a 0.67% de la venta. Del incidente a la decisión, 60% más rápido.",
+  c5t:"La línea de anodizado limitaba la producción de aviones",
+  c5p:"El pegado metálico era la restricción de todo el avión con 39 días de ciclo, y la corrosión era el principal generador de retrabajo.",
+  c5m:"Rediseñé el layout e industrialicé un nuevo sistema de protección contra corrosión — química, proceso de aspersión, robótica, DOE, medición espectrofotométrica — liberado por aprobación delegada de la FAA.",
+  c5r:"Ciclo de 39 a 10 días. Defectos 35% abajo. La restricción se movió a otro lado, que es la única definición honesta de éxito.",
+  c6t:"La producción se detenía por partes faltantes",
+  c6p:"La línea se paraba por partes que estaban ordenadas y no estaban, contra un atraso de 92 días.",
+  c6m:"Un plan para cada parte comprada, seguimiento de salud del pipeline y el método Part C² — estocástico donde el MRP era determinista.",
+  c6r:"Más de un año de semanas consecutivas sin faltante de material. El atraso de 92 días se volvió 22 días de suministro adelantado. Rotación de 8.5× a 12.1×, inventario $16.5M abajo.",
+  "def-h":"Todo esto se puede verificar",
+  "def-p":"Nadie contrata a alguien de fuera sólo por su palabra: tiene que defender la decisión ante un consejo o un comité de inversión que nunca me va a conocer. Por eso el método está publicado, la aritmética se puede descargar y los artículos están indexados. Mándeles los enlaces y déjelos auditarlo.",
+  def1h:"Arbitrado", def1p:'Cuatro artículos en revistas de Elsevier, Henry Stewart y MDPI. Revisor de <i>Operational Research</i> (Springer Nature). <a href="https://orcid.org/0000-0001-9993-9023">ORCID</a>.',
+  def2h:"Código abierto", def2p:"La simulación detrás de los Seis Números es pública bajo licencia MIT, incluida la lista escrita de lo que no modela.",
+  def3h:"Publicado", def3p:"Tres libros, cada uno con sus métodos escritos completos y no resumidos.",
+  def4h:"Operador, no observador", def4p:"Casi dos décadas dirigiendo plantas y cadenas de suministro en aeroespacial, automotriz e industrial — en Estados Unidos, México, Suecia, Rumania, Reino Unido, Francia y China.",
+  "k-books":"Escrito", "h-books":"Tres libros, un solo argumento",
+  "books-lede":"Cada uno lleva la misma afirmación a una parte distinta del negocio: la falla era predecible, y predecirla era barato.",
+  "st-soon":"Próximamente",
+  bk1:"Un plan para cada parte comprada, y la física de la fábrica que no es suya. Siete leyes, seis números medidos, una construcción de treinta días y un estándar de noventa y dos campos.",
+  bk1a:"Las herramientas gratuitas →",
+  bk2:"Cuatro volúmenes sobre por qué la mala suerte en la cadena de suministro viene diseñada de fábrica, y cómo sacarla por ingeniería. El libro que le da nombre a todo este argumento.",
+  bk3:"Sistemas de liderazgo de primera línea. Líderes de equipo como gobernadores de flujo entre ciclos de planeación, para que un resultado en una planta no sea accidente de quién la estaba operando.",
+  "bk-amz":"En Amazon →",
+  dl1h:"Calculadora de los Seis Números", dl1p:"Las seis mediciones trabajadas sobre una parte real. Cambie las entradas y cada veredicto se recalcula.",
+  dl1a:"Descargar el libro de trabajo",
+  dl2h:"Repositorio de validación", dl2p:"El simulador, el análisis y la salida completa por parte. Licencia MIT.",
+  dl2a:"Descargar el repositorio",
+  dl3h:"Leer el código", dl3p:"Revíselo sin descargar nada, incluido lo que el modelo no cubre.", dl3a:"Abrir en GitHub",
+  "k-work":"Llévatelo",
+  "h-work":"Todo es gratis. Esto no es un embudo.",
+  "work-lede":"No hay curso que comprar, ni nivel al cual subir, ni nada detrás de un registro de correo. Todo lo que el Lab ha resuelto está publicado, se puede descargar y es suyo — incluidas las partes que muestran dónde no se sostiene.",
+  pp1:"Precedencia física para la automatización de almacenes: convertir trabajo estocástico en flujos cíclicos",
+  pp2:"The Agile Capacity Network: una perspectiva de costos de transacción sobre mercados industriales descentralizados",
+  pp3:"Optimización de inventario: acelerar el flujo de efectivo con el modelo Part C²",
+  pp4:"Un marco cuantitativo para el control de proceso en la unión estructural de compuestos aeroespaciales",
+  ti1:"La primera lectura", ti1s:"Seis preguntas, un veredicto sobre su operación, nada se transmite.",
+  ti2:"La calculadora de los Seis Números", ti2s:"En su navegador o como libro de trabajo. Sin macros, sin complementos.",
+  ti3:"El repositorio de validación", ti3s:"Abierto bajo licencia MIT, con la lista escrita de lo que el modelo no cubre.",
+  ti4:"Los videos", ti4s:"Treinta segundos cada uno, en español e inglés, una desviación real a la vez.",
+  ti5:"Los artículos", ti5s:"Cuatro, arbitrados e indexados. Métodos escritos completos, no resumidos.",
+  ti6:"Los libros", ti6s:"Tres, con el método completo y no un bosquejo de él.",
+  why1:"Si el método sirve, debe sobrevivir a que usted lo use sin nosotros.",
+  why2:"Y si no sirve, usted debería poder descubrirlo gratis, sobre sus propias partes, antes de que nadie le pida un presupuesto. Un método que sólo funciona cuando su autor está en el cuarto no es un método. Es una dependencia.",
+  door:'Úselo. Si le sirve, cuéntenos qué encontró — y si se atora en el que nadie ha podido cerrar, ésa es la conversación que queremos. <a href="#about">Tráiganos un problema &rarr;</a>',
+  "k-about":"Por qué existe el Lab",
+  // [recoded] the English closes on learning; the Spanish closes on what it costs at home
+  "h-about":"Nadie aprende nada a las dos de la mañana, y en casa tampoco lo perdonan.",
+  ab1:"Las llamadas a las dos de la mañana. La misma falla regresando de otro color. El taller que generó treinta notas adhesivas y ninguna respuesta. Nada de eso es un problema de personas. Es lo que pasa cuando un sistema es inestable y la única herramienta que le dieron a la gente es el esfuerzo.",
+  ab2:"Así que éste es el trato que hago. Usted recibe la aritmética — dónde está realmente sentado el costo de la mala calidad, qué restricción marca su ritmo, cuánto efectivo tiene secuestrado su horizonte de planeación y cuáles proveedores lo van a lastimar después — con las mediciones que lo prueban y el trabajo estándar que lo mantiene resuelto. Su equipo recibe el método, para que el siguiente problema ya no me necesite.",
+  ab3:"Y debajo de todo, algo más simple: menos caos en el trabajo es más presencia en casa. Para su gente y para la mía.",
+  org1:"Operación de posventa", org2:"Vehículos especializados", org3:"Reestructura",
+  org4:"Calidad corporativa", org5:"Aeroespacial", org6:"Equipo de apoyo en tierra",
+  copy:"© 2026 The SOLVES Lab. Texto y figuras, todos los derechos reservados. El código que lo acompaña, bajo licencia MIT.",
+  "c-mail":"Tráigame un problema",
+  "c-note":"Si el botón no abre su cliente de correo:"
+};
+
+const originals = new Map();
+function setLang(l){
+  LANG = l;
+  document.documentElement.lang = l;
+  document.getElementById("brandname").textContent = l === "es" ? "SOLVES Lab" : "The SOLVES Lab";
+  // "Dr." carries weight in Mexico and reads as distance in US industry, so it is
+  // per-language rather than a single global choice. See the BRAND block above.
+  document.getElementById("whoname").textContent =
+    ((l === "es" ? BRAND.titleES : BRAND.titleEN) ? "Dr. " : "") + "Ruben Favela";
+  document.getElementById("lang-en").setAttribute("aria-pressed", l==="en" ? "true":"false");
+  document.getElementById("lang-es").setAttribute("aria-pressed", l==="es" ? "true":"false");
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n;
+    if (!originals.has(el)) originals.set(el, el.dataset.html ? el.innerHTML : el.textContent);
+    if (l === "es" && ES[k] !== undefined) {
+      if (el.dataset.html) el.innerHTML = ES[k]; else el.textContent = ES[k];
+    } else {
+      const o = originals.get(el);
+      if (el.dataset.html) el.innerHTML = o; else el.textContent = o;
+    }
+  });
+  Q = l === "es" ? Q_ES : Q_EN;
+  V = l === "es" ? V_ES : V_EN;
+  FRC = l === "es" ? FRC_ES : FRC_EN;
+  buildQuestions(); render(); renderClips();
+}
+document.getElementById("lang-en").addEventListener("click", () => setLang("en"));
+document.getElementById("lang-es").addEventListener("click", () => setLang("es"));
+
+function boot(saved){
+  const l = saved && saved.LANG === "es" ? "es" : "en";
+  if (saved && Array.isArray(saved.state) && saved.state.length === state.length) {
+    saved.state.forEach((v,i) => { if (v !== null && v !== undefined) state[i] = v; });
+  }
+  setLang(l);
+}
+if (window.claude?.hot?.ready) window.claude.hot.ready(d => boot(d));
+else boot(null);
+</script>
+</body>
+</html>
