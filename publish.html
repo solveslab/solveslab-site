@@ -5,69 +5,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Publish a lesson · The SOLVES Lab</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&family=Inter:wght@400;500;600;700&display=swap">
 <style>
   :root{
-    --nav:#17405C; --accent:#B8812A; --accent-ink:#96691F;
+    --nav:#17405C; --accent-ink:#96691F;
     --bg:#FFFFFF; --sunk:#F5F6F7; --surface:#FFFFFF;
     --ink:#15191D; --ink-2:#4C565E; --ink-3:#667079;
     --rule:#E2E5E8; --red:#9B2C2C; --green:#1F6F4A;
-    --serif:"EB Garamond",Garamond,Georgia,serif;
-    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   }
   @media (prefers-color-scheme:dark){:root{
-    --nav:#8FC2E0; --accent:#E0A94A; --accent-ink:#E0A94A;
+    --nav:#8FC2E0; --accent-ink:#E0A94A;
     --bg:#0D1114; --sunk:#131A1E; --surface:#161E23;
     --ink:#EDF1F3; --ink-2:#AEBAC1; --ink-3:#8E99A0;
     --rule:#243037; --red:#F09191; --green:#85D4AB; color-scheme:dark}}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
        font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:620px;margin:0 auto;padding:24px 18px 90px}
-  h1{font-family:var(--serif);font-size:1.75rem;font-weight:600;margin:0 0 4px;line-height:1.15}
-  .sub{color:var(--ink-2);font-size:.92rem;margin:0 0 26px}
-  h2{font-family:var(--serif);font-size:1.18rem;font-weight:600;margin:0 0 3px}
-  .step-n{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;
-          color:var(--accent-ink);font-weight:700}
+  .wrap{max-width:620px;margin:0 auto;padding:22px 18px 90px}
+  h1{font-size:1.6rem;font-weight:700;margin:0 0 4px;line-height:1.15}
+  .sub{color:var(--ink-2);font-size:.9rem;margin:0 0 24px}
+  h2{font-size:1.1rem;font-weight:700;margin:0 0 3px}
+  .n{font-size:.68rem;letter-spacing:.13em;color:var(--accent-ink);font-weight:700}
   .card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;
         padding:18px;margin-bottom:16px}
   label{display:block;font-size:.84rem;font-weight:600;margin:14px 0 5px;color:var(--ink-2)}
-  label .hint{display:block;font-weight:400;font-size:.78rem;color:var(--ink-3);margin-top:2px}
+  label .h{display:block;font-weight:400;font-size:.78rem;color:var(--ink-3);margin-top:2px}
   input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;
         border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
-  input:focus,select:focus,textarea:focus{outline:2px solid var(--nav);outline-offset:1px;
-        border-color:var(--nav)}
-  textarea{min-height:76px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--nav);outline-offset:1px}
+  textarea{min-height:74px;resize:vertical}
   button{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;border:0}
-  .go{width:100%;background:var(--nav);color:var(--bg);padding:15px;font-size:1rem;margin-top:20px}
-  .go:disabled{opacity:.45;cursor:not-allowed}
+  .go{width:100%;background:var(--nav);color:var(--bg);padding:15px;font-size:1rem;margin-top:18px}
+  .go:disabled{opacity:.45}
   .ghost{background:transparent;border:1px solid var(--rule);color:var(--ink-2);
-         padding:9px 13px;font-size:.84rem}
-  .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
-  .msg{margin-top:16px;padding:13px 15px;border-radius:9px;font-size:.89rem;line-height:1.5}
-  .msg.ok{background:rgba(31,111,74,.1);border:1px solid var(--green);color:var(--green)}
-  .msg.err{background:rgba(155,44,44,.08);border:1px solid var(--red);color:var(--red)}
-  .msg.info{background:var(--sunk);border:1px solid var(--rule);color:var(--ink-2)}
+         padding:10px 14px;font-size:.85rem}
+  .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:11px}
+  .msg{margin-top:13px;padding:12px 14px;border-radius:9px;font-size:.88rem;line-height:1.5}
+  .ok{background:rgba(31,111,74,.1);border:1px solid var(--green);color:var(--green)}
+  .err{background:rgba(155,44,44,.08);border:1px solid var(--red);color:var(--red)}
+  .info{background:var(--sunk);border:1px solid var(--rule);color:var(--ink-2)}
   .msg b{display:block;margin-bottom:3px}
-  .prev{margin-top:14px;border-radius:9px;overflow:hidden;background:#000;aspect-ratio:16/9;display:none}
+  .prev{margin-top:13px;border-radius:9px;overflow:hidden;background:#000;aspect-ratio:16/9;display:none}
   .prev iframe{width:100%;height:100%;border:0;display:block}
-  .lst{margin-top:6px}
   .itm{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--rule)}
   .itm:first-child{border-top:0}
   .itm .tx{flex:1;min-width:0}
-  .itm b{display:block;font-size:.9rem;font-weight:600}
+  .itm b{display:block;font-size:.9rem}
   .itm span{display:block;font-size:.76rem;color:var(--ink-3)}
   .itm .del{background:transparent;border:1px solid var(--rule);color:var(--red);
             padding:5px 10px;font-size:.78rem;border-radius:6px;flex:none}
-  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
-  .dot.on{background:var(--green)} .dot.off{background:var(--ink-3)}
-  details{margin-top:10px}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}
+  .on{background:var(--green)} .off{background:var(--ink-3)}
+  details{margin-top:12px}
   summary{cursor:pointer;font-size:.86rem;color:var(--nav);font-weight:600}
-  ol{padding-left:20px;font-size:.87rem;color:var(--ink-2);line-height:1.65}
-  ol code,p code{background:var(--sunk);padding:2px 5px;border-radius:4px;
-       font-size:.86em;word-break:break-all;color:var(--accent-ink)}
+  ol{padding-left:20px;font-size:.86rem;color:var(--ink-2);line-height:1.6}
+  code{background:var(--sunk);padding:2px 5px;border-radius:4px;font-size:.86em;
+       word-break:break-all;color:var(--accent-ink)}
   .tiny{font-size:.79rem;color:var(--ink-3);margin-top:9px}
 </style>
 </head>
@@ -75,52 +68,42 @@
 <div class="wrap">
 
   <h1>Publish a lesson</h1>
-  <p class="sub">Paste a YouTube link, write two lines, tap publish. The site updates itself in about a minute.</p>
+  <p class="sub">Paste a YouTube link, write two lines, tap publish.</p>
 
   <div class="card">
-    <span class="step-n">01</span>
+    <span class="n">01</span>
     <h2>Your key</h2>
-    <p class="tiny" style="margin-top:4px">Stored on this phone only. Entered once, then never again.</p>
 
-    <div id="tokwrap">
-      <label for="tok">GitHub token
-        <span class="hint">Starts with github_pat_</span></label>
-      <input id="tok" type="password" autocomplete="off" autocapitalize="off"
-             spellcheck="false" placeholder="github_pat_…">
-      <div class="row" style="margin-top:11px">
-        <button class="ghost" id="savetok">Save key</button>
-      </div>
+    <div id="keyform">
+      <label for="tok">GitHub token<span class="h">Starts with github_pat_</span></label>
+      <input id="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="row"><button class="ghost" id="savetok">Save key</button></div>
       <details>
         <summary>How do I get one?</summary>
         <ol>
           <li>Open <code>github.com/settings/personal-access-tokens/new</code></li>
-          <li>Token name: <code>solveslab publish</code></li>
-          <li>Expiration: <b>No expiration</b></li>
-          <li>Repository access: <b>Only select repositories</b> → pick <code>solveslab-site</code></li>
-          <li>Permissions → Repository permissions → <b>Contents</b> → set to <b>Read and write</b></li>
-          <li>Generate token, copy it, paste it above</li>
+          <li>Name it <code>solveslab publish</code>, expiration <b>No expiration</b></li>
+          <li>Repository access → <b>Only select repositories</b> → <code>solveslab-site</code></li>
+          <li>Permissions → Repository → <b>Contents</b> → <b>Read and write</b></li>
+          <li>Generate, copy, paste above</li>
         </ol>
-        <p class="tiny">This key can only change files in that one repository. Nothing else on your
-           account is reachable with it.</p>
       </details>
     </div>
 
-    <div id="tokok" style="display:none">
-      <div class="msg ok"><b>Key saved</b>You are ready to publish.</div>
-      <div class="row" style="margin-top:11px">
-        <button class="ghost" id="forget">Forget the key</button>
-      </div>
+    <div id="keyok" hidden>
+      <div class="msg ok"><b>Key is loaded</b>You can publish.</div>
+      <div class="row"><button class="ghost" id="forget">Forget the key</button></div>
     </div>
+
+    <div id="out1"></div>
   </div>
 
   <div class="card">
-    <span class="step-n">02</span>
+    <span class="n">02</span>
     <h2>The lesson</h2>
 
-    <label for="yt">YouTube link
-      <span class="hint">Paste the whole link from the YouTube app — Share → Copy link</span></label>
-    <input id="yt" type="url" inputmode="url" autocapitalize="off" spellcheck="false"
-           placeholder="https://youtu.be/…">
+    <label for="yt">YouTube link<span class="h">YouTube app → Share → Copy link</span></label>
+    <input id="yt" type="url" inputmode="url" autocapitalize="off" spellcheck="false">
     <div class="prev" id="prev"><iframe id="prevf" allowfullscreen
          allow="accelerometer; encrypted-media; picture-in-picture"></iframe></div>
 
@@ -136,182 +119,224 @@
 
     <label for="te">Title — English</label>
     <input id="te" placeholder="The noisy pump">
-
-    <label for="ne">One line — English
-      <span class="hint">What the viewer learns. Two sentences at most.</span></label>
+    <label for="ne">One line — English</label>
     <textarea id="ne" placeholder="A fault everyone could hear and nobody had measured."></textarea>
-
     <label for="ts">Title — Spanish</label>
     <input id="ts" placeholder="La bomba ruidosa">
-
     <label for="ns">One line — Spanish</label>
-    <textarea id="ns" placeholder="Una falla que todos oían y nadie había medido."></textarea>
+    <textarea id="ns" placeholder="Una falla que todos oian y nadie habia medido."></textarea>
 
     <button class="go" id="go">Publish the lesson</button>
-    <div id="out"></div>
+    <div id="out2"></div>
   </div>
 
   <div class="card">
-    <span class="step-n">03</span>
+    <span class="n">03</span>
     <h2>Already on the site</h2>
-    <p class="tiny" style="margin-top:4px">Green means it is playing. Grey means it is announced but
-       has no video yet.</p>
-    <div class="lst" id="lst"><p class="tiny">Loading…</p></div>
-    <div class="row" style="margin-top:12px">
+    <p class="tiny" style="margin-top:4px">Green is playing. Grey is announced, no video yet.</p>
+    <div id="lst"><p class="tiny">Save your key to see the list.</p></div>
+    <div class="row">
       <button class="ghost" id="reload">Refresh</button>
-      <a class="ghost" href="/#lessons" style="text-decoration:none;display:inline-block">See the page</a>
+      <a class="ghost" href="/#lessons" style="text-decoration:none">See the page</a>
     </div>
   </div>
 
 </div>
 
 <script>
-const REPO = "solveslab/solveslab-site";
-const FILE = "clips.json";
-const API  = `https://api.github.com/repos/${REPO}/contents/${FILE}`;
-const KEY  = "solveslab.gh.token";
+(function(){
+  var REPO = "solveslab/solveslab-site";
+  var API  = "https://api.github.com/repos/" + REPO + "/contents/clips.json";
+  var STORE = "solveslab.gh.token";
 
-const $ = id => document.getElementById(id);
-let SHA = null, DOC = null;
+  var TOKEN = "";
+  var SHA = null, DOC = null;
 
-const toB64 = str => {
-  const bytes = new TextEncoder().encode(str);
-  let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b));
-  return btoa(bin);
-};
-const fromB64 = b64 => {
-  const bin = atob(b64.replace(/\s/g, ""));
-  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-  return new TextDecoder("utf-8").decode(bytes);
-};
-
-const token = () => { try { return localStorage.getItem(KEY) || ""; } catch(e){ return ""; } };
-function paintKey(){
-  const has = !!token();
-  $("tokwrap").style.display = has ? "none" : "";
-  $("tokok").style.display   = has ? "" : "none";
-}
-$("savetok").addEventListener("click", () => {
-  const v = $("tok").value.trim();
-  if (!v) { say("err", "Nothing to save", "Paste the token first."); return; }
-  try { localStorage.setItem(KEY, v); } catch(e){
-    say("err", "This browser will not store the key", "Private browsing blocks it. Open this page in a normal tab.");
-    return;
+  function $(id){ return document.getElementById(id); }
+  function esc(t){ return String(t === null || t === undefined ? "" : t)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function say(where, kind, head, body){
+    $(where).innerHTML = '<div class="msg ' + kind + '"><b>' + esc(head) + '</b>' + esc(body) + '</div>';
   }
-  $("tok").value = ""; paintKey(); load();
-});
-$("forget").addEventListener("click", () => {
-  try { localStorage.removeItem(KEY); } catch(e){}
-  paintKey();
-});
-$("reload").addEventListener("click", () => load());
 
-function say(kind, head, body){
-  $("out").innerHTML = `<div class="msg ${kind}"><b>${esc(head)}</b>${esc(body)}</div>`;
-}
-function esc(t){ return String(t??"").replace(/[&<>"]/g,
-  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+  function toB64(s){
+    var b = new TextEncoder().encode(s), out = "";
+    for (var i = 0; i < b.length; i++) out += String.fromCharCode(b[i]);
+    return btoa(out);
+  }
+  function fromB64(b){
+    var bin = atob(String(b).replace(/\s/g, ""));
+    var u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return new TextDecoder("utf-8").decode(u);
+  }
 
-function ytid(raw){
-  const s = (raw||"").trim();
-  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
-  const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/);
-  return m ? m[1] : "";
-}
-$("yt").addEventListener("input", () => {
-  const id = ytid($("yt").value);
-  $("prev").style.display = id ? "block" : "none";
-  if (id) $("prevf").src = `https://www.youtube-nocookie.com/embed/${id}`;
-});
+  function readStore(){ try { return localStorage.getItem(STORE) || ""; } catch(e){ return ""; } }
+  function writeStore(v){ try { localStorage.setItem(STORE, v); return true; } catch(e){ return false; } }
+  function clearStore(){ try { localStorage.removeItem(STORE); } catch(e){} }
 
-function slug(title, taken){
-  let base = (title||"lesson").toLowerCase()
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 28) || "lesson";
-  let s = base, n = 2;
-  while (taken.includes(s)) s = base + "-" + n++;
-  return s;
-}
+  function paintKey(){
+    var has = !!TOKEN;
+    $("keyform").hidden = has;
+    $("keyok").hidden = !has;
+  }
 
-async function load(){
-  if (!token()) { $("lst").innerHTML = `<p class="tiny">Save your key to see the list.</p>`; return; }
-  $("lst").innerHTML = `<p class="tiny">Loading…</p>`;
-  try {
-    const r = await fetch(API + "?ref=main", {
-      cache: "no-store",
-      headers: { Authorization: "Bearer " + token(),
-                 Accept: "application/vnd.github+json" }
+  $("savetok").addEventListener("click", function(){
+    var v = $("tok").value.trim();
+    if (!v){ say("out1","err","Nothing to save","Paste the token into the box first."); return; }
+    if (v.indexOf("github_pat_") !== 0 && v.indexOf("ghp_") !== 0){
+      say("out1","err","That does not look like a token","It should begin with github_pat_. Copy the whole thing.");
+      return;
+    }
+    TOKEN = v;
+    $("tok").value = "";
+    paintKey();
+    if (!writeStore(v)){
+      say("out1","info","Saved for this visit only",
+        "This browser will not store the key — a private tab, or site data is blocked. Publishing works now, but you will paste the key again next time.");
+    } else {
+      $("out1").innerHTML = "";
+    }
+    load();
+  });
+
+  $("forget").addEventListener("click", function(){
+    TOKEN = ""; clearStore(); paintKey(); $("out1").innerHTML = "";
+    $("lst").innerHTML = '<p class="tiny">Save your key to see the list.</p>';
+  });
+
+  $("reload").addEventListener("click", function(){ load(); });
+
+  function ytid(raw){
+    var s = (raw || "").trim();
+    if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+    var m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : "";
+  }
+  $("yt").addEventListener("input", function(){
+    var id = ytid($("yt").value);
+    $("prev").style.display = id ? "block" : "none";
+    if (id) $("prevf").src = "https://www.youtube-nocookie.com/embed/" + id;
+  });
+
+  function slug(title, taken){
+    var base = (title || "lesson").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 28) || "lesson";
+    var s = base, n = 2;
+    while (taken.indexOf(s) >= 0) s = base + "-" + (n++);
+    return s;
+  }
+
+  function explain(status, detail){
+    if (status === 401) return "The key was refused. Make a new one and paste it again.";
+    if (status === 403) return "The key cannot write. Set Contents to Read and write.";
+    if (status === 404) return "The key cannot see solveslab-site. Check the repository you picked.";
+    if (status === 409) return "The file changed a moment ago. Tap publish again.";
+    return "GitHub said " + status + ". " + (detail || "");
+  }
+
+  function load(){
+    if (!TOKEN){ $("lst").innerHTML = '<p class="tiny">Save your key to see the list.</p>'; return; }
+    $("lst").innerHTML = '<p class="tiny">Loading…</p>';
+    fetch(API + "?ref=main", { cache: "no-store", headers: {
+        Authorization: "Bearer " + TOKEN, Accept: "application/vnd.github+json" } })
+      .then(function(r){
+        if (!r.ok) return r.json().catch(function(){ return {}; })
+          .then(function(j){ throw new Error(explain(r.status, j.message)); });
+        return r.json();
+      })
+      .then(function(j){
+        SHA = j.sha;
+        DOC = JSON.parse(fromB64(j.content));
+        if (!DOC.clips || !DOC.clips.length) DOC.clips = [];
+        paintList();
+      })
+      .catch(function(e){
+        $("lst").innerHTML = '<div class="msg err"><b>Could not read the site</b>' + esc(e.message) + '</div>';
+      });
+  }
+
+  function paintList(){
+    if (!DOC.clips.length){ $("lst").innerHTML = '<p class="tiny">Nothing yet.</p>'; return; }
+    var html = "";
+    for (var i = 0; i < DOC.clips.length; i++){
+      var c = DOC.clips[i], t = (c.en && c.en[0]) || c.id;
+      html += '<div class="itm"><div class="tx"><b><span class="dot ' + (c.ready ? "on" : "off") + '"></span>'
+        + esc(t) + '</b><span>' + esc(c.tag || "—") + (c.youtube ? " · YouTube" : "")
+        + '</span></div><button class="del" data-i="' + i + '">Remove</button></div>';
+    }
+    $("lst").innerHTML = html;
+    var dels = $("lst").querySelectorAll(".del");
+    for (var k = 0; k < dels.length; k++){
+      dels[k].addEventListener("click", function(){ remove(+this.dataset.i, this); });
+    }
+  }
+
+  function remove(i, btn){
+    var c = DOC.clips[i]; if (!c) return;
+    if (btn.dataset.sure !== "1"){
+      btn.dataset.sure = "1"; btn.textContent = "Tap again";
+      setTimeout(function(){ btn.dataset.sure = ""; btn.textContent = "Remove"; }, 4000);
+      return;
+    }
+    var t = (c.en && c.en[0]) || c.id;
+    DOC.clips.splice(i, 1);
+    commit("Remove lesson: " + t, "Removed", "That lesson is off the page.");
+  }
+
+  $("go").addEventListener("click", function(){
+    if (!TOKEN){ say("out2","err","No key yet","Fill in step 01 first."); return; }
+    var id = ytid($("yt").value);
+    if (!id){ say("out2","err","That link does not look right","Paste the whole YouTube link."); return; }
+    if (!$("te").value.trim()){ say("out2","err","The English title is empty","A short phrase is enough."); return; }
+    if (!$("ts").value.trim()){ say("out2","err","The Spanish title is empty","The page is bilingual."); return; }
+    if (!DOC){ say("out2","err","The site has not loaded yet","Tap Refresh in step 03, then publish."); return; }
+
+    var taken = DOC.clips.map(function(c){ return c.id; });
+    DOC.clips.unshift({
+      id: slug($("te").value, taken),
+      tag: $("stp").value,
+      ready: true,
+      youtube: id,
+      en: [$("te").value.trim(), $("ne").value.trim()],
+      es: [$("ts").value.trim(), $("ns").value.trim()]
     });
-    if (!r.ok) throw new Error(await explain(r));
-    const j = await r.json();
-    SHA = j.sha;
-    DOC = JSON.parse(fromB64(j.content));
-    if (!Array.isArray(DOC.clips)) DOC.clips = [];
-    paintList();
-  } catch (e) {
-    $("lst").innerHTML = `<div class="msg err"><b>Could not read the site</b>${esc(e.message)}</div>`;
+    commit("Publish lesson: " + $("te").value.trim(),
+      "Published", "On the site in about a minute.", true);
+  });
+
+  function commit(message, head, body, clearForm){
+    $("go").disabled = true;
+    say("out2","info","Working…","Talking to GitHub.");
+    fetch(API, { method:"PUT", headers:{
+        Authorization: "Bearer " + TOKEN,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json" },
+      body: JSON.stringify({ message: message, sha: SHA, branch: "main",
+        content: toB64(JSON.stringify(DOC, null, 2) + "\n") }) })
+      .then(function(r){
+        if (!r.ok) return r.json().catch(function(){ return {}; })
+          .then(function(j){ throw new Error(explain(r.status, j.message)); });
+        return r.json();
+      })
+      .then(function(j){
+        SHA = j.content.sha;
+        paintList();
+        say("out2","ok",head,body);
+        if (clearForm){
+          ["yt","te","ne","ts","ns"].forEach(function(k){ $(k).value = ""; });
+          $("prev").style.display = "none";
+        }
+      })
+      .catch(function(e){ say("out2","err","It did not publish", e.message); load(); })
+      .then(function(){ $("go").disabled = false; });
   }
-}
 
-function paintList(){
-  if (!DOC.clips.length){ $("lst").innerHTML = `<p class="tiny">Nothing yet.</p>`; return; }
-  $("lst").innerHTML = DOC.clips.map((c,i) => {
-    const t = (c.en && c.en[0]) || c.id;
-    return `<div class="itm"><div class="tx">`
-      + `<b><span class="dot ${c.ready?"on":"off"}"></span>${esc(t)}</b>`
-      + `<span>${esc(c.tag||"—")}${c.youtube?" · YouTube":""}</span></div>`
-      + `<button class="del" data-i="${i}">Remove</button></div>`;
-  }).join("");
-  $("lst").querySelectorAll(".del").forEach(b =>
-    b.addEventListener("click", () => remove(+b.dataset.i, b)));
-}
-
-async function remove(i, b){
-  const c = DOC.clips[i]; if (!c) return;
-  const t = (c.en && c.en[0]) || c.id;
-  if (b.dataset.sure !== "1"){
-    b.dataset.sure = "1"; b.textContent = "Tap again";
-    setTimeout(() => { b.dataset.sure = ""; b.textContent = "Remove"; }, 4000);
-    return;
-  }
-  DOC.clips.splice(i, 1);
-  await commit(`Remove lesson: ${t}`, "Removed", `That lesson is off the page.`);
-}
-
-$("go").addEventListener("click", async () => {
-  if (!token()) { say("err", "No key yet", "Fill in step 01 first."); return; }
-  const id = ytid($("yt").value);
-  if (!id)            { say("err", "That link does not look right", "Paste the whole YouTube link, or just the 11-character id."); return; }
-  if (!$("te").value.trim()) { say("err", "The English title is empty", "One short phrase is enough."); return; }
-  if (!$("ts").value.trim()) { say("err", "The Spanish title is empty", "The page is bilingual, so both are needed."); return; }
-
-  if (!DOC) await load();
-  if (!DOC) { say("err", "Could not reach the site", "Check the signal and tap Refresh in step 03."); return; }
-
-  const taken = DOC.clips.map(c => c.id);
-  const clip = {
-    id: slug($("te").value, taken),
-    tag: $("stp").value,
-    ready: true,
-    youtube: id,
-    en: [$("te").value.trim(), $("ne").value.trim()],
-    es: [$("ts").value.trim(), $("ns").value.trim()]
-  };
-  DOC.clips.unshift(clip);
-
-  const ok = await commit(`Publish lesson: ${clip.en[0]}`,
-    "Published", "It is on the site in about a minute. Pull to refresh the page then.");
-  if (ok) {
-    ["yt","te","ne","ts","ns"].forEach(k => $(k).value = "");
-    $("prev").style.display = "none";
-  }
-});
-
-async function commit(message, head, body){
-  $("go").disabled = true;
-  say("info", "Publishing…", "Talking to GitHub.");
-  try {
-    const r = await fetch(API, {
-      method: "PUT",
-      headers: { Authorization: "Bearer " + token(),
-                 Accept: "application/vnd
+  TOKEN = readStore();
+  paintKey();
+  load();
+})();
+</script>
+</body>
+</html>
