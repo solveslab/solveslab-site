@@ -32,6 +32,7 @@
   label .h{display:block;font-weight:400;font-size:.78rem;color:var(--ink-3);margin-top:2px}
   input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;
         border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+  input[type=file]{padding:9px;font-size:.88rem}
   input:focus,select:focus,textarea:focus{outline:2px solid var(--nav);outline-offset:1px}
   textarea{min-height:74px;resize:vertical}
   button{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;border:0}
@@ -107,14 +108,30 @@
     <div class="prev" id="prev"><iframe id="prevf" allowfullscreen
          allow="accelerometer; encrypted-media; picture-in-picture"></iframe></div>
 
-    <label for="stp">Which step of SOLVES</label>
+    <label for="stp">Where it belongs</label>
     <select id="stp">
-      <option value="Statement">S · Statement</option>
-      <option value="Observation">O · Observation</option>
-      <option value="Localization">L · Localization</option>
-      <option value="Verification">V · Verification</option>
-      <option value="Elimination">E · Elimination</option>
-      <option value="Standardization">S · Standardization</option>
+      <optgroup label="The method">
+        <option value="Statement">S · Statement</option>
+        <option value="Observation">O · Observation</option>
+        <option value="Localization">L · Localization</option>
+        <option value="Verification">V · Verification</option>
+        <option value="Elimination">E · Elimination</option>
+        <option value="Standardization">S · Standardization</option>
+      </optgroup>
+      <optgroup label="The book">
+        <option value="Bottleneck">01 · The bottleneck that made it worse</option>
+        <option value="TwoParts">02 · Two identical parts</option>
+        <option value="Bullwhip">03 · The buyer who kept raising the number</option>
+        <option value="PFEP">04 · What a PFEP actually is</option>
+        <option value="SevenLaws">05 · The seven laws</option>
+        <option value="SixNumbers">06 · The six numbers</option>
+        <option value="Provenance">07 · Where the number came from</option>
+        <option value="SafetyStock">08 · Safety stock, honestly</option>
+        <option value="Control">09 · The ten controls</option>
+        <option value="Teeth">10 · The void between</option>
+        <option value="AI">11 · AI and the record</option>
+        <option value="CedarFalls">12 · Cedar Falls</option>
+      </optgroup>
     </select>
 
     <label for="te">Title — English</label>
@@ -141,16 +158,34 @@
     </div>
   </div>
 
+  <div class="card">
+    <span class="n">04</span>
+    <h2>Site files</h2>
+    <p class="tiny" style="margin-top:4px">For when I send you a new file. This writes it straight to
+       the site and tells you the size it read, so an empty pick cannot pass silently.</p>
+
+    <label for="fil">Choose the file</label>
+    <input id="fil" type="file">
+
+    <label for="pth">Save it at<span class="h">Leave as it is unless I say otherwise</span></label>
+    <input id="pth" autocapitalize="off" spellcheck="false" placeholder="index.html">
+
+    <button class="go" id="push" disabled>Update the site</button>
+    <div id="out4"></div>
+  </div>
+
 </div>
 
 <script>
 (function(){
   var REPO = "solveslab/solveslab-site";
-  var API  = "https://api.github.com/repos/" + REPO + "/contents/clips.json";
+  var BASE = "https://api.github.com/repos/" + REPO + "/contents/";
+  var API  = BASE + "clips.json";
   var STORE = "solveslab.gh.token";
 
   var TOKEN = "";
   var SHA = null, DOC = null;
+  var PICKED = null;          /* the chosen file, as bytes */
 
   function $(id){ return document.getElementById(id); }
   function esc(t){ return String(t === null || t === undefined ? "" : t)
@@ -162,6 +197,12 @@
   function toB64(s){
     var b = new TextEncoder().encode(s), out = "";
     for (var i = 0; i < b.length; i++) out += String.fromCharCode(b[i]);
+    return btoa(out);
+  }
+  function bytesToB64(buf){
+    var u = new Uint8Array(buf), out = "", CH = 0x8000;
+    for (var i = 0; i < u.length; i += CH)
+      out += String.fromCharCode.apply(null, u.subarray(i, i + CH));
     return btoa(out);
   }
   function fromB64(b){
@@ -185,18 +226,14 @@
     var v = $("tok").value.trim();
     if (!v){ say("out1","err","Nothing to save","Paste the token into the box first."); return; }
     if (v.indexOf("github_pat_") !== 0 && v.indexOf("ghp_") !== 0){
-      say("out1","err","That does not look like a token","It should begin with github_pat_. Copy the whole thing.");
+      say("out1","err","That does not look like a token","It should begin with github_pat_.");
       return;
     }
-    TOKEN = v;
-    $("tok").value = "";
-    paintKey();
+    TOKEN = v; $("tok").value = ""; paintKey();
     if (!writeStore(v)){
       say("out1","info","Saved for this visit only",
-        "This browser will not store the key — a private tab, or site data is blocked. Publishing works now, but you will paste the key again next time.");
-    } else {
-      $("out1").innerHTML = "";
-    }
+        "This browser will not store the key. Publishing works now, but you will paste it again next time.");
+    } else { $("out1").innerHTML = ""; }
     load();
   });
 
@@ -232,24 +269,25 @@
     if (status === 401) return "The key was refused. Make a new one and paste it again.";
     if (status === 403) return "The key cannot write. Set Contents to Read and write.";
     if (status === 404) return "The key cannot see solveslab-site. Check the repository you picked.";
-    if (status === 409) return "The file changed a moment ago. Tap publish again.";
+    if (status === 409) return "The file changed a moment ago. Try once more.";
     return "GitHub said " + status + ". " + (detail || "");
   }
+  function fail(r){
+    return r.json().catch(function(){ return {}; })
+      .then(function(j){ throw new Error(explain(r.status, j.message)); });
+  }
 
+  /* ── the lessons ─────────────────────────────────────────────── */
   function load(){
     if (!TOKEN){ $("lst").innerHTML = '<p class="tiny">Save your key to see the list.</p>'; return; }
     $("lst").innerHTML = '<p class="tiny">Loading…</p>';
     fetch(API + "?ref=main", { cache: "no-store", headers: {
         Authorization: "Bearer " + TOKEN, Accept: "application/vnd.github+json" } })
-      .then(function(r){
-        if (!r.ok) return r.json().catch(function(){ return {}; })
-          .then(function(j){ throw new Error(explain(r.status, j.message)); });
-        return r.json();
-      })
+      .then(function(r){ return r.ok ? r.json() : fail(r); })
       .then(function(j){
         SHA = j.sha;
         DOC = JSON.parse(fromB64(j.content));
-        if (!DOC.clips || !DOC.clips.length) DOC.clips = [];
+        if (!DOC.clips) DOC.clips = [];
         paintList();
       })
       .catch(function(e){
@@ -315,11 +353,7 @@
         "Content-Type": "application/json" },
       body: JSON.stringify({ message: message, sha: SHA, branch: "main",
         content: toB64(JSON.stringify(DOC, null, 2) + "\n") }) })
-      .then(function(r){
-        if (!r.ok) return r.json().catch(function(){ return {}; })
-          .then(function(j){ throw new Error(explain(r.status, j.message)); });
-        return r.json();
-      })
+      .then(function(r){ return r.ok ? r.json() : fail(r); })
       .then(function(j){
         SHA = j.content.sha;
         paintList();
@@ -332,6 +366,62 @@
       .catch(function(e){ say("out2","err","It did not publish", e.message); load(); })
       .then(function(){ $("go").disabled = false; });
   }
+
+  /* ── site files ──────────────────────────────────────────────── */
+  function kb(n){ return n < 1024 ? n + " bytes" : (n/1024).toFixed(1) + " KB"; }
+
+  $("fil").addEventListener("change", function(){
+    PICKED = null; $("push").disabled = true;
+    var f = this.files && this.files[0];
+    if (!f){ say("out4","err","No file came through",
+      "The picker returned nothing. Try again, or choose it from the Files app."); return; }
+    if (!$("pth").value.trim()) $("pth").value = f.name;
+    var fr = new FileReader();
+    fr.onload = function(){
+      PICKED = fr.result;
+      if (!PICKED || PICKED.byteLength === 0){
+        say("out4","err","That file is empty","Nothing to send. Pick a different copy.");
+        return;
+      }
+      $("push").disabled = false;
+      say("out4","info", f.name, "Read " + kb(PICKED.byteLength) + ". Tap Update the site.");
+    };
+    fr.onerror = function(){ say("out4","err","Could not read the file","Try choosing it again."); };
+    fr.readAsArrayBuffer(f);
+  });
+
+  $("push").addEventListener("click", function(){
+    if (!TOKEN){ say("out4","err","No key yet","Fill in step 01 first."); return; }
+    var path = $("pth").value.trim().replace(/^\/+/, "");
+    if (!path){ say("out4","err","No path","Say where the file should be saved."); return; }
+    if (!PICKED){ say("out4","err","No file chosen","Pick the file first."); return; }
+
+    $("push").disabled = true;
+    say("out4","info","Working…","Sending " + kb(PICKED.byteLength) + " to GitHub.");
+    var url = BASE + path.split("/").map(encodeURIComponent).join("/");
+    var body = { message: "Update " + path, branch: "main", content: bytesToB64(PICKED) };
+
+    /* an existing file needs its sha; a new one must not carry one */
+    fetch(url + "?ref=main", { cache:"no-store", headers:{
+        Authorization: "Bearer " + TOKEN, Accept: "application/vnd.github+json" } })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){ if (j && j.sha) body.sha = j.sha; })
+      .then(function(){
+        return fetch(url, { method:"PUT", headers:{
+            Authorization: "Bearer " + TOKEN,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json" },
+          body: JSON.stringify(body) });
+      })
+      .then(function(r){ return r.ok ? r.json() : fail(r); })
+      .then(function(){
+        say("out4","ok","Site updated",
+          path + " is live in about a minute. " + (body.sha ? "It replaced the old one." : "It is a new file."));
+        $("fil").value = ""; PICKED = null;
+      })
+      .catch(function(e){ say("out4","err","It did not go through", e.message); })
+      .then(function(){ $("push").disabled = !PICKED; });
+  });
 
   TOKEN = readStore();
   paintKey();
