@@ -427,21 +427,52 @@
 <section class="how" id="lessons">
   <p class="kicker" data-i18n="k-how">Lessons</p>
   <h2 class="sect" data-i18n="h-how" data-html="1">The whole method,<br>one lesson at a time.</h2>
-  <p class="lede" style="margin-top:12px" data-i18n="how-lede">Six steps. Each lesson is one real
-     deviation, worked the way we work it — thirty seconds, no slides, nothing held back for a paid
-     tier. Free, in English and Spanish, for anyone who has to be right on Monday.</p>
+  <p class="lede" style="margin-top:12px" data-i18n="how-lede">Two tracks. The method is how to
+     think about a failure; the book is the plan for every purchased part, taught in order. No
+     slides, nothing held back for a paid tier. Free, in English and Spanish, for anyone who has to
+     be right on Monday.</p>
+  <div id="lesson-intro"></div>
+
+  <div class="track">
+    <p class="tname" data-i18n="trk1">The method</p>
+    <p class="tsub" data-i18n="trk1s">Six steps from vague pain to irreversible control.</p>
+  </div>
   <div class="steps" id="lessons-list"></div>
+
+  <div class="track">
+    <p class="tname" data-i18n="trk2">The book</p>
+    <p class="tsub" data-i18n="trk2s">A plan for every purchased part, in the order it has to be
+       learned. Each one needs the one before it.</p>
+  </div>
+  <div class="steps" id="book-list"></div>
 </section>
 
 <style>
-  .steps{display:grid;gap:13px;margin-top:30px;grid-template-columns:minmax(0,1fr)}
+  .intro-l{margin-top:28px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;
+    background:var(--surface);box-shadow:var(--shadow)}
+  .intro-l .vid{background:#0E2A3D;aspect-ratio:16/9}
+  .intro-l .vid video,.intro-l .vid iframe{width:100%;height:100%;border:0;display:block}
+  .intro-l .cap{padding:clamp(15px,2.4vw,22px)}
+  .intro-l .cap .q{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent-ink);font-weight:700;margin:0 0 6px}
+  .intro-l .cap h3{font-family:var(--serif);font-size:clamp(1.15rem,2.6vw,1.45rem);margin:0 0 7px}
+  .intro-l .cap p{margin:0;font-size:.92rem;color:var(--ink-2);line-height:1.6;max-width:68ch}
+  /* the two track headings — a rule and a name, so the page reads as two courses */
+  .track{margin-top:38px;padding-top:17px;border-top:2px solid var(--nav)}
+  .track .tname{margin:0;font-family:var(--serif);font-size:clamp(1.25rem,2.8vw,1.6rem);
+    font-weight:600;color:var(--ink);line-height:1.2}
+  .track .tsub{margin:5px 0 0;font-size:.88rem;color:var(--ink-2);max-width:60ch}
+  .steps{display:grid;gap:13px;margin-top:18px;grid-template-columns:minmax(0,1fr)}
   @media(min-width:720px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(min-width:1080px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .step-c{border:1px solid var(--rule);border-radius:11px;background:var(--surface);
     padding:18px;min-width:0;display:flex;flex-direction:column}
   .step-c > .hd{display:flex;align-items:baseline;gap:10px}
   .step-c .ltr{font-family:var(--serif);font-size:1.7rem;line-height:1;color:var(--accent);
-    font-weight:600;width:.9em;flex:none}
+    font-weight:600;min-width:.9em;flex:none}
+  /* the book track is numbered, so two digits need room and a smaller size */
+  .step-c .ltr.num{font-size:1.1rem;color:var(--accent-ink);letter-spacing:.02em;
+    font-variant-numeric:tabular-nums}
   .step-c h3{font-size:.97rem;margin:0}
   .step-c .d{font-size:.84rem;color:var(--ink-3);margin:7px 0 0;line-height:1.5}
   .step-c .lsn{margin-top:14px;display:grid;gap:9px}
@@ -1256,7 +1287,11 @@ let CLIPS = [
 fetch("clips.json", {cache:"no-cache"})
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
   .then(d => {
-    if (Array.isArray(d?.clips) && d.clips.length) { CLIPS = d.clips; renderClips(); }
+    if (d && typeof d === "object") {
+      if (Array.isArray(d.clips) && d.clips.length) CLIPS = d.clips;
+      if (d.intro) INTRO = d.intro;
+      renderClips();
+    }
   })
   .catch(() => {});
 
@@ -1284,12 +1319,83 @@ const STEPS = [
    es:["Estandarización","Hacer que la falla no pueda volver, por alguien que no estuvo en la sala."]}
 ];
 
-function renderClips(){
-  const box = document.getElementById("lessons-list"); if(!box) return;
+/* The second track: the book, taught in order. Each one needs the one before it,
+   which is why AI comes last — nothing can be automated until the record exists. */
+const BOOK = [
+  {k:"Bottleneck",  ltr:"01",
+   en:["The bottleneck that made it worse","Tovah shut the braze furnace down to clear the aisles. Output fell eleven percent. Twice."],
+   es:["El cuello de botella que empeoró todo","Tovah apagó el horno para despejar los pasillos. La producción cayó once por ciento. Dos veces."]},
+  {k:"TwoParts",    ltr:"02",
+   en:["Two identical parts","One starved four times, its twin sat on fourteen weeks of cover. Same policy, same planner, same afternoon."],
+   es:["Dos partes idénticas","Una se agotó cuatro veces; su gemela acumuló catorce semanas. Misma política, mismo planeador, misma tarde."]},
+  {k:"Bullwhip",    ltr:"03",
+   en:["The buyer who kept raising the number","Marcus did everything a competent buyer does, and every unit he added was a unit the supplier could not make."],
+   es:["El comprador que seguía subiendo el número","Marcus hizo todo lo que hace un buen comprador, y cada unidad que añadía era una que el proveedor no podía hacer."]},
+  {k:"PFEP",        ltr:"04",
+   en:["What a PFEP actually is","Not a spreadsheet of parameters. Four questions asked about one part, in order."],
+   es:["Qué es realmente un PFEP","No es una hoja de parámetros. Cuatro preguntas sobre una parte, en orden."]},
+  {k:"SevenLaws",   ltr:"05",
+   en:["The seven laws","The physics a factory obeys whether or not anybody wrote it down — each with the observation that would refute it."],
+   es:["Las siete leyes","La física que una fábrica obedece, la haya escrito alguien o no — cada una con la observación que la refutaría."]},
+  {k:"SixNumbers",  ltr:"06",
+   en:["The six numbers","An afternoon's work. Most operations are on the wrong side of most of them."],
+   es:["Los seis números","El trabajo de una tarde. Casi toda operación está del lado equivocado de casi todos."]},
+  {k:"Provenance",  ltr:"07",
+   en:["Where the number came from","A lead time from a quotation is not a measurement. The rule that marks it PROVISIONAL until somebody checks."],
+   es:["De dónde salió el número","Un tiempo de entrega sacado de una cotización no es una medición. La regla que lo marca PROVISIONAL hasta que alguien lo verifique."]},
+  {k:"SafetyStock", ltr:"08",
+   en:["Safety stock, honestly","Calculated from measured variability instead of from a percentage somebody chose years ago."],
+   es:["Inventario de seguridad, en serio","Calculado con variabilidad medida y no con un porcentaje que alguien eligió hace años."]},
+  {k:"Control",     ltr:"09",
+   en:["The ten controls","Four zones, from inside your own walls to redesigning the part. Which countermeasure, and how deep you have to reach."],
+   es:["Los diez controles","Cuatro zonas, de sus propias paredes hasta rediseñar la parte. Qué contramedida, y hasta dónde hay que llegar."]},
+  {k:"Teeth",       ltr:"10",
+   en:["The void between","A confirmed purchase order is the weakest instrument in procurement. The master agreement takes six months. Almost everything worth securing lives in between."],
+   es:["El vacío intermedio","Una orden de compra confirmada es el instrumento más débil que hay. El contrato marco toma seis meses. Casi todo lo que vale la pena asegurar vive en medio."]},
+  {k:"AI",          ltr:"11",
+   en:["AI and the record","Where a model genuinely earns its place — and why this lesson comes next to last and not first."],
+   es:["La IA y el registro","Dónde un modelo se gana de verdad su lugar — y por qué esta lección va al final y no al principio."]},
+  {k:"CedarFalls",  ltr:"12",
+   en:["Cedar Falls","Eighteen months, reconstructed twice: as it was lived, and as the physics was running. Nothing in it required anyone to be wrong."],
+   es:["Cedar Falls","Dieciocho meses, reconstruidos dos veces: como se vivieron, y como corría la física. Nada en ellos exigió que alguien se equivocara."]}
+];
+
+let INTRO = null;   /* the featured clip above the six steps; null hides the block */
+
+function renderIntro(){
+  const box = document.getElementById("lesson-intro"); if(!box) return;
+  if(!INTRO || !INTRO.ready){ box.innerHTML = ""; return; }
   const es = LANG === "es";
-  box.innerHTML = STEPS.map(st => {
+  const [t, n] = (es ? INTRO.es : INTRO.en) || ["",""];
+  const yt = (INTRO.youtube||"").trim();
+  const f  = encodeURIComponent(INTRO.file || "introduction");
+  const player = yt
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}"
+         title="${esc(t)}" loading="lazy" allowfullscreen
+         allow="accelerometer; encrypted-media; picture-in-picture"></iframe>`
+    : `<video controls preload="metadata" playsinline poster="videos/${f}.jpg">
+         <source src="videos/${f}.mp4" type="video/mp4"></video>`;
+  box.innerHTML = `<div class="intro-l"><div class="vid">${player}</div>`
+    + `<div class="cap"><p class="q">${es ? "El problema, en un minuto" : "The problem, in one minute"}</p>`
+    + `<h3>${esc(t)}</h3><p>${esc(n)}</p></div></div>`;
+}
+
+function renderClips(){
+  renderIntro();
+  const es = LANG === "es";
+  paintTrack("lessons-list", STEPS, es);
+  paintTrack("book-list",    BOOK,  es);
+}
+
+/* One track of cards. Both tracks read the same CLIPS list; a clip belongs to a
+   card by its tag, so adding a lesson never means touching this file.          */
+function paintTrack(boxId, groups, es){
+  const box = document.getElementById(boxId); if(!box) return;
+  // a clip that is already the featured intro is not repeated inside a card
+  const feat = (INTRO && INTRO.ready) ? (INTRO.file || "") : "";
+  box.innerHTML = groups.map(st => {
     const [nm, desc] = es ? st.es : st.en;
-    const mine = CLIPS.filter(c => (c.tag||"") === st.k);
+    const mine = CLIPS.filter(c => (c.tag||"") === st.k && c.id !== feat);
     const body = mine.length ? `<div class="lsn">` + mine.map(c => {
       const [t, n] = (es ? c.es : c.en) || ["",""];
       const yt = (c.youtube||"").trim();
@@ -1305,7 +1411,8 @@ function renderClips(){
             + (es ? "en producción" : "in production") + `</p>`) + `</div>`;
     }).join("") + `</div>`
     : `<p class="none">${es ? "Primera lección en preparación." : "First lesson in preparation."}</p>`;
-    return `<div class="step-c"><div class="hd"><span class="ltr">${st.ltr}</span>`
+    const mark = st.ltr.length > 1 ? "ltr num" : "ltr";
+    return `<div class="step-c"><div class="hd"><span class="${mark}">${esc(st.ltr)}</span>`
       + `<h3>${esc(nm)}</h3></div><p class="d">${esc(desc)}</p>${body}</div>`;
   }).join("");
 }
@@ -1518,8 +1625,10 @@ const ES = {
   rw3n:"Cada número contra el umbral que el libro le fija. La palabra es el veredicto; el color sólo lo repite.",
   rwf:'Cada fórmula aquí es la del libro, y la aritmética coincide celda por celda con el libro de trabajo. La versión completa — cada entrada con su clase de procedencia, la regla de las cuatro clases y la prueba PROVISIONAL — está en la <a href="library/what-intuition-cannot-see/">página del libro</a>, junto con el libro de trabajo y el código abierto de validación.',
   nav1:"Lo que creemos", nav6:"Cómo funciona", nav7:"Biblioteca",
-  "k-how":"Lecciones", "h-how":"Treinta segundos cada uno. Sin láminas.",
-  "how-lede":"Seis pasos. Cada lección es una desviación real, trabajada como la trabajamos nosotros — treinta segundos, sin diapositivas, sin nada guardado para un nivel de pago. Gratis, en inglés y español, para quien tiene que acertar el lunes.",
+  "k-how":"Lecciones", "h-how":"El método completo,<br>una lección a la vez.",
+  "how-lede":"Dos rutas. El método es cómo pensar una falla; el libro es el plan para cada parte comprada, enseñado en orden. Sin diapositivas, sin nada guardado para un nivel de pago. Gratis, en inglés y español, para quien tiene que acertar el lunes.",
+  trk1:"El método", trk1s:"Seis pasos del dolor difuso al control irreversible.",
+  trk2:"El libro", trk2s:"Un plan para cada parte comprada, en el orden en que hay que aprenderlo. Cada lección necesita la anterior.",
   "k-who":"Quién está detrás", "h-who":"Construido por gente que operó las plantas",
   "who-role":"Fundador · Doctorado en innovación",
   who1:'Casi dos décadas dentro de la manufactura aeroespacial, automotriz e industrial — Honeywell, Delphi, Textron Aviation y Textron Specialized Vehicles, donde fue <b>SVP de Cadena de Suministro Integrada reportando al director general</b>. Hoy dirige la cadena de suministro de extremo a extremo en sistemas de energía, incluida la generación eléctrica detrás de los centros de datos — donde una parte que llega tarde se cuenta en minutos de paro, no en días de programa.',
