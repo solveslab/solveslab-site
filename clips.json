@@ -15,6 +15,20 @@
   },
   "clips": [
     {
+      "id": "six-numbers-one-afternoon",
+      "tag": "SixNumbers",
+      "ready": true,
+      "youtube": "B_vzHVwanYc",
+      "en": [
+        "Six numbers, one afternoon",
+        "Six measurements decide whether a purchased part is under control. Most operations are on the wrong side of most of them, and the arithmetic takes an afternoon."
+      ],
+      "es": [
+        "Seis números, una tarde",
+        "Seis mediciones deciden si una parte comprada está bajo control. Casi toda operación está del lado equivocado de casi todos, y la aritmética toma una tarde."
+      ]
+    },
+    {
       "id": "introduction",
       "tag": "Statement",
       "ready": true,
