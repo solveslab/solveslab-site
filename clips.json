@@ -1,5 +1,5 @@
 {
-  "_comment": "Edit this file to add or change clips. Nothing else on the site needs touching. Easiest way: open /add-clip.html on your own site, fill the form, download the new clips.json, upload it. If this file is missing or malformed the page quietly falls back to its built-in list, so the site can never break because of it.",
+  "_comment": "Edit this file to add or change clips. Nothing else on the site needs touching.",
   "intro": {
     "ready": true,
     "youtube": "",
@@ -14,6 +14,20 @@
     ]
   },
   "clips": [
+    {
+      "id": "introduction",
+      "tag": "Statement",
+      "ready": true,
+      "youtube": "",
+      "en": [
+        "Start here — one minute",
+        "One keystroke orders four hundred parts. Eleven months later the shelf is empty, and the log says forty-three days against a plan of twenty-eight. Everything else follows from that gap."
+      ],
+      "es": [
+        "Empiece aquí — un minuto",
+        "Una tecla ordena cuatrocientas partes. Once meses después el estante está vacío y la bitácora dice cuarenta y tres días contra un plan de veintiocho. Todo lo demás sale de esa diferencia."
+      ]
+    },
     {
       "id": "cholera",
       "tag": "Localization",
