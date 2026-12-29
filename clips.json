@@ -15,6 +15,20 @@
   },
   "clips": [
     {
+      "id": "ai-division-of-work",
+      "tag": "AI",
+      "ready": true,
+      "youtube": "AlKBmWpKJto",
+      "en": [
+        "AI division of work",
+        "AI helps to make the PFEP faster."
+      ],
+      "es": [
+        "IA y la division de trabajo",
+        "La IA ayuda a crear el PFEP mas rapido."
+      ]
+    },
+    {
       "id": "contract-teeth-and-other-agr",
       "tag": "Teeth",
       "ready": true,
