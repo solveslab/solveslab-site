@@ -15,6 +15,20 @@
   },
   "clips": [
     {
+      "id": "7-laws-in-supply-chain",
+      "tag": "SevenLaws",
+      "ready": true,
+      "youtube": "Cy73Cdl7ug4",
+      "en": [
+        "7 laws in supply chain",
+        "7 laws in supply chain describe the phenomenon on what PFEP must take in consideration for planning."
+      ],
+      "es": [
+        "Las 7 leyes de la cadena de suministros",
+        "Las 7 leyes de la cadena de suministro describes Los fenomenos en el Cual el PFEP debe considerar para su planeacion."
+      ]
+    },
+    {
       "id": "pfep",
       "tag": "PFEP",
       "ready": true,
