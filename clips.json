@@ -15,6 +15,20 @@
   },
   "clips": [
     {
+      "id": "cedar-falls-conclusion",
+      "tag": "CedarFalls",
+      "ready": true,
+      "youtube": "aTt1T0OWtX0",
+      "en": [
+        "Cedar Falls conclusion",
+        "Conclusion."
+      ],
+      "es": [
+        "Conclusion de Cedar Falls",
+        "Conclusion."
+      ]
+    },
+    {
       "id": "ai-division-of-work",
       "tag": "AI",
       "ready": true,
