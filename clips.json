@@ -15,6 +15,20 @@
   },
   "clips": [
     {
+      "id": "provenance",
+      "tag": "Provenance",
+      "ready": true,
+      "youtube": "9BqCyHkwwXE",
+      "en": [
+        "Provenance",
+        "The origin of the number."
+      ],
+      "es": [
+        "Origen",
+        "El Origen del numero."
+      ]
+    },
+    {
       "id": "7-laws-in-supply-chain",
       "tag": "SevenLaws",
       "ready": true,
