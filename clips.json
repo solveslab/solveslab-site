@@ -15,6 +15,20 @@
   },
   "clips": [
     {
+      "id": "similar-part-and-policy-prot",
+      "tag": "TwoParts",
+      "ready": true,
+      "youtube": "8R08CWqmGTg",
+      "en": [
+        "Similar part and policy protection",
+        "Every part requires their own policy treatment."
+      ],
+      "es": [
+        "Piezas similares y sus politicas de proteccion",
+        "Cada parte requiere su propia politica de proteccion."
+      ]
+    },
+    {
       "id": "85-the-bottleneck-signal",
       "tag": "Bottleneck",
       "ready": true,
