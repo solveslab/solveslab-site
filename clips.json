@@ -15,6 +15,20 @@
   },
   "clips": [
     {
+      "id": "10-controls-in-supply-chain",
+      "tag": "Control",
+      "ready": true,
+      "youtube": "l7ebO2p1ta4",
+      "en": [
+        "10 controls in supply chain",
+        "There are 10 controls to establish a relationship between the factory and the suppliers, every one has their own reason to exist."
+      ],
+      "es": [
+        "10 controles en la cadena de suministros",
+        "Hay 10 controles para establecer una relacion entre la fabrica y sus proveedores, cada control tiene su razon de existir."
+      ]
+    },
+    {
       "id": "safety-stock",
       "tag": "SafetyStock",
       "ready": true,
