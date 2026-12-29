@@ -15,6 +15,20 @@
   },
   "clips": [
     {
+      "id": "ordering-more-than-you-need",
+      "tag": "Bullwhip",
+      "ready": true,
+      "youtube": "AJaJct2FDsM",
+      "en": [
+        "Ordering more than you need",
+        "Learn to listen to the response from the supplier, ordering more does not ensure more parts, alignment between customer and vendor are crucial for success. Call the supplier."
+      ],
+      "es": [
+        "Ordenar mas de lo Que se necesita",
+        "Aprender a escuchar la respuesta del proveedor, ordenar mas no asegura mas piezas, alinearse entre cliente y proveedor is crucial para el exito. Habla al proveedor."
+      ]
+    },
+    {
       "id": "similar-part-and-policy-prot",
       "tag": "TwoParts",
       "ready": true,
