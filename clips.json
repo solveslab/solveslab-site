@@ -15,6 +15,20 @@
   },
   "clips": [
     {
+      "id": "85-the-bottleneck-signal",
+      "tag": "Bottleneck",
+      "ready": true,
+      "youtube": "DV7kVE6jZE4",
+      "en": [
+        "85 - The bottleneck signal",
+        "Capacity utilization and how the bottleneck get worse."
+      ],
+      "es": [
+        "85 - la señal de capacidad",
+        "La capacidad y como se empeoran los cuellos de botella."
+      ]
+    },
+    {
       "id": "six-numbers-one-afternoon",
       "tag": "SixNumbers",
       "ready": true,
