@@ -15,6 +15,20 @@
   },
   "clips": [
     {
+      "id": "contract-teeth-and-other-agr",
+      "tag": "Teeth",
+      "ready": true,
+      "youtube": "2N-2kPY4-Po",
+      "en": [
+        "Contract teeth and other agreements",
+        "There are other ways to reserve the capacity of your suppliers."
+      ],
+      "es": [
+        "Dientes contractuales y otros acuerdos",
+        "Hay otras maneras de reservar capacidad con los proveedores."
+      ]
+    },
+    {
       "id": "10-controls-in-supply-chain",
       "tag": "Control",
       "ready": true,
