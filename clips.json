@@ -15,6 +15,20 @@
   },
   "clips": [
     {
+      "id": "safety-stock",
+      "tag": "SafetyStock",
+      "ready": true,
+      "youtube": "nW_JzjiRd5U",
+      "en": [
+        "Safety stock",
+        "Safety stock control."
+      ],
+      "es": [
+        "Inventario de seguridad",
+        "Control de inventario de seguridad."
+      ]
+    },
+    {
       "id": "provenance",
       "tag": "Provenance",
       "ready": true,
