@@ -15,6 +15,20 @@
   },
   "clips": [
     {
+      "id": "the-noisy-pump",
+      "tag": "Statement",
+      "ready": true,
+      "youtube": "7zbCtS09Z_Q",
+      "en": [
+        "The noisy pump",
+        "A fault everyone could hear but nobody measured."
+      ],
+      "es": [
+        "La bomba ruidosa",
+        "Una falla que todos oian y hadie habia medido."
+      ]
+    },
+    {
       "id": "cedar-falls-conclusion",
       "tag": "CedarFalls",
       "ready": true,
