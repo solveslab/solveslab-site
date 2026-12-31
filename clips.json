@@ -15,6 +15,20 @@
   },
   "clips": [
     {
+      "id": "the-cholera-case-study",
+      "tag": "Observation",
+      "ready": true,
+      "youtube": "hpvHRlybDzk",
+      "en": [
+        "The cholera case study",
+        "Separate facts from opinions, learn to observe."
+      ],
+      "es": [
+        "El caso de estudio del colera",
+        "Separar hechos de opiniones. Aprender a observar."
+      ]
+    },
+    {
       "id": "the-noisy-pump",
       "tag": "Statement",
       "ready": true,
