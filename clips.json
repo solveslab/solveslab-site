@@ -15,6 +15,20 @@
   },
   "clips": [
     {
+      "id": "closed-loop-work-system-cont",
+      "tag": "Standardization",
+      "ready": true,
+      "youtube": "BNJ0_HNUPow",
+      "en": [
+        "Closed loop work system - control",
+        "A closed loop system is needed to maintain the solution working through the time."
+      ],
+      "es": [
+        "Systems cerrado de retroalimentacion y control",
+        "Un sistema cerrado es necesario para mantener la solucion funcionando a traves del tiempo."
+      ]
+    },
+    {
       "id": "triz-remove-the-contradictio",
       "tag": "Elimination",
       "ready": true,
