@@ -15,6 +15,20 @@
   },
   "clips": [
     {
+      "id": "triz-remove-the-contradictio",
+      "tag": "Elimination",
+      "ready": true,
+      "youtube": "4H0LQiSY2l8",
+      "en": [
+        "TRIZ - Remove the contradiction",
+        "Error proof based on TRIZ principles by removing contradictions by design."
+      ],
+      "es": [
+        "TRIZ - Remueve la contradiccion",
+        "A prueba de errores basado en principios TRIZ a traves de remover contradicciones por diseño."
+      ]
+    },
+    {
       "id": "verify-the-root-cause",
       "tag": "Verification",
       "ready": true,
