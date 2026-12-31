@@ -15,6 +15,20 @@
   },
   "clips": [
     {
+      "id": "localize-the-root-cause",
+      "tag": "Localization",
+      "ready": true,
+      "youtube": "RLgxxIqJlD8",
+      "en": [
+        "Localize the root cause",
+        "Compare two universes and decide where the source of variation lives."
+      ],
+      "es": [
+        "Localizar la causa raiz",
+        "Comparar dos universos y decidir donde vive la fuente principal de variacion."
+      ]
+    },
+    {
       "id": "the-cholera-case-study",
       "tag": "Observation",
       "ready": true,
