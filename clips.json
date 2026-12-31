@@ -15,6 +15,20 @@
   },
   "clips": [
     {
+      "id": "verify-the-root-cause",
+      "tag": "Verification",
+      "ready": true,
+      "youtube": "sZGHf6LdS_E",
+      "en": [
+        "Verify the root cause",
+        "Turn on and off the known cause to prove that is the main source of variation."
+      ],
+      "es": [
+        "Verificar La causa",
+        "Prender y apagar la causa conocida para probar que es la fuente principal de variacion."
+      ]
+    },
+    {
       "id": "localize-the-root-cause",
       "tag": "Localization",
       "ready": true,
