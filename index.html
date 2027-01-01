@@ -80,7 +80,8 @@
     <a class="hideable" href="#lessons" data-i18n="nav6">Lessons</a>
     <a class="hideable" href="#proof" data-i18n="nav4">Proof</a>
     <a class="hideable" href="library/" data-i18n="nav7">Library</a>
-    <a href="#work" data-i18n="nav5">Take it</a>
+    <a href="pfep/">PFEP</a>
+    <a class="hideable" href="#work" data-i18n="nav5">Take it</a>
     <span class="lang">
       <button type="button" id="lang-en" aria-pressed="true">EN</button>
       <button type="button" id="lang-es" aria-pressed="false">ES</button>
@@ -140,6 +141,37 @@
      and teaching problems are solvable.
      <span class="s">Every lesson here is free and stays free &mdash; not a sample of a course, the
      whole method, in the open, so that it outlives us.</span></p>
+</div></section>
+
+<!-- ═══ THE PFEP, CONNECTED — door to /pfep/ ═══ -->
+<style>
+  .pf{background:#07141F;color:#EEF4F7;padding-block:clamp(40px,6vw,72px);overflow:hidden}
+  .pf .wrap{display:grid;gap:28px 54px;align-items:center}
+  @media(min-width:860px){.pf .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+  .pf h2{font-size:clamp(1.9rem,4.6vw,2.9rem)}
+  .pf h2 em{color:#F4B740;font-style:italic}
+  .pf p{color:#B4C7D3;margin:14px 0 0;max-width:54ch;font-size:1.04rem}
+  .pf .go{display:inline-block;margin-top:24px;background:#F4B740;color:#07141F;text-decoration:none;
+    font-weight:600;font-size:.94rem;padding:13px 20px;border-radius:8px}
+  .pf svg{width:100%;max-width:400px;height:auto;display:block;margin:0 auto}
+  .pf svg text{font:600 13px var(--sans);fill:#DCE9F0;text-anchor:middle}
+  .pf .sp{transform-origin:200px 200px;animation:pfs 46s linear infinite}
+  @keyframes pfs{to{transform:rotate(360deg)}}
+</style>
+<section class="pf" id="pfep"><div class="wrap">
+  <div>
+    <h2 data-i18n="pfh" data-html="1">One record. <em>Every angle</em> of the business.</h2>
+    <p data-i18n="pfp">Explore the PFEP, the plan for every purchased part. Move one input and watch availability, inventory, cash and working capital respond. Then open each domain, from demand to control.</p>
+    <a class="go" href="pfep/" data-i18n="pfb">Open the interactive PFEP</a>
+  </div>
+  <a href="pfep/" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 400 400">
+    <g class="sp" fill="none" stroke="#1F4A64" stroke-width="40"><circle cx="200" cy="200" r="98" pathLength="80" stroke-dasharray="9.4 .6"/></g>
+    <g class="sp" fill="none" stroke="#F4B740" stroke-width="40"><circle cx="200" cy="200" r="98" pathLength="80" stroke-dasharray="9.4 70.6"/></g>
+    <circle cx="200" cy="200" r="68" fill="#07141F" stroke="#F4B740" stroke-width="1.5"/>
+    <text x="200" y="207" style="font:600 24px var(--serif)">PFEP</text>
+    <g stroke="#8CC4EC" stroke-opacity=".5" fill="#0C202F"><path d="M200 82V68M302 141l12-7M302 259l12 7M200 318v14M98 259l-12 7M98 141l-12-7" fill="none"/></g>
+    <text x="200" y="56">Availability</text><text x="346" y="124">Inventory</text><text x="342" y="286">Cash</text><text x="200" y="352">Working capital</text><text x="58" y="286">Cost</text><text x="54" y="124">Resilience</text>
+  </svg></a>
 </div></section>
 
 <!-- ═══ THE BOUNDARY — Figure 1.1, drawn ═══ -->
@@ -1752,6 +1784,7 @@ const ES = {
   ti1:"La primera lectura", ti1s:"Seis preguntas, un veredicto sobre su operación, nada se transmite.",
   ti2:"La calculadora de los Seis Números", ti2s:"En su navegador o como libro de trabajo. Sin macros, sin complementos.",
   ti3:"El repositorio de validación", ti3s:"Abierto bajo licencia MIT, con la lista escrita de lo que el modelo no cubre.",
+  pfh:"Un registro. <em>Todos los ángulos</em> del negocio.", pfp:"Explore el PFEP, el plan para cada parte comprada. Mueva un dato y vea cómo responden la disponibilidad, el inventario, el efectivo y el capital de trabajo. Después abra cada dominio, de la demanda al control (en inglés).", pfb:"Abrir el PFEP interactivo",
   ti4:"Los videos", rdl:"Lea cada lección, con su transcripción completa (en inglés):", ti4s:"Lecciones cortas, una desviación real a la vez.",
   ti5:"Los artículos", ti5s:"Cuatro, arbitrados e indexados. Métodos escritos completos, no resumidos.",
   ti6:"Los libros", ti6s:"Tres, con el método completo y no un bosquejo de él.",
