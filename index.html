@@ -1091,6 +1091,15 @@ document.querySelectorAll(".sm-l a,.sm-d a").forEach(function(a){var h=a.getAttr
   .bk p{margin:0 0 15px;font-size:.88rem;color:var(--ink-2);flex:1}
   .bk a{color:var(--nav);font-weight:600;font-size:.86rem;text-decoration:none;
     border-bottom:1px solid var(--rule);align-self:flex-start}
+  .bk a.buy{display:inline-flex;align-items:center;min-height:44px;background:#F4B740;color:#07141F;border:0;border-radius:8px;
+    padding:0 18px;font-size:.92rem}
+  .bk a.buy:hover{background:#FFC95E}
+  .bk .cov{display:grid;place-items:center;margin:-19px -19px 19px;padding:30px 20px;border-radius:9px 9px 0 0;overflow:hidden;
+    background:radial-gradient(circle at 50% 42%,#1D4A66,#07141F 78%);border:0;align-self:stretch}
+  .bk .cov img{display:block;height:300px;width:auto;max-width:100%;object-fit:contain;border-radius:2px 4px 4px 2px;
+    box-shadow:0 22px 38px rgba(0,0,0,.5),0 2px 5px rgba(0,0,0,.4);transition:transform .35s}
+  .bk .cov:hover img{transform:translateY(-5px)}
+  @media(prefers-reduced-motion:reduce){.bk .cov img{transition:none}}
   .dlrow{margin-top:30px;padding-top:24px;border-top:1px solid var(--rule);
     display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
   .dlb{display:flex;flex-direction:column;min-width:0}
@@ -1106,21 +1115,21 @@ document.querySelectorAll(".sm-l a,.sm-d a").forEach(function(a){var h=a.getAttr
     <p class="lede" style="margin-top:12px" data-i18n="books-lede">Each takes the same claim into a
        different part of the business: the failure was predictable, and predicting it was cheap.</p>
     <div class="bgrid">
-      <div class="bk"><span class="st soon" data-i18n="st-soon">Forthcoming</span>
+      <div class="bk" data-book="intuition"><span class="st soon" data-i18n="st-soon">Forthcoming</span>
         <h3>What Intuition Cannot See</h3>
         <p data-i18n="bk1">A plan for every purchased part, and the physics of the factory you do not
            own. Seven laws, six measured numbers, a thirty-day build and a ninety-two-field standard.</p>
         <a href="#tools" data-i18n="bk1a">The free tools &rarr;</a></div>
-      <div class="bk"><span class="st">2026</span>
+      <div class="bk" data-book="badluck"><span class="st">2026</span>
         <h3>The End of Bad Luck in Supply Chain</h3>
         <p data-i18n="bk2">Four volumes on why supply chain misfortune is designed in, and how to
            engineer it out. The book this whole argument is named for.</p>
-        <a id="b-badluck" href="#x" data-i18n="bk-amz">On Amazon &rarr;</a></div>
-      <div class="bk"><span class="st">2026</span>
+        <a id="b-badluck" href="#x" class="buy" target="_blank" rel="noopener" data-i18n="bk-amz">Buy on Amazon</a></div>
+      <div class="bk" data-book="doctrine"><span class="st">2026</span>
         <h3>The Enterprise Operating Doctrine</h3>
         <p data-i18n="bk3">Frontline leadership systems. Team leaders as flow governors between planning
            cycles, so a result in one plant is not an accident of who was running it.</p>
-        <a id="b-doctrine" href="#x" data-i18n="bk-amz">On Amazon &rarr;</a></div>
+        <a id="b-doctrine" href="#x" class="buy" target="_blank" rel="noopener" data-i18n="bk-amz">Buy on Amazon</a></div>
     </div>
     <div class="dlrow" id="tools">
       <div class="dlb"><b data-i18n="dl1h">Six Numbers calculator</b>
@@ -1325,6 +1334,19 @@ for (const [id,k] of [["dl-gh","repo"],["dl-xlsx","workbook"],["dl-zip","zip"],
   el.href = url;
   if (url.indexOf("://") < 0) el.setAttribute("download", "");   // our own file: save it, don't navigate
 }
+/* ═══════════ BOOK COVERS — put the image in /covers/ and its path here.
+   A book without a cover shows its card without an image, never a broken one. ═══════════ */
+const COVERS = { intuition: "", badluck: "", doctrine: "" };
+document.querySelectorAll(".bk[data-book]").forEach(c => {
+  const src = COVERS[c.dataset.book]; if (!src) return;
+  const buy = c.querySelector("a.buy"), a = document.createElement("a"), im = new Image();
+  const live = buy && buy.style.display !== "none";
+  a.className = "cov"; a.href = live ? buy.href : "library/what-intuition-cannot-see/";
+  if (!live && c.dataset.book !== "intuition") a.removeAttribute("href");
+  if (live) { a.target = "_blank"; a.rel = "noopener"; }
+  im.src = src; im.alt = c.querySelector("h3").textContent + ", book cover"; im.loading = "lazy";
+  a.append(im); c.prepend(a);
+});
 document.getElementById("mail").href = "mailto:" + BRAND.email;
 document.querySelectorAll("[data-email]").forEach(el => el.textContent = BRAND.email);
 
@@ -1800,7 +1822,7 @@ const ES = {
   bk1a:"Las herramientas gratuitas →",
   bk2:"Cuatro volúmenes sobre por qué la mala suerte en la cadena de suministro viene diseñada de fábrica, y cómo sacarla por ingeniería. El libro que le da nombre a todo este argumento.",
   bk3:"Sistemas de liderazgo de primera línea. Líderes de equipo como gobernadores de flujo entre ciclos de planeación, para que un resultado en una planta no sea accidente de quién la estaba operando.",
-  "bk-amz":"En Amazon →",
+  "bk-amz":"Comprar en Amazon",
   dl1h:"Calculadora de los Seis Números", dl1p:"Las seis mediciones trabajadas sobre una parte real. Cambie las entradas y cada veredicto se recalcula.",
   dl1a:"Descargar el libro de trabajo",
   dl2h:"Repositorio de validación", dl2p:"El simulador, el análisis y la salida completa por parte. Licencia MIT.",
