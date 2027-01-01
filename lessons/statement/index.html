@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to write a problem statement: the noisy pump | SOLVES Lab</title>
+<meta name="description" content="For two years an automaker rejected a fuel pump that passed every laboratory test. The laboratory measured loudness in decibels. The customer was perceiving vibration.">
+<link rel="canonical" href="https://solveslab.com/lessons/statement/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="The SOLVES Lab">
+<meta property="og:title" content="How to write a problem statement: the noisy pump">
+<meta property="og:description" content="For two years an automaker rejected a fuel pump that passed every laboratory test. The laboratory measured loudness in decibels. The customer was perceiving vibration.">
+<meta property="og:url" content="https://solveslab.com/lessons/statement/">
+<meta property="og:image" content="https://i.ytimg.com/vi/7zbCtS09Z_Q/hqdefault.jpg">
+<style>
+  :root{
+    --nav:#17405C; --accent:#B8812A;
+    --bg:#FFFFFF; --sunk:#F5F6F7; --surface:#FFFFFF;
+    --ink:#15191D; --ink-2:#4C565E; --ink-3:#8A949B; --rule:#E2E5E8;
+    --shadow:0 1px 2px rgba(21,25,29,.05),0 8px 26px rgba(21,25,29,.07);
+    --serif:"EB Garamond",Garamond,Georgia,serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --nav:#8FC2E0; --accent:#E0A94A; --bg:#0D1114; --sunk:#131A1E; --surface:#161E23;
+    --ink:#EDF1F3; --ink-2:#AEBAC1; --ink-3:#7C878E; --rule:#243037;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 26px rgba(0,0,0,.45); color-scheme:dark}}
+  :root[data-theme="dark"]{
+    --nav:#8FC2E0; --accent:#E0A94A; --bg:#0D1114; --sunk:#131A1E; --surface:#161E23;
+    --ink:#EDF1F3; --ink-2:#AEBAC1; --ink-3:#7C878E; --rule:#243037;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 26px rgba(0,0,0,.45); color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.6}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.14;margin:0;text-wrap:balance}
+  a{color:var(--nav)}
+  .wrap{max-width:1000px;margin:0 auto;padding-inline:22px}
+  .top{border-bottom:1px solid var(--rule)}
+  .top .in{display:flex;justify-content:space-between;align-items:center;gap:14px;
+    padding-block:12px;max-width:1000px;margin:0 auto;padding-inline:22px}
+  .top a{font-family:var(--serif);font-size:1.05rem;font-weight:600;text-decoration:none;color:var(--ink)}
+  .top nav a{font-family:var(--sans);font-size:.84rem;color:var(--ink-2);font-weight:500}
+  .hd{padding-block:clamp(34px,5vw,58px) clamp(20px,3vw,30px)}
+  .hd .k{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:0 0 10px}
+  .hd h1{font-size:clamp(1.8rem,4.4vw,2.6rem)}
+  .hd p{color:var(--ink-2);max-width:62ch;margin:14px 0 0}
+  .wrap,.top .in{max-width:800px}
+  .hd{padding-bottom:18px}
+  .hd .k{color:#667079}
+  .ans{border-left:3px solid var(--accent);padding:2px 0 2px 17px;margin:0 0 24px;font-size:1.06rem}
+  .vid{aspect-ratio:16/9;background:#0E2A3D;border-radius:11px;overflow:hidden}
+  .vid iframe{width:100%;height:100%;border:0;display:block}
+  .meta{font-size:.84rem;color:var(--ink-2);margin:9px 0 0}
+  main h2{font-size:clamp(1.35rem,3.2vw,1.7rem);margin:38px 0 10px}
+  main h3{font-size:1.14rem;margin:25px 0 6px}
+  main p{margin:0 0 12px;max-width:68ch}
+  main li{margin-bottom:6px;max-width:66ch}
+  .pn{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;margin:38px 0;padding-top:17px;border-top:2px solid var(--nav);font-weight:600}
+  .ls{list-style:none;padding:0;margin:8px 0 40px}
+  .ls li{border-top:1px solid var(--rule);padding:17px 0;margin:0;max-width:none}
+  .ls a{font-family:var(--serif);font-size:1.25rem;font-weight:600}
+  .ls p{margin:5px 0 0;color:var(--ink-2)}
+  .foot{border-top:1px solid var(--rule);padding-block:22px;font-size:.85rem;color:var(--ink-2)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&family=Inter:wght@400;500;600;700&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "How to write a problem statement: the noisy pump", "description": "A problem statement describes the deviation between what is happening and what should be happening, from the position of the customer. It says what the customer perceives, where, when, how much, and against what standard. It contains no causes, no opinions and no solutions.", "thumbnailUrl": "https://i.ytimg.com/vi/7zbCtS09Z_Q/hqdefault.jpg", "uploadDate": "2026-12-30T10:54:08-06:00", "duration": "PT4M3S", "embedUrl": "https://www.youtube.com/embed/7zbCtS09Z_Q", "url": "https://www.youtube.com/watch?v=7zbCtS09Z_Q", "transcript": "Consider this sound. For two years, the customer rejected it. During the same two years, the laboratory confirmed that the part was within specification. Both of them were right. The case comes from the automotive industry. An automaker reported a noisy fuel pump, and many cars were rejected. The pumps were returned to the technical center of the supplier. The engineers measured the noise of each pump. The specification allows a maximum of 70 decibels. The results were between 59 and 67. The process was capable, and every pump conformed. Yet the complaints continued, and the automaker threatened to remove the certification of the supplier. This raises a fundamental question. How can every part be correct, and the product still be wrong? The answer lies in the first step of the SOLVES method, the Statement. A problem is a deviation. It is the distance between what is happening, and what should be happening. To see it, we need both, the observation, and the standard. If either one is wrong, the problem becomes invisible. Consider how the technical center stated the problem. The problem is the noise of the pump. The standard is 70 decibels. Therefore, the deviation is zero. According to this statement, there is no problem to solve. Now, consider the same case from the position of the customer. What does the customer perceive? A noise from the bottom of the car. Where does it occur? At the final assembly plant. When does it occur? It has always been present, since the beginning. How much? Every car that uses this pump, one hundred percent. And what is the standard? No noise at all. That requirement did not appear in any engineering document. With this statement, the investigation moved from the laboratory to the car, where the customer hears the noise. Compare two sounds with equal loudness. A decibel meter gives the same reading for both, but a person perceives them differently. Decibels describe the loudness of a sound. Hertz describe the frequency of its vibration. The customer was perceiving the vibration, while the laboratory was measuring the loudness. Place the two statements side by side. The object is different, the pump, or the car. The characteristic is different, loudness, or vibration. And the standard is different, a specification, or the expectation of the customer. The measurements were never wrong. They were the answer to a different question. The root cause was not inside the pump. It was in the bolt that holds it in place. By design, the bolt needed to be twelve thousandths of an inch larger, approximately the thickness of three sheets of paper. A complete statement answers five questions. What does the customer perceive, where, when, how much, and against what standard? It contains no causes, no opinions, and no solutions. And it is so precise, that evidence could prove it false. When the data say that everything is correct, and the customer says that it is not, do not question the customer. Question the statement. What we define determines what we measure, and what we measure determines what we can see. That is the purpose of the Statement. The next step is Observation.", "isAccessibleForFree": true, "inLanguage": "en", "author": {"@type": "Person", "name": "Ruben Favela", "url": "https://solveslab.com/", "sameAs": ["https://orcid.org/0000-0001-9993-9023"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "The SOLVES Lab", "item": "https://solveslab.com/"}, {"@type": "ListItem", "position": 2, "name": "Lessons", "item": "https://solveslab.com/lessons/"}, {"@type": "ListItem", "position": 3, "name": "Statement", "item": "https://solveslab.com/lessons/statement/"}]}</script>
+</head>
+<body>
+<div class="top"><div class="in">
+  <a href="/">The SOLVES Lab</a>
+  <nav><a href="/lessons/">All lessons</a></nav>
+</div></div>
+<header class="hd wrap">
+  <p class="k">SOLVES, lesson 1 of 6: Statement</p>
+  <h1>How to write a problem statement that finds the real problem</h1>
+</header>
+<main class="wrap">
+<p class="ans">A problem statement describes the deviation between what is happening and what should be happening, from the position of the customer. It says what the customer perceives, where, when, how much, and against what standard. It contains no causes, no opinions and no solutions.</p>
+<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/7zbCtS09Z_Q" title="How to write a problem statement: the noisy pump" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; picture-in-picture"></iframe></div>
+<p class="meta">Video, 4:03. The full transcript is below.</p>
+<h2>The case</h2>
+<p>For two years an automaker rejected a fuel pump that passed every laboratory test. The laboratory measured loudness in decibels. The customer was perceiving vibration.</p>
+<h2>A complete statement answers five questions</h2>
+<ol><li>What does the customer perceive?</li><li>Where does it occur?</li><li>When does it occur?</li><li>How much of it is there?</li><li>Against what standard?</li></ol>
+<h2>Full transcript</h2>
+<h3>Two years of rejections, and every part conforms</h3>
+<p>Consider this sound.</p>
+<p>For two years, the customer rejected it. During the same two years, the laboratory confirmed that the part was within specification. Both of them were right.</p>
+<p>The case comes from the automotive industry. An automaker reported a noisy fuel pump, and many cars were rejected. The pumps were returned to the technical center of the supplier.</p>
+<p>The engineers measured the noise of each pump. The specification allows a maximum of 70 decibels. The results were between 59 and 67. The process was capable, and every pump conformed. Yet the complaints continued, and the automaker threatened to remove the certification of the supplier.</p>
+<h3>How can every part be correct, and the product still be wrong?</h3>
+<p>This raises a fundamental question. How can every part be correct, and the product still be wrong?</p>
+<p>The answer lies in the first step of the SOLVES method, the Statement.</p>
+<p>A problem is a deviation. It is the distance between what is happening, and what should be happening. To see it, we need both, the observation, and the standard. If either one is wrong, the problem becomes invisible.</p>
+<h3>Two statements of the same case</h3>
+<p>Consider how the technical center stated the problem. The problem is the noise of the pump. The standard is 70 decibels. Therefore, the deviation is zero. According to this statement, there is no problem to solve.</p>
+<p>Now, consider the same case from the position of the customer. What does the customer perceive? A noise from the bottom of the car. Where does it occur? At the final assembly plant. When does it occur? It has always been present, since the beginning. How much? Every car that uses this pump, one hundred percent. And what is the standard? No noise at all. That requirement did not appear in any engineering document.</p>
+<p>With this statement, the investigation moved from the laboratory to the car, where the customer hears the noise.</p>
+<h3>Loudness is not vibration</h3>
+<p>Compare two sounds with equal loudness.</p>
+<p>A decibel meter gives the same reading for both, but a person perceives them differently. Decibels describe the loudness of a sound. Hertz describe the frequency of its vibration. The customer was perceiving the vibration, while the laboratory was measuring the loudness.</p>
+<p>Place the two statements side by side. The object is different, the pump, or the car. The characteristic is different, loudness, or vibration. And the standard is different, a specification, or the expectation of the customer. The measurements were never wrong. They were the answer to a different question.</p>
+<h3>Where the root cause was</h3>
+<p>The root cause was not inside the pump. It was in the bolt that holds it in place. By design, the bolt needed to be twelve thousandths of an inch larger, approximately the thickness of three sheets of paper.</p>
+<h3>What a complete statement contains</h3>
+<p>A complete statement answers five questions. What does the customer perceive, where, when, how much, and against what standard? It contains no causes, no opinions, and no solutions. And it is so precise, that evidence could prove it false.</p>
+<p>When the data say that everything is correct, and the customer says that it is not, do not question the customer. Question the statement.</p>
+<p>What we define determines what we measure, and what we measure determines what we can see. That is the purpose of the Statement. The next step is Observation.</p>
+<nav class="pn" aria-label="Lessons"><a href="/lessons/">&larr; All lessons</a><a href="/lessons/observation/">Next: Observation &rarr;</a></nav>
+</main>
+<footer class="foot wrap">
+  <p>SOLVES is a free six-step problem-solving method for chronic industrial problems, built by <a href="/#about">Ruben Favela</a> with Hector Heras. Every lesson is free, with no signup.</p>
+  <p>&copy; 2026 Ruben Favela.</p>
+</footer>
+</body>
+</html>

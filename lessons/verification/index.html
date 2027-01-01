@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to verify a root cause: turn the problem on and off | SOLVES Lab</title>
+<meta name="description" content="Two bonded joints looked identical, and one separated. In a published study of 48 joints, a short induction time removed 74 percent of the strength.">
+<link rel="canonical" href="https://solveslab.com/lessons/verification/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="The SOLVES Lab">
+<meta property="og:title" content="How to verify a root cause: turn the problem on and off">
+<meta property="og:description" content="Two bonded joints looked identical, and one separated. In a published study of 48 joints, a short induction time removed 74 percent of the strength.">
+<meta property="og:url" content="https://solveslab.com/lessons/verification/">
+<meta property="og:image" content="https://i.ytimg.com/vi/sZGHf6LdS_E/hqdefault.jpg">
+<style>
+  :root{
+    --nav:#17405C; --accent:#B8812A;
+    --bg:#FFFFFF; --sunk:#F5F6F7; --surface:#FFFFFF;
+    --ink:#15191D; --ink-2:#4C565E; --ink-3:#8A949B; --rule:#E2E5E8;
+    --shadow:0 1px 2px rgba(21,25,29,.05),0 8px 26px rgba(21,25,29,.07);
+    --serif:"EB Garamond",Garamond,Georgia,serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --nav:#8FC2E0; --accent:#E0A94A; --bg:#0D1114; --sunk:#131A1E; --surface:#161E23;
+    --ink:#EDF1F3; --ink-2:#AEBAC1; --ink-3:#7C878E; --rule:#243037;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 26px rgba(0,0,0,.45); color-scheme:dark}}
+  :root[data-theme="dark"]{
+    --nav:#8FC2E0; --accent:#E0A94A; --bg:#0D1114; --sunk:#131A1E; --surface:#161E23;
+    --ink:#EDF1F3; --ink-2:#AEBAC1; --ink-3:#7C878E; --rule:#243037;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 26px rgba(0,0,0,.45); color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.6}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.14;margin:0;text-wrap:balance}
+  a{color:var(--nav)}
+  .wrap{max-width:1000px;margin:0 auto;padding-inline:22px}
+  .top{border-bottom:1px solid var(--rule)}
+  .top .in{display:flex;justify-content:space-between;align-items:center;gap:14px;
+    padding-block:12px;max-width:1000px;margin:0 auto;padding-inline:22px}
+  .top a{font-family:var(--serif);font-size:1.05rem;font-weight:600;text-decoration:none;color:var(--ink)}
+  .top nav a{font-family:var(--sans);font-size:.84rem;color:var(--ink-2);font-weight:500}
+  .hd{padding-block:clamp(34px,5vw,58px) clamp(20px,3vw,30px)}
+  .hd .k{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:0 0 10px}
+  .hd h1{font-size:clamp(1.8rem,4.4vw,2.6rem)}
+  .hd p{color:var(--ink-2);max-width:62ch;margin:14px 0 0}
+  .wrap,.top .in{max-width:800px}
+  .hd{padding-bottom:18px}
+  .hd .k{color:#667079}
+  .ans{border-left:3px solid var(--accent);padding:2px 0 2px 17px;margin:0 0 24px;font-size:1.06rem}
+  .vid{aspect-ratio:16/9;background:#0E2A3D;border-radius:11px;overflow:hidden}
+  .vid iframe{width:100%;height:100%;border:0;display:block}
+  .meta{font-size:.84rem;color:var(--ink-2);margin:9px 0 0}
+  main h2{font-size:clamp(1.35rem,3.2vw,1.7rem);margin:38px 0 10px}
+  main h3{font-size:1.14rem;margin:25px 0 6px}
+  main p{margin:0 0 12px;max-width:68ch}
+  main li{margin-bottom:6px;max-width:66ch}
+  .pn{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;margin:38px 0;padding-top:17px;border-top:2px solid var(--nav);font-weight:600}
+  .ls{list-style:none;padding:0;margin:8px 0 40px}
+  .ls li{border-top:1px solid var(--rule);padding:17px 0;margin:0;max-width:none}
+  .ls a{font-family:var(--serif);font-size:1.25rem;font-weight:600}
+  .ls p{margin:5px 0 0;color:var(--ink-2)}
+  .foot{border-top:1px solid var(--rule);padding-block:22px;font-size:.85rem;color:var(--ink-2)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&family=Inter:wght@400;500;600;700&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "How to verify a root cause: turn the problem on and off", "description": "A root cause is verified when you can control the problem with it. Introduce the cause and the problem appears. Remove it and the problem disappears. Introduce it again and the problem returns. If you cannot turn the problem on, you have not found the cause.", "thumbnailUrl": "https://i.ytimg.com/vi/sZGHf6LdS_E/hqdefault.jpg", "uploadDate": "2026-12-30T20:21:47-06:00", "duration": "PT3M17S", "embedUrl": "https://www.youtube.com/embed/sZGHf6LdS_E", "url": "https://www.youtube.com/watch?v=sZGHf6LdS_E", "transcript": "These two joints have the same materials, the same shape, and the same appearance. One of them holds. The other one separates. The case is a composite structure, joined with adhesive. One of the joints had separated. The previous steps localized the problem at the surface of the adhesive. The adhesion was weak. There was also a suspect, a waxy film called amine blush, that can form when fresh adhesive is exposed to humid air. The explanation was logical. Many investigations end at this point. But a suspect is not a cause. How do we prove it? The answer is the fourth step of the SOLVES method, Verification. To verify is to control the problem. Introduce the cause, and the problem appears. Remove the cause, and the problem disappears. Introduce it again, and the problem returns. If we cannot turn it on, we have not found the cause. First, the physics. The adhesive has two parts, and they begin to react when they are mixed. If it is applied too early, free amines rise to the surface, react with the air, and create a film without strength. If we wait, the amines react inside the adhesive first. This waiting period is called the induction time. The physics gives us a prediction. A short time will produce a weak joint, and a long time will produce a strong joint. But a weak joint looks the same as a strong joint. So the question could not be, is it good, or bad? The question became, how much force does it resist? In a published study, 48 joints were tested, and six factors were changed. One factor dominated all the others, the induction time. With a short time, 15 minutes, the joints were weak. With a long time, 85 minutes, they were strong. The short time removed 74 percent of the strength. The strongest joint of the first group was weaker than the weakest joint of the second group. There is no overlap. The problem appears, and disappears, with one variable. Once the cause was verified, the solution was simple. The mixed adhesive was placed inside a locked cabinet, and the door opened only when the time was complete. Nobody could open it early. To verify a cause, follow four actions. Write the prediction before the test. Measure the result with a number. Turn the problem on, and turn it off. And repeat, until there is no overlap. If you cannot create the problem, you do not understand it. If you cannot make it disappear, you have not solved it. A suspect can explain a problem. Only a cause can control it. That is the purpose of Verification. The next step is Elimination.", "isAccessibleForFree": true, "inLanguage": "en", "author": {"@type": "Person", "name": "Ruben Favela", "url": "https://solveslab.com/", "sameAs": ["https://orcid.org/0000-0001-9993-9023"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "The SOLVES Lab", "item": "https://solveslab.com/"}, {"@type": "ListItem", "position": 2, "name": "Lessons", "item": "https://solveslab.com/lessons/"}, {"@type": "ListItem", "position": 3, "name": "Verification", "item": "https://solveslab.com/lessons/verification/"}]}</script>
+</head>
+<body>
+<div class="top"><div class="in">
+  <a href="/">The SOLVES Lab</a>
+  <nav><a href="/lessons/">All lessons</a></nav>
+</div></div>
+<header class="hd wrap">
+  <p class="k">SOLVES, lesson 4 of 6: Verification</p>
+  <h1>How to prove that a suspect is the root cause</h1>
+</header>
+<main class="wrap">
+<p class="ans">A root cause is verified when you can control the problem with it. Introduce the cause and the problem appears. Remove it and the problem disappears. Introduce it again and the problem returns. If you cannot turn the problem on, you have not found the cause.</p>
+<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/sZGHf6LdS_E" title="How to verify a root cause: turn the problem on and off" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; picture-in-picture"></iframe></div>
+<p class="meta">Video, 3:17. The full transcript is below.</p>
+<h2>The case</h2>
+<p>Two bonded joints looked identical, and one separated. In a published study of 48 joints, a short induction time removed 74 percent of the strength.</p>
+<h2>To verify a cause, follow four actions</h2>
+<ol><li>Write the prediction before the test.</li><li>Measure the result with a number.</li><li>Turn the problem on, and turn it off.</li><li>Repeat, until there is no overlap.</li></ol>
+<h2>Full transcript</h2>
+<h3>Two joints that look the same</h3>
+<p>These two joints have the same materials, the same shape, and the same appearance. One of them holds. The other one separates.</p>
+<p>The case is a composite structure, joined with adhesive. One of the joints had separated. The previous steps localized the problem at the surface of the adhesive. The adhesion was weak.</p>
+<p>There was also a suspect, a waxy film called amine blush, that can form when fresh adhesive is exposed to humid air. The explanation was logical. Many investigations end at this point.</p>
+<p>But a suspect is not a cause. How do we prove it?</p>
+<h3>What it means to verify</h3>
+<p>The answer is the fourth step of the SOLVES method, Verification.</p>
+<p>To verify is to control the problem. Introduce the cause, and the problem appears. Remove the cause, and the problem disappears. Introduce it again, and the problem returns. If we cannot turn it on, we have not found the cause.</p>
+<h3>The physics gives a prediction</h3>
+<p>First, the physics. The adhesive has two parts, and they begin to react when they are mixed. If it is applied too early, free amines rise to the surface, react with the air, and create a film without strength. If we wait, the amines react inside the adhesive first. This waiting period is called the induction time.</p>
+<p>The physics gives us a prediction. A short time will produce a weak joint, and a long time will produce a strong joint.</p>
+<p>But a weak joint looks the same as a strong joint. So the question could not be, is it good, or bad? The question became, how much force does it resist?</p>
+<h3>Turning the problem on and off</h3>
+<p>In a published study, 48 joints were tested, and six factors were changed. One factor dominated all the others, the induction time.</p>
+<p>With a short time, 15 minutes, the joints were weak. With a long time, 85 minutes, they were strong. The short time removed 74 percent of the strength. The strongest joint of the first group was weaker than the weakest joint of the second group. There is no overlap. The problem appears, and disappears, with one variable.</p>
+<h3>From cause to solution</h3>
+<p>Once the cause was verified, the solution was simple. The mixed adhesive was placed inside a locked cabinet, and the door opened only when the time was complete. Nobody could open it early.</p>
+<h3>Four actions to verify a cause</h3>
+<p>To verify a cause, follow four actions. Write the prediction before the test. Measure the result with a number. Turn the problem on, and turn it off. And repeat, until there is no overlap.</p>
+<p>If you cannot create the problem, you do not understand it. If you cannot make it disappear, you have not solved it.</p>
+<p>A suspect can explain a problem. Only a cause can control it. That is the purpose of Verification. The next step is Elimination.</p>
+<h2>Source</h2>
+<p>“A quantitative framework for process control in the structural bonding of aerospace composites”, <em>Journal of Composites Science</em>, 2025, 9(11), 603. <a href="https://doi.org/10.3390/jcs9110603">10.3390/jcs9110603</a></p>
+<nav class="pn" aria-label="Lessons"><a href="/lessons/localization/">&larr; Localization</a><a href="/lessons/elimination/">Next: Elimination &rarr;</a></nav>
+</main>
+<footer class="foot wrap">
+  <p>SOLVES is a free six-step problem-solving method for chronic industrial problems, built by <a href="/#about">Ruben Favela</a> with Hector Heras. Every lesson is free, with no signup.</p>
+  <p>&copy; 2026 Ruben Favela.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facts vs. opinions in problem solving: the cholera map | SOLVES Lab</title>
+<meta name="description" content="In London in 1854 the experts blamed the air for cholera. John Snow placed each death on a map, and the pattern pointed to one water pump.">
+<link rel="canonical" href="https://solveslab.com/lessons/observation/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="The SOLVES Lab">
+<meta property="og:title" content="Facts vs. opinions in problem solving: the cholera map">
+<meta property="og:description" content="In London in 1854 the experts blamed the air for cholera. John Snow placed each death on a map, and the pattern pointed to one water pump.">
+<meta property="og:url" content="https://solveslab.com/lessons/observation/">
+<meta property="og:image" content="https://i.ytimg.com/vi/hpvHRlybDzk/hqdefault.jpg">
+<style>
+  :root{
+    --nav:#17405C; --accent:#B8812A;
+    --bg:#FFFFFF; --sunk:#F5F6F7; --surface:#FFFFFF;
+    --ink:#15191D; --ink-2:#4C565E; --ink-3:#8A949B; --rule:#E2E5E8;
+    --shadow:0 1px 2px rgba(21,25,29,.05),0 8px 26px rgba(21,25,29,.07);
+    --serif:"EB Garamond",Garamond,Georgia,serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --nav:#8FC2E0; --accent:#E0A94A; --bg:#0D1114; --sunk:#131A1E; --surface:#161E23;
+    --ink:#EDF1F3; --ink-2:#AEBAC1; --ink-3:#7C878E; --rule:#243037;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 26px rgba(0,0,0,.45); color-scheme:dark}}
+  :root[data-theme="dark"]{
+    --nav:#8FC2E0; --accent:#E0A94A; --bg:#0D1114; --sunk:#131A1E; --surface:#161E23;
+    --ink:#EDF1F3; --ink-2:#AEBAC1; --ink-3:#7C878E; --rule:#243037;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 26px rgba(0,0,0,.45); color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.6}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.14;margin:0;text-wrap:balance}
+  a{color:var(--nav)}
+  .wrap{max-width:1000px;margin:0 auto;padding-inline:22px}
+  .top{border-bottom:1px solid var(--rule)}
+  .top .in{display:flex;justify-content:space-between;align-items:center;gap:14px;
+    padding-block:12px;max-width:1000px;margin:0 auto;padding-inline:22px}
+  .top a{font-family:var(--serif);font-size:1.05rem;font-weight:600;text-decoration:none;color:var(--ink)}
+  .top nav a{font-family:var(--sans);font-size:.84rem;color:var(--ink-2);font-weight:500}
+  .hd{padding-block:clamp(34px,5vw,58px) clamp(20px,3vw,30px)}
+  .hd .k{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:0 0 10px}
+  .hd h1{font-size:clamp(1.8rem,4.4vw,2.6rem)}
+  .hd p{color:var(--ink-2);max-width:62ch;margin:14px 0 0}
+  .wrap,.top .in{max-width:800px}
+  .hd{padding-bottom:18px}
+  .hd .k{color:#667079}
+  .ans{border-left:3px solid var(--accent);padding:2px 0 2px 17px;margin:0 0 24px;font-size:1.06rem}
+  .vid{aspect-ratio:16/9;background:#0E2A3D;border-radius:11px;overflow:hidden}
+  .vid iframe{width:100%;height:100%;border:0;display:block}
+  .meta{font-size:.84rem;color:var(--ink-2);margin:9px 0 0}
+  main h2{font-size:clamp(1.35rem,3.2vw,1.7rem);margin:38px 0 10px}
+  main h3{font-size:1.14rem;margin:25px 0 6px}
+  main p{margin:0 0 12px;max-width:68ch}
+  main li{margin-bottom:6px;max-width:66ch}
+  .pn{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;margin:38px 0;padding-top:17px;border-top:2px solid var(--nav);font-weight:600}
+  .ls{list-style:none;padding:0;margin:8px 0 40px}
+  .ls li{border-top:1px solid var(--rule);padding:17px 0;margin:0;max-width:none}
+  .ls a{font-family:var(--serif);font-size:1.25rem;font-weight:600}
+  .ls p{margin:5px 0 0;color:var(--ink-2)}
+  .foot{border-top:1px solid var(--rule);padding-block:22px;font-size:.85rem;color:var(--ink-2)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&family=Inter:wght@400;500;600;700&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Facts vs. opinions in problem solving: the cholera map", "description": "A fact can be verified by another person. An opinion depends on who is speaking. To observe a problem, go to the place where it occurs, record the facts, locate each one in space and time, and study the places without the problem as carefully as the places with it.", "thumbnailUrl": "https://i.ytimg.com/vi/hpvHRlybDzk/hqdefault.jpg", "uploadDate": "2026-12-30T19:15:38-06:00", "duration": "PT4M1S", "embedUrl": "https://www.youtube.com/embed/hpvHRlybDzk", "url": "https://www.youtube.com/watch?v=hpvHRlybDzk", "transcript": "In 1854, in one small district of London, more than five hundred people died in ten days. The disease was cholera. The experts looked for the cause in the air. One physician looked at a map. The accepted explanation was the miasma theory. It stated that disease came from bad air, from a poisonous vapor in the city. The theory was respected, and the smell of the streets seemed to confirm it. But a theory is not an observation. This raises a fundamental question. When everyone believes the same explanation, how do we discover that it is wrong? The answer is the second step of the SOLVES method, Observation. To observe is to separate facts from opinions. A fact can be verified by another person. An opinion depends on the person who is speaking. The number of deaths is a fact. The place of each death is a fact. The poisonous air was an opinion. The physician was Doctor John Snow, and he began with a list of the deaths. A list tells us how many people died, and when. It does not tell us where. So he placed each death on a map of the streets, one mark for each person, at the house where the death occurred. It is the same data. But now, the data have a shape. Is this pattern random? If the deaths were random, they would be distributed across the entire district. They are not. They are concentrated around one point. The map divides the world in two. Universe A, where the problem lives. And Universe B, where it does not. Both of them breathe the same air. Therefore, the air cannot explain the difference. So, what is different? The water is different. The district had thirteen public pumps. Of the 578 deaths on the map, 359 were closest to a single pump, the pump on Broad Street. Then Snow left the map, and walked the streets. The strongest evidence came from the people who did not die. Very near the pump, there was a brewery with more than seventy workers. None of them died. They drank beer, and the brewery had its own well. Nearby, there was a workhouse with 535 residents. Only five died. The workhouse also had its own well. They breathed the same air. They did not drink the same water. On the eighth of September, the authorities removed the handle of the pump. By then, the number of deaths was already falling. This detail is important, because the handle alone does not prove the cause. The evidence was the contrast between those who drank the water, and those who did not. Later, an old cesspit was found, three feet from the well, leaking into the water. Decades passed before science accepted the bacterium that causes cholera. Snow never needed to see it. He had observed where it lived. A complete observation requires four actions. Go to the place where the problem occurs. Record facts, and set opinions aside. Locate each fact in space, and in time. And study the places without the problem, as carefully as the places with it. When everyone repeats the same explanation, do not ask how many people believe it. Ask who has observed it. A theory tells us what to expect. An observation tells us what is there. That is the purpose of Observation. The next step is Localization.", "isAccessibleForFree": true, "inLanguage": "en", "author": {"@type": "Person", "name": "Ruben Favela", "url": "https://solveslab.com/", "sameAs": ["https://orcid.org/0000-0001-9993-9023"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "The SOLVES Lab", "item": "https://solveslab.com/"}, {"@type": "ListItem", "position": 2, "name": "Lessons", "item": "https://solveslab.com/lessons/"}, {"@type": "ListItem", "position": 3, "name": "Observation", "item": "https://solveslab.com/lessons/observation/"}]}</script>
+</head>
+<body>
+<div class="top"><div class="in">
+  <a href="/">The SOLVES Lab</a>
+  <nav><a href="/lessons/">All lessons</a></nav>
+</div></div>
+<header class="hd wrap">
+  <p class="k">SOLVES, lesson 2 of 6: Observation</p>
+  <h1>How to separate facts from opinions when you investigate a problem</h1>
+</header>
+<main class="wrap">
+<p class="ans">A fact can be verified by another person. An opinion depends on who is speaking. To observe a problem, go to the place where it occurs, record the facts, locate each one in space and time, and study the places without the problem as carefully as the places with it.</p>
+<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/hpvHRlybDzk" title="Facts vs. opinions in problem solving: the cholera map" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; picture-in-picture"></iframe></div>
+<p class="meta">Video, 4:01. The full transcript is below.</p>
+<h2>The case</h2>
+<p>In London in 1854 the experts blamed the air for cholera. John Snow placed each death on a map, and the pattern pointed to one water pump.</p>
+<h2>A complete observation requires four actions</h2>
+<ol><li>Go to the place where the problem occurs.</li><li>Record facts, and set opinions aside.</li><li>Locate each fact in space and in time.</li><li>Study the places without the problem as carefully as the places with it.</li></ol>
+<h2>Full transcript</h2>
+<h3>The theory everyone believed</h3>
+<p>In 1854, in one small district of London, more than five hundred people died in ten days. The disease was cholera. The experts looked for the cause in the air. One physician looked at a map.</p>
+<p>The accepted explanation was the miasma theory. It stated that disease came from bad air, from a poisonous vapor in the city. The theory was respected, and the smell of the streets seemed to confirm it. But a theory is not an observation.</p>
+<p>This raises a fundamental question. When everyone believes the same explanation, how do we discover that it is wrong?</p>
+<h3>Separating facts from opinions</h3>
+<p>The answer is the second step of the SOLVES method, Observation.</p>
+<p>To observe is to separate facts from opinions. A fact can be verified by another person. An opinion depends on the person who is speaking. The number of deaths is a fact. The place of each death is a fact. The poisonous air was an opinion.</p>
+<h3>From a list to a map</h3>
+<p>The physician was Doctor John Snow, and he began with a list of the deaths. A list tells us how many people died, and when. It does not tell us where.</p>
+<p>So he placed each death on a map of the streets, one mark for each person, at the house where the death occurred. It is the same data. But now, the data have a shape.</p>
+<p>Is this pattern random? If the deaths were random, they would be distributed across the entire district. They are not. They are concentrated around one point.</p>
+<h3>Universe A and Universe B</h3>
+<p>The map divides the world in two. Universe A, where the problem lives. And Universe B, where it does not. Both of them breathe the same air. Therefore, the air cannot explain the difference. So, what is different?</p>
+<p>The water is different. The district had thirteen public pumps. Of the 578 deaths on the map, 359 were closest to a single pump, the pump on Broad Street.</p>
+<h3>The people who did not die</h3>
+<p>Then Snow left the map, and walked the streets. The strongest evidence came from the people who did not die. Very near the pump, there was a brewery with more than seventy workers. None of them died. They drank beer, and the brewery had its own well. Nearby, there was a workhouse with 535 residents. Only five died. The workhouse also had its own well. They breathed the same air. They did not drink the same water.</p>
+<h3>What the evidence was, and was not</h3>
+<p>On the eighth of September, the authorities removed the handle of the pump. By then, the number of deaths was already falling. This detail is important, because the handle alone does not prove the cause. The evidence was the contrast between those who drank the water, and those who did not.</p>
+<p>Later, an old cesspit was found, three feet from the well, leaking into the water. Decades passed before science accepted the bacterium that causes cholera. Snow never needed to see it. He had observed where it lived.</p>
+<h3>Four actions of a complete observation</h3>
+<p>A complete observation requires four actions. Go to the place where the problem occurs. Record facts, and set opinions aside. Locate each fact in space, and in time. And study the places without the problem, as carefully as the places with it.</p>
+<p>When everyone repeats the same explanation, do not ask how many people believe it. Ask who has observed it.</p>
+<p>A theory tells us what to expect. An observation tells us what is there. That is the purpose of Observation. The next step is Localization.</p>
+<h2>Source</h2>
+<p>John Snow, <em>On the Mode of Communication of Cholera</em>, second edition, 1855.</p>
+<nav class="pn" aria-label="Lessons"><a href="/lessons/statement/">&larr; Statement</a><a href="/lessons/localization/">Next: Localization &rarr;</a></nav>
+</main>
+<footer class="foot wrap">
+  <p>SOLVES is a free six-step problem-solving method for chronic industrial problems, built by <a href="/#about">Ruben Favela</a> with Hector Heras. Every lesson is free, with no signup.</p>
+  <p>&copy; 2026 Ruben Favela.</p>
+</footer>
+</body>
+</html>
